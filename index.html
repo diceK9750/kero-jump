@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>カネの為にカエルは鳴く</title>
 <meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。縦の楽譜を跳んで集めよう、金貨とカエル柄の牌！ 左右移動だけで名曲を奏でよう。">
-<meta name="theme-color" content="#081637"><meta name="version" content="3.1.1">
+<meta name="theme-color" content="#081637"><meta name="version" content="3.1.2">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%2396df32'/%3E%3Ccircle cx='29' cy='31' r='9'/%3E%3Ccircle cx='71' cy='31' r='9'/%3E%3Cpath d='M25 53 Q50 80 75 53' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{--unit:1px;--gold:#ffdb5e;--night:#0b203c;color-scheme:dark;font:16px "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#fffdf0}
@@ -196,7 +196,7 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 <section class="panel" role="dialog" aria-modal="true" aria-labelledby="head">
 <div id="bar"><h1 id="head"></h1><button id="closeTop" aria-label="閉じる">×</button></div>
 <div id="guide" hidden>
-<p class="where">カネの為にカエルは鳴く　v3.1.1</p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
+<p class="where">カネの為にカエルは鳴く　v3.1.2</p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
 <p><strong>左右だけで演奏</strong>　スマホは片指でスライド。PCはマウスか左右キー。ジャンプは自動だよ。</p>
 <p><strong>上に進む楽譜</strong>　「曲に合わせる」では、短い音の次はすぐ上へ、長い音の次は遠くへ。低い音は左寄り、高い音は右寄り。光っている楽器を追おう。</p>
 <p><strong>4音ごとに選ぼう</strong>　左は金貨、中央は麻雀牌、右の値札は買い物。どの道でも1音につき100ケロ。稼いだケロから使った分を引いたのが今回の得点だよ。</p>
@@ -2071,7 +2071,17 @@ addEventListener('keydown',e=>{
  }
 });
 addEventListener('keyup',e=>{if(keys.delete(e.code)&&run&&!keys.size)target=run.x});
-addEventListener('resize',resize);addEventListener('blur',pause);
+addEventListener('resize',resize);
+// Window focus can briefly move to the browser while the game stays visible.
+// Keep the captured finger and its target until release, cancellation or pause.
+let touchInput=coarse;
+document.addEventListener('pointerdown',e=>{
+ touchInput=coarse||e.pointerType==='touch'||e.pointerType==='pen'
+},true);
+addEventListener('blur',()=>{
+ if(!touchInput||document.hidden)pause();
+ else keys.clear()
+});
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopDemo()}});
 $('music').onclick=$('songName').onclick=openRoom;
 $('modeBtn').onchange=e=>{setMode(e.target.value);toast($('desc').textContent)};

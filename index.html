@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>カネの為にカエルは鳴く</title>
 <meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。縦の楽譜を跳んで集めよう、金貨とカエル柄の牌！ 左右移動だけで名曲を奏でよう。">
-<meta name="theme-color" content="#081637"><meta name="version" content="3.1.0">
+<meta name="theme-color" content="#081637"><meta name="version" content="3.1.1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%2396df32'/%3E%3Ccircle cx='29' cy='31' r='9'/%3E%3Ccircle cx='71' cy='31' r='9'/%3E%3Cpath d='M25 53 Q50 80 75 53' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{--unit:1px;--gold:#ffdb5e;--night:#0b203c;color-scheme:dark;font:16px "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#fffdf0}
@@ -196,13 +196,13 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 <section class="panel" role="dialog" aria-modal="true" aria-labelledby="head">
 <div id="bar"><h1 id="head"></h1><button id="closeTop" aria-label="閉じる">×</button></div>
 <div id="guide" hidden>
-<p class="where">カネの為にカエルは鳴く　v3.1.0</p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
+<p class="where">カネの為にカエルは鳴く　v3.1.1</p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
 <p><strong>左右だけで演奏</strong>　スマホは片指でスライド。PCはマウスか左右キー。ジャンプは自動だよ。</p>
 <p><strong>上に進む楽譜</strong>　「曲に合わせる」では、短い音の次はすぐ上へ、長い音の次は遠くへ。低い音は左寄り、高い音は右寄り。光っている楽器を追おう。</p>
 <p><strong>4音ごとに選ぼう</strong>　左は金貨、中央は麻雀牌、右の値札は買い物。どの道でも1音につき100ケロ。稼いだケロから使った分を引いたのが今回の得点だよ。</p>
 <p><strong>左で金貨</strong>　連続で取ると、400、600、800、1,000、1,200ケロと増えるよ。5回目からは毎回1,200ケロ！ 次の音におつりも100ケロ。中央や右に進むと次の金貨は400ケロに戻るよ。</p>
-<p><strong>中央で麻雀牌</strong>　手牌は0枚から。中央に着地したときだけ、見えている牌を1枚拾うよ。捨てる牌はちゃりんが決める。だって、カエルなんだもん。</p>
-<p><strong>右で買い物</strong>　値札に着地して、仲間を呼んだり楽器を鳴らしたり。灰色なら無料で通過。500ケロ以上なら、その後の連続着地でご祝儀がもらえるよ。</p>
+<p><strong>中央で麻雀牌</strong>　手牌は0枚から。中央の楽器を選んだときだけ、見えている牌を1枚拾うよ。捨てる牌はちゃりんが決める。だって、カエルなんだもん。</p>
+<p><strong>右で買い物</strong>　値札をねらって、仲間を呼んだり楽器を鳴らしたり。灰色なら無料で通過。500ケロ以上なら、その後の連続ジャンプでご祝儀がもらえるよ。</p>
 <details><summary>ご祝儀の条件</summary>
 <p>500ケロ以上なら4音で25％、1,000ケロ以上は8音で50％、3,000ケロ以上は12音で75％が戻るよ。自動演奏の音は数えません。ミスすると進行中のご祝儀はなくなります。</p></details>
 <p><strong>目指せ、蛙一色！</strong>　この6種だけであがると役満。『かえるの合唱』をノーミスで1周すると、次の手で一度だけ大チャンス！</p>
@@ -214,8 +214,8 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 </details>
 <p><strong>貯めると</strong>　1,000ケロで輪唱、5,000ケロで和音、1万ケロで1音＋25ケロ、5万ケロで大合奏、10万ケロで黄金の姿。使って残高が下がると特典も変わります。</p>
 <p><strong>仲間と楽譜</strong>　楽器や動物には今回の手取りだけを使います。音楽室で指定した品は貯金から先に支払います。価格は全額得点からも引くため、今回の得点がマイナスになることがあります。所持ケロはマイナスになりません。すべてゲーム内の金額です。</p>
-<p><strong>一定テンポ</strong>　毎回0.6秒で着地。かけひきは分岐が広く、共鳴は音が重なります。</p>
-<p><strong>疾走</strong>　踏んだ瞬間に次のジャンプ。着地をつなぐと加速し、演奏も一緒に速くなるよ。</p>
+<p><strong>一定テンポ</strong>　上から楽器を踏むと、0.6秒ごとに跳ねるよ。かけひきは分岐が広く、共鳴は音が重なります。</p>
+<p><strong>疾走</strong>　同じジャンプでも、楽器に触れた瞬間に次のジャンプ！ 上昇中は頭で、横からは体で触れても跳ねるよ。早く触れるほど、曲も速くなるよ。</p>
 <p><strong>完奏</strong>　＋1,000ケロでアンコール。フィーバー中は8音のあいだ1音＋100ケロ。</p>
 <div id="setting"><label for="mode">遊び方</label><select id="mode"><option value="B">一定テンポ</option><option value="M">曲に合わせる</option><option value="A">疾走</option><option value="C">かけひき</option><option value="D">共鳴</option></select></div><div id="desc"></div>
 </div>
@@ -610,9 +610,34 @@ const OFFERS={
 const ORDER=['horn','turtle','mouse','bird','drum','route','violin','rock','rabbit','choirTip'];
 const BADGES=['','輪唱','伴奏','増収','管弦楽','黄金'];
 const FEE_X=325;
+// Match the actual instruments' depths in padBody / pad2. World y points up.
+// Head, body and feet move together, independent of costume and squash.
+const DEPTHS=[[30,23,26,23],[22,26,17,29],[22,25,28,18]];
+const FROG_BODY=[[20,36,50],[29,3,36],[17,-5,3]];
+function firstTouch(row,pads,stage,x0,y0,x,y,padding){
+ const dx=x-x0,dy=y-y0;
+ let best=null;
+ for(const p of pads){
+  const depth=p.offer?16:DEPTHS[stage][p.t]*p.w/100;
+  for(const [radius,low,high] of FROG_BODY){
+   const half=p.offer?p.w/2+5:p.w/2+radius+padding;
+   // Keep the paid lane deliberate. Grazing its price label is free.
+   const l=p.offer?Math.max(290,p.x-half):p.x-half,r=p.x+half,b=row.h-depth-high,t=row.h-low;
+   if(Math.max(x0,x)<l||Math.min(x0,x)>r||Math.max(y0,y)<b||Math.min(y0,y)>t)continue;
+   // Intersect the whole physics step with the pad. A diagonal graze can
+   // cross one edge and leave through the other during a single frame.
+   const ax=dx?((dx>0?l:r)-x0)/dx:0,bx=dx?((dx>0?r:l)-x0)/dx:1;
+   const ay=dy?((dy>0?b:t)-y0)/dy:0,by=dy?((dy>0?t:b)-y0)/dy:1;
+   const f=Math.max(0,ax,ay);
+   if(f>Math.min(1,bx,by)+1e-9||best&&f>=best.f)continue;
+   best={pad:p,f,x:x0+dx*f,y:y0+dy*f,part:ax>ay?'side':dy>0?'below':'above'}
+  }
+ }
+ return best
+}
 class Run {
  constructor(mode='B',seed=17,change=true,adjust=true,stage=0,song=stage,band={},collection=null) {
-   Object.assign(this,{stage,song:SONGS[song],band,collection,spent:0,priorSpent:0,table:new FrogTable(seed),goldTime:0,guard:false,rescued:false,miss:false,clock:0,period:BEAT,arc:92,unit:beatSeconds(SONGS[song]),tape:[],chain:0,record:0,charge:0,fever:0,train:0,bath:0,finishes:0,extra:0,streak:0,mode,seed,change,adjust,notes:[],rows:[],x:195,y:0,v:720,last:0,seconds:0,bank:0,goldRun:0,offersWon:0,gifts:[],draws:0,count:0,total:0,bonus:0,paid:0,pending:false,over:false,peak:0,flash:0,look:0,lyric:0,singer:0,trail:[],power:0,factor:1,duet:0,violin:0,choir:0,boost:0,bonusPay:0,bought:0,curtain:0,slot:0});
+   Object.assign(this,{stage,song:SONGS[song],band,collection,spent:0,priorSpent:0,table:new FrogTable(seed),goldTime:0,guard:false,rescued:false,miss:false,clock:0,period:BEAT,arc:92,unit:beatSeconds(SONGS[song]),tape:[],chain:0,record:0,charge:0,fever:0,train:0,bath:0,finishes:0,extra:0,mode,seed,change,adjust,notes:[],rows:[],x:195,y:0,v:720,last:0,seconds:0,bank:0,goldRun:0,offersWon:0,gifts:[],draws:0,count:0,total:0,bonus:0,paid:0,pending:false,over:false,peak:0,flash:0,look:0,lyric:0,singer:0,trail:[],power:0,factor:1,duet:0,violin:0,choir:0,boost:0,bonusPay:0,bought:0,curtain:0,slot:0});
    const pitches=this.song.notes.map(n=>n[0]);
    this.low=Math.min(...pitches);this.high=Math.max(...pitches);
    for(let i=0;i<15;i++)this.add();
@@ -622,7 +647,7 @@ class Run {
    const a=this.rows.at(-1),n=a?a.n+1:1, notes=this.song.notes, len=notes.length,j=(n-1)%len;
    const [pitch,length]=notes[j],before=notes[(j+len-1)%len][1];
    const dt=this.mode==='M'?(n===1?.65:before*this.unit):BEAT;
-   const gap=this.mode==='M'?SCALE_Y*dt:this.rush?108:112;
+   const gap=this.mode==='M'?SCALE_Y*dt:112;
    const h=(a?a.h:0)+gap, branch=n%4===0, strong=j%4===0;
    const long=this.mode==='M'&&dt>=.72;
    const duet=long&&n>4&&n%4===2;
@@ -668,17 +693,16 @@ class Run {
  get level(){let s=this.score;return s>=100000?5:s>=50000?4:s>=10000?3:s>=5000?2:s>=1000?1:0}
  get rush(){return this.mode==='A'}
  get ride(){return this.train>0}
- get speed(){return 340+Math.min(this.streak,11)*10}
  get stride(){return this.rush?1050:Math.max(460,218/this.period)}
  get canPay(){return !this.settled&&!this.over&&!this.miss&&this.total>0&&!this.ride}
  get riichi(){return this.table.reach&&!this.table.done}
  plan(sound=-1){
    const row=this.rows[0];
-   // Rush is driven by consecutive landings. Lock gameplay to the previous
-   // cadence at 120 Hz, with a positive launch and a real descending contact.
-   this.period=this.rush?Math.ceil(120*(row.gap-5)/this.speed-1e-8)/120:row.dt;
-   this.arc=this.rush?62+(this.boost?16:0):
-    row.gap*.32+Math.min(62,Math.sqrt(row.gap)*3.4)+(sound===13||sound===16?9:0)+(this.boost?28:0);
+   // Beat and rush share the same launch, gravity and row spacing. A
+   // touch restarts the arc at the frog's actual position, even mid-rise.
+   this.origin=this.y;
+   this.period=row.dt;
+   this.arc=row.gap*.32+Math.min(62,Math.sqrt(row.gap)*3.4)+(sound===13||sound===16?9:0)+(this.boost?28:0);
    this.v=(row.gap+this.arc*4)/this.period;
    this.miss=false
  }
@@ -727,7 +751,7 @@ class Run {
  }
  missed(emit){
    if(this.guard){
-    this.guard=false;this.rescued=true;this.chain=0;this.streak=0;this.goldRun=0;this.gifts.length=0;this.y=this.last;
+    this.guard=false;this.rescued=true;this.chain=0;this.goldRun=0;this.gifts.length=0;this.y=this.last;
     this.x=this.rows[0].p[0].x;this.clock=0;this.train=Math.max(this.train,2);
     this.plan();emit({type:'save',time:this.seconds});return
    }
@@ -735,42 +759,53 @@ class Run {
  }
  step(dt,target,emit){
    if(this.over)return;
-   const row=this.rows[0];
+   const row=this.rows[0],ox=this.x,oy=this.y;
    this.seconds+=dt;
    for(let k of ['flash','look','lyric','singer','curtain','goldTime'])this[k]=Math.max(0,this[k]-dt);
    if(this.ride)target=row.p[0].x;
    const dx=(this.ride?1450:this.stride)*dt;
    this.x=clamp(this.x+clamp(target-this.x,-dx,dx),17,373);
    this.clock+=dt;
-   let hit=false;
-   if(this.miss){
-     this.y+=this.v*dt-900*dt*dt;this.v-=1800*dt;
-     hit=this.rush&&this.y>=row.h-27
+   if(this.miss||this.rush&&this.clock>this.period+1e-9){
+    this.y+=this.v*dt-900*dt*dt;this.v-=1800*dt
    }else{
-     const u=Math.min(1,this.clock/this.period),d=row.gap;
-     this.y=this.last+d*u+4*this.arc*u*(1-u);
-     this.v=(d+4*this.arc*(1-2*u))/this.period;
-     hit=this.clock+1e-9>=this.period
+    const u=Math.min(1,this.clock/this.period),d=row.gap;
+    this.y=this.origin+d*u+4*this.arc*u*(1-u);
+    this.v=(d+4*this.arc*(1-2*u))/this.period
+   }
+   const end=this.clock+1e-9>=this.period,extra=(this.bath?18:0)-(this.power&&this.factor===5?8:0);
+   let pad=null,touch=null;
+   if(this.rush){
+    // Test on the way up, from either side and on the way down.
+    if(Math.max(oy,this.y)>=row.h-84&&Math.min(oy,this.y)<=row.h+5){
+     touch=firstTouch(row,this.pads(row),this.stage,ox,oy,this.x,this.y,extra);
+     if(touch)pad=touch.pad
+    }
+   }else if(end&&!this.miss){
+    const pads=this.pads(row);
+    const p=pads.reduce((m,p)=>Math.abs(p.x-this.x)<Math.abs(m.x-this.x)?p:m,pads[0]);
+    if(Math.abs(this.x-p.x)<=p.w/2+(p.offer?5:10+extra))pad=p
+   }
+   if(touch){
+    this.y=touch.y;
+    // Keep the horizontal input for the full tick. Do not teleport to
+    // the instrument. The impact velocity determines the approach.
+    touch.v=this.v
    }
    this.peak=Math.max(this.peak,this.y);
-   if(hit){
-    const pads=this.pads(row);
-    let pad=pads.reduce((m,p)=>Math.abs(p.x-this.x)<Math.abs(m.x-this.x)?p:m,pads[0]);
-    const margin=pad.offer?5:(this.rush?15:10)+(this.bath?18:0)-(this.power&&this.factor===5?8:0);
-    if(Math.abs(this.x-pad.x)<=pad.w/2+margin){
-     const before={level:this.level,power:this.power,factor:this.factor,duet:this.duet,violin:this.violin,ride:this.ride};
-     // Free edges remain playable. Only an aimed landing on the right pad can debit.
-     let purchase=null;
-     if(pad.offer&&pad.ready&&this.x>=290&&target>=285&&this.spend(pad.offer))purchase=pad.offer;
-     this.clock=this.rush?0:Math.max(0,this.clock-this.period);
-     this.last=row.h;this.y=row.h;
-     this.rows.shift();this.add();this.contact(row,pad,emit,purchase,before);return
-    }
-    this.miss=true
+   if(pad){
+    const before={level:this.level,power:this.power,factor:this.factor,duet:this.duet,violin:this.violin,ride:this.ride};
+    let purchase=null;
+    if(pad.offer&&pad.ready&&this.x>=290&&target>=285&&this.spend(pad.offer))purchase=pad.offer;
+    this.clock=this.rush?0:Math.max(0,this.clock-this.period);
+    this.last=row.h;
+    if(!this.rush)this.y=row.h;
+    this.rows.shift();this.add();this.contact(row,pad,emit,purchase,before,touch);return
    }
-   if(this.miss&&this.y<(this.rush?row.h-68:this.last-75))this.missed(emit)
+   if(end&&!this.rush)this.miss=true;
+   if(this.rush?end&&this.y<row.h-85:this.miss&&this.y<this.last-75)this.missed(emit)
  }
- contact(row,p,emit,purchase,before){
+ contact(row,p,emit,purchase,before,touch){
    const hadFever=!!this.fever,fast=this.rush,prev=this.total;
    this.total++;this.chain++;this.record=Math.max(this.record,this.chain);
    this.count++;this.flash=.2;
@@ -814,7 +849,7 @@ class Run {
    if(rank>=2)band.chord=true;
    if(rank>=4||this.choir)Object.assign(band,{choir:true,beat:true,chord:true});
    if(this.duet)band.sui=true;if(this.violin)band.chord=true;if(this.bath)band.beat=true;
-   const out={type:'note',pitch:note.m,note,pad:p,h:row.h,x:p.x,up:fast,n:this.total,amount:value,tile,win,grab,gift,tip,time:this.seconds,complete,add,stage:this.stage,
+   const out={type:'note',pitch:note.m,note,pad:p,h:row.h,x:p.x,up:!!touch&&touch.v>0,touch,n:this.total,amount:value,tile,win,grab,gift,tip,time:this.seconds,complete,add,stage:this.stage,
     stash:this.count,precise:Math.abs(this.x-p.x)<p.w*.2,echo:this.mode==='D'||p.sound===17,tune:value?this.notes.slice(-4):null,band,fever:hadFever,follow:this.tape.length>3?this.tape.at(-4)[1][0][2]:note.m,
     purchase,earned,levelUp:rank>before.level?rank:0,violin:this.violin,accent:row.strong};
    this.trail.push({x:p.x,h:row.h,m:note.m,time:this.seconds});if(this.trail.length>24)this.trail.shift();
@@ -822,7 +857,6 @@ class Run {
    for(let k of ['fever','train','bath','power','duet','violin','boost','choir'])if(this[k])this[k]--;
    if(!hadFever&&!before.ride&&++this.charge>=12){this.fever=8;this.charge=0;out.goFever=true}
    if(complete){this.finishes++;this.fever=8;this.charge=0;out.goFever=true;this.curtain=1.35}
-   this.streak=this.rush?Math.min(11,this.streak+1):0;
    this.plan(p.sound);
    const voices=scoreMusic(out);out.audio=voices;
    this.tape.push([this.seconds,voices]);if(this.tape.length>150)this.tape.shift();
@@ -1638,7 +1672,7 @@ function audioIcon(){
 function setMode(m,remember=true){
  if(!['home','guide'].includes(state))return;
  mode=m in modes?m:'B';$('mode').value=mode;if(remember)save('choice2',mode);
- $('desc').textContent=({A:'着地のたびに跳ねて加速。跳ぶ速さに曲がついてくる！',B:'1回0.6秒の同じリズムで跳ぶよ。',M:'長い音でふわっと、短い音で小刻みに。バーが満ちると着地！',C:'左右に広がる分かれ道。早めにねらいを定めよう。',D:'音の輪が広がり、次の楽器も応えるよ。'})[mode];
+ $('desc').textContent=({A:'上昇中でも横からでも、楽器に触れた瞬間にもうひと跳び！',B:'上から楽器を踏んで、0.6秒ごとに跳ぶよ。',M:'長い音でふわっと、短い音で小刻みに。バーが満ちると着地！',C:'左右に広がる分かれ道。早めにねらいを定めよう。',D:'音の輪が広がり、次の楽器も応えるよ。'})[mode];
  if(state==='home')refreshHome()
 }
 function controlsClear(){owner=null;keys.clear();if(run)target=run.x}
@@ -1669,7 +1703,7 @@ function hud(){
  $('meter').classList.toggle('hot',r.rush);
  let info=modes[r.mode];
  if(r.mode==='M')info+=' · '+(r.total?(r.period<r.unit?'短く':r.period>r.unit?'長く':'')+Number(r.period.toFixed(3))+'秒':'最初の音へ');
- else if(r.rush)info+=' · '+r.chain+'連　'+(r.streak===11?'最高速':'加速中');
+ else if(r.rush)info+=' · '+r.chain+'連　触れてジャンプ';
  else info+=' · 0.6秒';
  if(r.guard)info+=' ✦';
  if(r.bath)info+=' ♨';
@@ -1692,7 +1726,7 @@ function hud(){
   title=r.power?'基本給 ×'+r.factor+'　あと'+r.power+'音':r.level?'♪ '+BADGES[r.level]+'　'+r.chain+'コンボ':'♪ '+r.chain+' コンボ';
   line='左で金貨　中央で牌を1枚'
  }
- if(!r.total){title=r.rush?'着地で跳ねて、どんどん加速！':'光る楽器をめざそう';line=coarse?'指で左右にスライド':'マウスか左右キーで移動'}
+ if(!r.total){title=r.rush?'楽器に触れたら、すぐジャンプ！':'光る楽器をめざそう';line=coarse?'指で左右にスライド':'マウスか左右キーで移動'}
  if(r.total>0&&r.total<4){title='左は金貨　中央は牌　右は買い物';line='中央の牌は取っても取らなくてもOK'}
  const latest=fx.at(-1);
  if(r.gifts.length&&!r.ride){
@@ -1913,6 +1947,13 @@ function drawPlaying(t){
    const a=(r.seconds-e.born),q=a/.64;
    if(q>=1)continue;
    pos(e.x,off-e.h);
+   if(e.touch&&a<.12&&!reduced){
+    pos(0,0);g.globalAlpha=.75*(1-a/.12);
+    if(!e.pad.offer)pad({...e.pad,gold:false,x:0},0,t,true);
+    const tx=clamp(e.touch.x-e.x,-e.pad.w/2,e.pad.w/2);
+    glint(tx,clamp(e.h-e.touch.y-23,0,19),14,"#fff4a6");
+    end()
+   }
    g.globalAlpha=(1-q)**1.4;
    ellipse(0,6,28+58*q,6+19*q,null,e.amount?'#ffe458':'#b3ffff',3*(1-q));
    if(e.echo)ellipse(0,0,191*q,151*q,null,'#95fffa',3);
@@ -1941,8 +1982,11 @@ function drawPlaying(t){
  if(r.level>=5||r.goldTime)glow(r.x,yy-18,60,'#ffcd36cd');
  if(r.rush){
   const squash=reduced||!r.total?0:clamp((r.flash-.155)/.045,0,1);
-  pos(r.x,yy);g.scale(1+.18*squash,1-.23*squash);
-  frog(0,-16,.57,Math.max(0,k*.89+.1),expression,dir,0,false,tilt);end()
+  // Compress toward the point that touched the instrument. Anchoring
+  // every impact at the feet would open a visible gap on a head bump.
+  const side=fx.at(-1)?.touch?.part,pivot=side==='below'?50:side==='side'?23:0;
+  pos(r.x,yy-pivot);g.scale(1+.18*squash,1-.23*squash);
+  frog(0,pivot-16,.57,Math.max(0,k*.89+.1),expression,dir,0,false,tilt);end()
  }else frog(r.x,yy-17,.563+.025*k,Math.min(.99,Math.abs(k)*.8+.28),expression,dir,0,false,tilt);
  if(r.total>0){
    const e=fx.at(-1);
@@ -1966,7 +2010,7 @@ function movement(dt){
  run.step(dt,target,caught);
  if(wasRiding&&!run.ride)target=run.x;
  if(!missed&&run.miss&&state==='play')hud();
- const follow=run.last+run.rows[0].gap*clamp(run.clock/run.period,0,1);
+ const follow=run.origin+run.rows[0].gap*clamp(run.clock/run.period,0,1);
  cam+=(follow-cam)*(1-Math.exp(-(run.rush?22:16)*dt));
 }
 let lastDraw=0,lag=0;
@@ -1978,7 +2022,8 @@ function render(stamp){
   perf.count++;perf.max=Math.max(perf.max,raw);if(frames.length===600)frames.shift();frames.push(raw);
   acc+=dt;
   while(acc>=1/120&&state==='play'){movement(1/120);acc-=1/120}
-  $('fuel').style.width=(100*clamp(run.clock/run.period,0,1)).toFixed(1)+'%';
+  const fraction=run.rush?(run.total?(run.total-1)%run.song.notes.length+1:0)/run.song.notes.length:clamp(run.clock/run.period,0,1);
+  $('fuel').style.width=(100*fraction).toFixed(1)+'%';
   if(fx.length>6)fx.splice(0,fx.length-6)
  }
  if(state==='play'||state==='home')elapsed+=dt;

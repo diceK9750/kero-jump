@@ -3,8 +3,8 @@
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>カネの為にカエルは鳴く</title>
-<meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。縦の楽譜を跳んで、貯めて、リーチ！ 左右移動だけで名曲を奏でよう。">
-<meta name="theme-color" content="#081637"><meta name="version" content="2.2.0">
+<meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。縦の楽譜を跳んで集めよう、金貨とカエル柄の牌！ 左右移動だけで名曲を奏でよう。">
+<meta name="theme-color" content="#081637"><meta name="version" content="3.0.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%2396df32'/%3E%3Ccircle cx='29' cy='31' r='9'/%3E%3Ccircle cx='71' cy='31' r='9'/%3E%3Cpath d='M25 53 Q50 80 75 53' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{--unit:1px;--gold:#ffdb5e;--night:#0b203c;color-scheme:dark;font:16px "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#fffdf0}
@@ -131,7 +131,6 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 #songName{max-width:49vw;overflow:hidden;white-space:nowrap;display:block;text-overflow:ellipsis;padding-inline:4px}
 #cue{position:fixed;pointer-events:none;bottom:max(16px,calc(env(safe-area-inset-bottom) + 4px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;justify-content:center;gap:4px;padding:8px 17px;min-width:min(77vw,315px);max-width:96vw;border:1px solid #abf9ec88;border-radius:21px;background:linear-gradient(155deg,#113156ef,#0c1c41ee);font-size:clamp(14px,3.9vw,17px);font-weight:800;box-shadow:0 6px 20px #06153555;color:#ebfffd;white-space:nowrap;font-variant-numeric:tabular-nums}
 #lineB{font-size:.92em;color:#a5ffe8}#cue.risk{border-color:#ffda78e3}#cue.risk #lineA{color:#ffdf84}
-#cue.ron{background:linear-gradient(140deg,#9c204bee,#462144f5);border-color:#ffefc0}#cue.ron #lineB{color:#fff5c5}
 #extra .wallet{display:flex;gap:6px;flex-wrap:wrap;margin-bottom:6px}
 #extra .wallet span{white-space:nowrap}
 #extra .wallet b{font-size:1.05em}
@@ -140,12 +139,29 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 @media(max-width:365px){.combo #songName{max-width:44vw}#meter{padding-inline:6px;min-width:224px}#cue{font-size:13px}#cue:not([hidden])~#toast{font-size:12px;padding:6px 8px}}
 @media(max-height:520px) and (orientation:landscape){#cue{min-width:0;bottom:3px;padding:3px 12px;gap:0;font-size:12px}#meter{padding:4px 8px}#rush{font-size:12px}}
 
+#rack{position:fixed;z-index:1;bottom:max(87px,calc(env(safe-area-inset-bottom) + 77px));left:50%;transform:translateX(-50%);display:flex;flex-direction:column;align-items:center;gap:3px;pointer-events:none;font-size:13px;color:#c9fff2;font-weight:800;text-shadow:0 1px 3px #020c2b;text-align:center;background:#0a1e3fda;border:1px solid #99feea54;border-radius:13px;width:min(91vw,340px);padding:4px 6px;line-height:1.3;white-space:nowrap}
+#fan{width:100%;max-width:306px;display:block}#rack.locked{background:#622044ed;color:#fffbd0;border-color:#ff8a92}
+#rack.won,#rack.jackpot{background:#184739f2;border-color:#ffe392;color:#fff0a4;font-size:14px}
+#rack.jackpot{background:#0a5538fa;box-shadow:0 0 17px #ffde7999}
+#collection,.strip{width:100%;max-width:364px;display:block;margin:7px auto}
+#collection{max-width:310px}details{font-size:14px;color:#cfebfa}summary{color:#8af7d2;cursor:pointer;font-weight:700}
+.detail{color:#ccfff2;font-size:14px}.deal{font-size:16px;font-weight:800;color:#ffea82;margin:9px 0 5px}
+#cue:not([hidden])~#toast{bottom:max(87px,calc(env(safe-area-inset-bottom) + 77px));width:min(91vw,340px);text-align:center;background:#0b2149fc;border:0;border-radius:12px;line-height:1.28;padding:4px 3px;font-size:13px}
+#cue{width:min(93vw,355px);font-size:clamp(13px,3.7vw,16px);padding-inline:5px}
+#earn{white-space:nowrap}
+@media(max-height:680px){#rack,#cue:not([hidden])~#toast{bottom:max(64px,calc(env(safe-area-inset-bottom) + 58px))}#rack{padding-block:3px;gap:1px}#fan{max-width:240px}#cue{font-size:13px;line-height:1.24}}
+@media(max-width:365px){#rack{font-size:12px}#cue{font-size:12px}#rack.won,#rack.jackpot{font-size:12px}#top .chip{font-size:12px}}
+@media(max-height:520px) and (orientation:landscape){#rack,#cue:not([hidden])~#toast{transform:none;left:5px;width:min(31vw,264px);bottom:6px;font-size:11px;white-space:normal}#cue{left:unset;right:5px;transform:none;bottom:6px;width:min(33vw,266px);font-size:11px;white-space:normal;min-width:0;text-align:center}#rack.won,#rack.jackpot{font-size:12px}#bag{font-size:.8rem}}
+#cue:not([hidden])~#toast{z-index:2}#rack:has(~ #toast:not([hidden])) #mj{visibility:hidden}
+#highlights .deal,#brief .deal{font-size:clamp(13px,3.8vw,16px);overflow-wrap:anywhere;line-height:1.45}
+@media(max-width:365px){#rack.won,#rack.jackpot{font-size:12px}.detail{font-size:13px}}
+
 </style></head>
 <body>
 <canvas id="backdrop" aria-hidden="true"></canvas>
 <canvas id="scene" tabindex="-1" role="img" aria-label="月明かりの池で、ちゃりんを左右に動かして楽器を跳び渡ろう"></canvas>
 <div id="top">
-<div><div class="chip"><span id="lab">ベスト</span><b id="earn">0 円</b></div><div id="bag" hidden><i id="dots"></i><span id="num"></span><b id="rate"></b></div></div>
+<div><div class="chip"><span id="lab">ベスト</span><b id="earn">0 ケロ</b></div><div id="bag" hidden><i id="dots"></i><span id="num"></span><b id="rate"></b></div></div>
 <button class="icon" id="sound" aria-label="消音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="wave" d="M16 9q3 3 0 6m3-10q6 7 0 14"/><path class="slash" d="m16 9 6 6m0-6-6 6"/></svg></button>
 <button class="icon" id="full" aria-label="全画面"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
 <button class="icon" id="pause" hidden aria-label="一時停止"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
@@ -163,27 +179,35 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 <button class="minor" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .3-1 2m0 3v.1"/></svg>あそびかた</button>
 </div><p id="hint">左右に動いて、楽器を踏もう</p>
 </div>
+<div id="rack" hidden><canvas id="fan" width="984" height="94" role="img"></canvas><span id="mj"></span></div>
 <div id="cue" hidden><span id="lineA"></span><span id="lineB"></span></div>
 <div id="curtain" hidden>
 <section class="panel" role="dialog" aria-modal="true" aria-labelledby="head">
 <div id="bar"><h1 id="head"></h1><button id="closeTop" aria-label="閉じる">×</button></div>
 <div id="guide" hidden>
-<p class="where">カネの為にカエルは鳴く　v2.2.0</p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
+<p class="where">カネの為にカエルは鳴く　v3.0.0</p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
 <p><strong>左右だけで演奏</strong>　スマホは片指でスライド。PCはマウスか左右キー。ジャンプは自動だよ。</p>
 <p><strong>上に進む楽譜</strong>　「曲に合わせる」では、短い音の次はすぐ上へ、長い音の次は遠くへ。低い音は左寄り、高い音は右寄り。光っている楽器を追おう。</p>
-<p><strong>4音ごとに分かれ道</strong>　左の金貨で換金。中央で貯めると8音で1,200円、12音で2,400円。金貨の次の音はおつり＋100円。落ちても残りの1音につき100円を持ち帰れます。</p>
-<p><strong>右の値札に乗ると支払い</strong>　赤いカエルでリーチ、動物には投げ銭。金色の楽器で基本給を増やそう。分岐の前には下に予告が出ます。灰色なら無料で通れます。</p>
-<p><strong>リーチからケロン！</strong>　最初の4音目で右のカエルに乗ると−300円。次の分岐の中央で確定額に＋900円。右で見送ると次は＋1,800円、もう一度なら＋3,600円。左・3回目の見送り・ミスでリーチは終了。代金は戻りません。</p>
-<p><strong>手取りを貯めると</strong>　千円で輪唱、5千円で和音、1万円で1音＋25円、5万円で大合奏、10万円で黄金の姿。使って残高が下がると特典も変わります。</p>
+<p><strong>4音ごとに分かれ道</strong>　左の金貨で換金。中央で貯めると8音で1,200ケロ、12音で2,400ケロ。金貨の次の音はおつり＋100ケロ。落ちても残りの1音につき100ケロを持ち帰れます。</p>
+<p><strong>右の値札で使う</strong>　仲間に投げ銭したり、金色の楽器で稼ぎを増やしたり。灰色のときは無料で通過。</p>
+<p><strong>麻雀はおまけ</strong>　楽器を渡るたび、0枚から1枚ずつ。どの道でも同じ牌を拾うよ。捨てる牌はちゃりんが決める。だって、カエルなんだもん。</p>
+<p><strong>目指せ、蛙一色！</strong>　この6種だけであがると役満。『かえるの合唱』をノーミスで1周すると、次の手で一度だけ大チャンス！</p>
+<canvas id="collection" width="864" height="174" role="img" aria-label="カエル柄の二索、三索、四索、六索、八索、發"></canvas>
+<details><summary>ちゃりんの麻雀ルール</summary>
+<p>最初の13枚を集めたら、14枚目からツモと自動打牌。門前でテンパイすると無料でリーチ！ 以降は手を固定し、あがれない牌はそのまま捨てます。</p>
+<p>ツモを逃すと、次の3音で仲間が順番に牌を出すよ。待ち牌が出たら鳴き声で「ケロン！」。自分で待ち牌を捨てていたらツモだけ。チー、ポン、カンはしません。</p>
+<p>短い曲でも楽しめるように、役を作りやすい牌順で、リーチ後には当たり牌も出やすくなります。東場の南家として、10点につき1ケロ。赤・表・裏ドラあり。リーチ後の最初のツモには一発がつきます。役満は複合しても1つ分。牌が尽きたら次の手へ。</p>
+</details>
+<p><strong>貯めると</strong>　1,000ケロで輪唱、5,000ケロで和音、1万ケロで1音＋25ケロ、5万ケロで大合奏、10万ケロで黄金の姿。使って残高が下がると特典も変わります。</p>
 <p><strong>仲間と楽譜</strong>　楽器や動物には今回の手取りだけを使います。音楽室で指定した品だけは貯金が先。右の値札に乗ったときに入手します。すべてゲーム内の金額です。</p>
 <p><strong>一定テンポ</strong>　毎回0.6秒で着地。かけひきは分岐が広く、共鳴は音が重なります。</p>
-<p><strong>疾走</strong>　金貨もロンも触れた瞬間に上へ。最後まで疾走！</p>
-<p><strong>完奏</strong>　＋1,000円でアンコール。フィーバー中は8音のあいだ1音＋100円。</p>
+<p><strong>疾走</strong>　楽器も金貨も触れた瞬間に上へ。最後まで疾走！</p>
+<p><strong>完奏</strong>　＋1,000ケロでアンコール。フィーバー中は8音のあいだ1音＋100ケロ。</p>
 <div id="setting"><label for="mode">遊び方</label><select id="mode"><option value="B">一定テンポ</option><option value="M">曲に合わせる</option><option value="A">疾走</option><option value="C">かけひき</option><option value="D">共鳴</option></select></div><div id="desc"></div>
 </div>
 <div id="extra" hidden></div>
-<div id="results" hidden><div id="badge"></div><div id="big"></div><dl id="bill"></dl><p id="endText"></p></div>
-<div id="pauseTip" hidden><p id="status"></p>左の金貨で換金、中央で貯める。<p>右の値札に乗ると支払います。<br>リーチ中は中央でロン、右で見送り。</p></div>
+<div id="results" hidden><div id="badge"></div><div id="big"></div><dl id="bill"></dl><p id="endText"></p><div id="highlights"></div></div>
+<div id="pauseTip" hidden><p id="status"></p>左の金貨で換金、中央で貯める。<p>右の値札に乗ると支払います。</p><div id="brief"></div></div>
 <button class="prime" id="go"></button>
 <div id="more" hidden></div><button class="minor" id="homeBtn">タイトルに戻る</button>
 </section></div>
@@ -265,6 +289,279 @@ function credit(d,r){
  d.best[k]=Math.max(d.best[k]||0,delta);return delta
 }
 
+// The action course deals physical tiles (4 per type, red fives occupy copy 0).
+// The solver sees 34 types. No open sets, kans or player-selected discards.
+const typeOf=id=>id>>2, rankOf=t=>t%9+1, suitOf=t=>Math.floor(t/9);
+const green=t=>[19,20,21,23,25,32].includes(t);
+const edge=t=>t>=27||t%9===0||t%9===8, dragon=t=>t>=31;
+const red=id=>id%4===0&&[4,13,22].includes(typeOf(id));
+const tileName=id=>{const t=typeOf(id);return t>=27?'東南西北白發中'[t-27]:(red(id)?'赤':'')+rankOf(t)+'萬筒索'[suitOf(t)]};
+function dora(t){return t<27?(t%9===8?t-8:t+1):t===30?27:t===33?31:t+1}
+function counts(types){let v=new Int8Array(34);for(let t of types)v[t]++;return v}
+const ends=[0,8,9,17,18,26,27,28,29,30,31,32,33];
+function forms(v,one=false){
+ const list=[],sets=[];
+ if(ends.every(t=>v[t])&&ends.some(t=>v[t]===2))return [{kind:'orphans'}];
+ let pairs=0;
+ for(const n of v){
+  if(n===2)pairs++;
+ }
+ if(pairs===7){list.push({kind:'pairs'});if(one)return list}
+ function make(i,pair){
+  while(i<34&&!v[i])i++;
+  if(i===34){if(sets.length===4&&pair>=0)list.push({kind:'sets',pair,sets:sets.slice()});return}
+  if(pair<0&&v[i]>=2){
+   v[i]-=2;make(i,i);v[i]+=2;if(one&&list.length)return
+  }
+  if(v[i]>=3){
+   v[i]-=3;sets.push({t:i,trip:true});make(i,pair);sets.pop();v[i]+=3;if(one&&list.length)return
+  }
+  if(i<27&&i%9<7&&v[i+1]&&v[i+2]){
+   v[i]--;v[i+1]--;v[i+2]--;sets.push({t:i,trip:false});make(i,pair);sets.pop();
+   v[i]++;v[i+1]++;v[i+2]++
+  }
+ }
+ make(0,-1);
+ return list
+}
+function waiting(v){
+ let result=[];
+ for(let i=0;i<34;i++)if(v[i]<4){
+  v[i]++;if(forms(v,true).length)result.push(i);v[i]--
+ }
+ return result
+}
+// Pair / incomplete sequence / complete set search on a closed 13-tile hand.
+function distance(v){
+ let k=0,p=0,c=0,h=0;
+ for(let i=0;i<34;i++)if(v[i]){
+   k++;if(v[i]>=2)p++;
+   if(edge(i)){c++;if(v[i]>=2)h=1}
+ }
+ let best=Math.min(6-p+Math.max(0,7-k),13-c-h);
+ function solve(i,m,d,b,left){
+   while(i<34&&!v[i])i++;
+   const value=8-2*m-Math.min(d,4-m)-b;
+   if(value<best)best=value;
+   if(i===34||best<=0||left<2||m===4||value-Math.ceil(2*left/3)>=best)return;
+   if(v[i]>=3){v[i]-=3;solve(i,m+1,d,b,left-3);v[i]+=3}
+   if(i<27&&i%9<7&&v[i+1]&&v[i+2]){
+    v[i]--;v[i+1]--;v[i+2]--;solve(i,m+1,d,b,left-3);v[i]++;v[i+1]++;v[i+2]++
+   }
+   if(v[i]>=2){
+    v[i]-=2;
+    if(!b)solve(i,m,d,1,left-2);
+    if(m+d<4)solve(i,m,d+1,b,left-2);
+    v[i]+=2
+   }
+   v[i]--;
+   if(i<27&&m+d<4)for(let a=1;a<=2&&i%9+a<9;a++)if(v[i+a]){
+    v[i+a]--;solve(i,m,d+1,b,left-2);v[i+a]++
+   }
+   solve(i+1,m,d,b,left-1-v[i]);v[i]++
+ }
+ solve(0,0,0,0,13);
+ return best
+}
+const winds=t=>t===27||t===28||dragon(t);
+function reward(han,fu,tsumo,limit=false){
+ const basic=limit||han>=13?8000:han>=11?6000:han>=8?4000:han>=6?3000:han>=5?2000:Math.min(2000,fu*2**(han+2));
+ const round=n=>100*Math.ceil(n/100);
+ const tag=basic===8000?(limit?'役満':'数え役満'):basic===6000?'三倍満':basic===4000?'倍満':basic===3000?'跳満':basic===2000?'満貫':'';
+ return {tag,points:tsumo?round(basic)*2+round(basic*2):round(basic*4)}
+}
+// Child, East round / South seat. Enumerate every use of the finishing tile.
+// A triplet completed by ron is open for fu and sanankou/suuankou only.
+function judge(hand,id,tsumo,riichi,front,back,ippatsu=false){
+ const all=[...hand,id],types=all.map(typeOf),v=counts(types),win=typeOf(id);
+ const shapes=forms(v);
+ if(!shapes.length)return null;
+ const frog=types.every(green),honors=types.some(t=>t>=27),same=new Set(types.filter(t=>t<27).map(suitOf)).size===1;
+ const orphan=types.every(edge),pure=types.every(t=>!edge(t));
+ const ykm=frog?'蛙一色':types.every(t=>t>=27)?'字一色':!honors&&orphan?'清老頭':
+  same&&!honors&&[0,9,18].some(o=>[3,1,1,1,1,1,1,1,3].every((n,i)=>v[o+i]>=n))?'九蓮宝燈':'';
+ const indicators=[front,...(riichi?[back]:[])];
+ let best=null;
+ function accept(roles,fu,jackpot){
+  let han=0;
+  if(jackpot)roles=[[jackpot,13]];
+  else{
+   if(!roles.length)return;
+   for(let i=0;i<indicators.length;i++)if(Number.isInteger(indicators[i])){
+    const n=v[dora(typeOf(indicators[i]))];
+    if(n)roles.push([i?'裏ドラ':'ドラ',n])
+   }
+   const n=all.filter(red).length;if(n)roles.push(['赤ドラ',n])
+  }
+  for(const [,w] of roles)han+=w;
+  const result={roles,han,fu,tsumo,frog,indicators,tiles:all,...reward(han,fu,tsumo,!!jackpot)};
+  if(!best||result.points>best.points||result.points===best.points&&han>best.han)best=result
+ }
+ for(const shape of shapes){
+  const basic=[];
+  if(riichi)basic.push(['リーチ',1]);
+  if(riichi&&ippatsu)basic.push(['一発',1]);
+  if(tsumo)basic.push(['門前ツモ',1]);
+  if(pure)basic.push(['タンヤオ',1]);
+  if(same)basic.push(honors?['混一色',3]:['清一色',6]);
+  if(honors&&orphan)basic.push(['混老頭',2]);
+  if(shape.kind==='orphans'){accept([],0,'国士無双');continue}
+  if(ykm){accept([],0,ykm);continue}
+  if(shape.kind==='pairs'){accept([...basic,['七対子',2]],25);continue}
+  const {pair,sets}=shape,seq=sets.filter(s=>!s.trip).map(s=>s.t),tri=sets.filter(s=>s.trip).map(s=>s.t);
+  const wind=tri.filter(t=>t>=27&&t<=30).length,drags=tri.filter(dragon).length;
+  const uses=sets.filter(s=>s.trip?s.t===win:win>=s.t&&win<=s.t+2);
+  if(pair===win)uses.push(null);
+  for(const use of uses){
+   let closed=tri.length-(!tsumo&&use?.trip?1:0);
+   let limit=drags===3?'大三元':wind===4?'大四喜':wind===3&&pair>=27&&pair<=30?'小四喜':closed===4?'四暗刻':'';
+   if(limit){accept([],0,limit);continue}
+   const roles=basic.slice();
+   let wait=!use||!use.trip&&(win===use.t+1||win===use.t+2&&rankOf(use.t)===1||win===use.t&&rankOf(use.t)===7);
+   const pinfu=!tri.length&&!winds(pair)&&!wait;
+   if(pinfu)roles.push(['平和',1]);
+   for(const t of tri)if(winds(t))roles.push(['役牌・'+tileName(t*4),1]);
+   if(!seq.length)roles.push(['対々和',2]);
+   if(closed===3)roles.push(['三暗刻',2]);
+   if(drags===2&&dragon(pair))roles.push(['小三元',2]);
+   if(seq.length&&edge(pair)&&tri.every(edge)&&seq.every(t=>t%9===0||t%9===6))roles.push(honors?['チャンタ',2]:['純チャン',3]);
+   if(seq.some(t=>t%9===0&&seq.includes(t+3)&&seq.includes(t+6)))roles.push(['一気通貫',2]);
+   const across=arr=>arr.some(t=>t<9&&arr.includes(t+9)&&arr.includes(t+18));
+   if(across(seq))roles.push(['三色同順',2]);
+   if(across(tri))roles.push(['三色同刻',2]);
+   let twins=0;for(const n of counts(seq))twins+=n>>1;
+   if(twins)roles.push(twins===2?['二盃口',3]:['一盃口',1]);
+   let fu=20+(tsumo?(pinfu?0:2):10)+(winds(pair)?2:0)+(wait?2:0);
+   for(const t of tri)fu+=(edge(t)?2:1)*(!tsumo&&use?.trip&&use.t===t?2:4);
+   accept(roles,10*Math.ceil(fu/10),'')
+  }
+ }
+ return best
+}
+function autoCut(all,river,front){
+ const v=counts(all.map(typeOf)),seen=counts([...river,front].map(typeOf)),d=dora(typeOf(front));
+ const candidates=new Map;
+ for(const id of all)if(!candidates.has(typeOf(id))||!red(id))candidates.set(typeOf(id),id);
+ let best=null;
+ for(const [t,id] of candidates){
+  v[t]--;
+  const waits=waiting(v),away=waits.length?0:Math.max(1,distance(v));
+  const furiten=waits.some(w=>w===t||seen[w]-(typeOf(front)===w?1:0)>0);
+  const live=waits.reduce((n,w)=>n+4-v[w]-seen[w]-(w===t),0);
+  let weight=(red(id)?13:0)+(d===t?12:0)+(green(t)?1:0)+(v[t]?5:0);
+  if(t<27)for(let k of [-2,-1,1,2])if(suitOf(t+k)===suitOf(t)&&v[t+k])weight+=Math.abs(k)===1?3:2;
+  // Keep a real yakuman route over a competing single wait on seven pairs.
+  const allFrogs=waits.some(green)&&v.every((n,i)=>!n||green(i));
+  const merit=-away*1000+(furiten?-100:0)+live*18-weight+(allFrogs?500:0);
+  if(!best||merit>best.merit)best={id,merit,waits,furiten,away};
+  v[t]++
+ }
+ return best
+}
+
+// Short melodic deals. Their order is assisted, never extra copies or a
+// guaranteed payout. The hand, discards, indicators and waits decide each win.
+const melodyHands=[
+ '234m23455p34678s','123m456p678s5552z','12345678m234s22p','223344m678p3477s',
+ '22335m4466p7788s','678m234p34567s11z','456m34566p56789s','234m45677p11166z',
+ '345m456s22278p33m','123m789p23789s11z','222345m4467p567s','34567m567s22345p',
+ '345m678p234s7774z','123m23455p56789s','2233445566778p','233445m567p2345s'
+];
+const lilyHand='22334466688s66z';
+function parseTune(s){
+ let a=[];for(let [,digits,suit] of s.matchAll(/([1-9]+)([mpsz])/g))for(let digit of digits)a.push(9*'mpsz'.indexOf(suit)+Number(digit)-1);
+ return a
+}
+function makeWall(random,lily){
+ const pick=n=>Math.floor(random()*n);
+ function shuffle(a){for(let i=a.length-1;i>0;i--){let j=pick(i+1);[a[j],a[i]]=[a[i],a[j]]}return a}
+ let wall=shuffle(Array.from({length:136},(_,i)=>i));
+ const take=t=>{let i=wall.findIndex(id=>typeOf(id)===t);if(i<0)throw Error('No such tile');return wall.splice(i,1)[0]};
+ const suit=shuffle([0,1,2]),flip=!!pick(2);
+ const base=parseTune(lily?lilyHand:melodyHands[pick(melodyHands.length)]).map(t=>lily||t>=27?t:suit[suitOf(t)]*9+(flip?8-t%9:t%9));
+ const ready=waiting(counts(base));
+ const final=take(ready[pick(ready.length)]);
+ const junk=shuffle([27,28,29,30,31,32,33].filter(t=>!base.includes(t)&&!ready.includes(t)));
+ const start=shuffle(base.map(take)),extra=lily?0:pick(3),removed=shuffle(start.splice(0,extra));
+ for(let i=0;i<=extra;i++)start.push(take(junk.pop()));
+ shuffle(start);
+ const between=pick(5);
+ for(let i=0;i<between;i++){
+  const j=wall.findIndex(id=>!ready.includes(typeOf(id))&&!base.includes(typeOf(id)));
+  start.push(wall.splice(j,1)[0])
+ }
+ return [...start.slice(0,14),...removed,...start.slice(14),final,...wall]
+}
+const singers=['あか','あお','きいろ'];
+class FrogTable{
+ constructor(seed){
+  this.random=rand32(seed);this.round=0;this.bonus=false;this.bonusUsed=false;
+  this.wins=0;this.reaches=0;this.rons=0;this.frogs=0;this.earnings=0;this.last=null;this.best=null;
+  this.reset()
+ }
+ reset(){
+  this.round++;
+  const lily=this.bonus||this.random()<.025;
+  if(this.bonus){this.bonus=false;this.bonusUsed=true}
+  this.wall=makeWall(this.random,lily);
+  this.front=this.wall[130];this.back=this.wall[131];
+  this.cursor=0;this.hand=[];this.river=[];this.pond=[];this.waits=[];
+  this.reach=false;this.furiten=false;this.first=false;this.rival=0;this.done=false;
+  this.recent=null;this.cut=null
+ }
+ get next(){return this.done?null:this.wall[this.cursor]}
+ get status(){
+  if(this.done)return this.recent?.win?winTitle(this.recent.win):'流局';
+  if(this.reach)return 'リーチ　'+(this.furiten?'ツモ待ち':this.waits.map(t=>tileName(t*4+1)).join('・')+'待ち');
+  return this.hand.length<13?'集めた牌　'+this.hand.length+'枚':'捨て牌はちゃりんにおまかせ'
+ }
+ play(n){
+  if(this.done)this.reset();
+  const id=this.wall[this.cursor++],t=typeOf(id),rival=this.rival;
+  let event=this.recent={id,rival,n};
+  this.cut=null;
+  if(this.hand.length<13){
+   this.hand.push(id);this.hand.sort((a,b)=>a-b);return event
+  }
+  // One own draw, then one answering frog per beat on a miss.
+  const self=!rival;
+  if(!self)this.pond.push(id);
+  let win=(self||!this.furiten)&&(!this.reach||this.waits.includes(t))?
+   judge(this.hand,id,self,this.reach,this.front,this.back,this.first):null;
+  if(win){
+   this.wins++;if(!self)this.rons++;
+   win.kero=win.points/10;this.earnings+=win.kero;
+   if(win.frog)this.frogs++;
+   this.last=event.win={...win,rival,n};this.done=true;
+   if(!this.best||win.points>this.best.points||win.frog)this.best=this.last;
+   return event
+  }
+  if(!this.reach){
+   let all=[...this.hand,id],choice=autoCut(all,this.river,this.front);
+   this.hand=all.filter(v=>v!==choice.id).sort((a,b)=>a-b);
+   this.river.push(this.cut=choice.id);event.cut=this.cut;
+   if(choice.waits.length){
+    this.reach=event.declared=true;this.reaches++;this.first=true;this.waits=choice.waits;this.furiten=choice.furiten;
+    // When auto-discard takes another route, bring a real matching tile
+    // closer in the remaining course. Never touch the indicators or river.
+    const hit=this.wall.findIndex((tile,i)=>i>=this.cursor&&i<83&&this.waits.includes(typeOf(tile)));
+    if(hit>=this.cursor+9){
+     const dest=this.cursor+(this.furiten?4:2+Math.floor(this.random()*7));
+     [this.wall[dest],this.wall[hit]]=[this.wall[hit],this.wall[dest]]
+    }
+   }
+  }else if(self){
+   this.river.push(this.cut=id);event.cut=id;
+   this.first=false;this.rival=1
+  }else this.rival=rival%3===0?0:rival+1;
+  if(this.cursor>=83)this.done=event.draw=true;
+  return event
+ }
+}
+function winTitle(win){return (win.frog?'蛙一色　':'')+(win.tsumo?'ツモ！':'ケロン！')+' ＋'+win.kero.toLocaleString('ja-JP')+' ケロ'}
+function winDetails(w){return w.roles.map(([name,n])=>name+(w.tag==='役満'?'':' '+n+'翻')).join('・')+'　'+(w.tag||w.fu+'符 '+w.han+'翻')}
+
+
 'use strict';
 const clamp=(x,l,r)=>Math.max(l,Math.min(r,x)), rand32=a=>()=>{a=(Math.imul(a,1664525)+1013904223)>>>0;return a/4294967296};
 const MULT=[1,1,1.5,2,3,4,5,6,8], mult=n=>MULT[Math.min(8,n>>2)], cash=n=>Math.round(100*n*mult(n));
@@ -278,26 +575,24 @@ const syllable=m=>['ド','ド♯','レ','ミ♭','ミ','ファ','ファ♯','ソ
 const beatSeconds=a=>Math.max(a.bpm,.25/Math.min(...a.notes.map(n=>n[1])));
 // The score travels upward. In melody mode a second occupies 200 stage units.
 const SCALE_Y=200;
-const PRIZES=[0,900,1800,3600];
 const OFFERS={
- reach:['リーチ',300,'赤いカエル','次の分岐でロンを狙う'],
  horn:['金のラッパ',300,'5音 ×2','次の5音の基本給が2倍'],
  mouse:['ネズミ',100,'リズム','8音の打楽器と判定拡大'],
  turtle:['カメ',500,'お守り','1回だけミスを救う'],
- bird:['小鳥',300,'ハモリ','12音の高音伴奏と1音＋40円'],
+ bird:['小鳥',300,'ハモリ','12音の高音伴奏と1音＋40ケロ'],
  drum:['大太鼓',500,'大跳躍','大きく跳び、次の4音を自動演奏'],
  rabbit:['ウサギ',1000,'先導','8音の自動演奏とお守り'],
- violin:['バイオリン',800,'合奏','12音の和音と1音＋100円'],
+ violin:['バイオリン',800,'合奏','12音の和音と1音＋100ケロ'],
  rock:['ギター',1000,'4音 ×5','次の4音は判定が狭くなり基本給5倍'],
  choirTip:['合唱団',3000,'大合唱','16音の大合唱と基本給3倍'],
  route:['金の太鼓',1000,'10音 ×3','次の10音の基本給が3倍']
 };
-const ORDER=['reach','horn','turtle','mouse','reach','bird','drum','route','reach','violin','rock','rabbit','reach','choirTip'];
+const ORDER=['horn','turtle','mouse','bird','drum','route','violin','rock','rabbit','choirTip'];
 const BADGES=['','輪唱','伴奏','増収','管弦楽','黄金'];
 const FEE_X=325;
 class Run {
  constructor(mode='B',seed=17,change=true,adjust=true,stage=0,song=stage,band={},collection=null) {
-   Object.assign(this,{stage,song:SONGS[song],band,collection,spent:0,priorSpent:0,ronTotal:0,ronCount:0,riichi:0,ronAt:0,guard:false,rescued:false,miss:false,clock:0,period:BEAT,arc:92,unit:beatSeconds(SONGS[song]),tape:[],chain:0,record:0,charge:0,fever:0,train:0,bath:0,finishes:0,extra:0,streak:0,mode,seed,change,adjust,notes:[],rows:[],x:195,y:0,v:720,last:0,seconds:0,bank:0,count:0,total:0,bonus:0,paid:0,pending:false,over:false,peak:0,flash:0,look:0,lyric:0,singer:0,trail:[],power:0,factor:1,duet:0,violin:0,choir:0,boost:0,bonusPay:0,bought:0,curtain:0,slot:0});
+   Object.assign(this,{stage,song:SONGS[song],band,collection,spent:0,priorSpent:0,table:new FrogTable(seed),goldTime:0,guard:false,rescued:false,miss:false,clock:0,period:BEAT,arc:92,unit:beatSeconds(SONGS[song]),tape:[],chain:0,record:0,charge:0,fever:0,train:0,bath:0,finishes:0,extra:0,streak:0,mode,seed,change,adjust,notes:[],rows:[],x:195,y:0,v:720,last:0,seconds:0,bank:0,count:0,total:0,bonus:0,paid:0,pending:false,over:false,peak:0,flash:0,look:0,lyric:0,singer:0,trail:[],power:0,factor:1,duet:0,violin:0,choir:0,boost:0,bonusPay:0,bought:0,curtain:0,slot:0});
    const pitches=this.song.notes.map(n=>n[0]);
    this.low=Math.min(...pitches);this.high=Math.max(...pitches);
    for(let i=0;i<15;i++)this.add();
@@ -333,7 +628,7 @@ class Run {
    const rest=this.mode==='M'&&j===0&&n>1&&before>=2;
    this.rows.push({n,h,gap,dt,pitch,length,mid,branch,strong,special,duet,rest,east,p:main});
  }
- get gross(){return this.bank+this.bonus+this.extra+this.count*100+this.ronTotal+this.bonusPay}
+ get gross(){return this.bank+this.bonus+this.extra+this.count*100+this.table.earnings+this.bonusPay}
  get score(){return this.gross-this.spent}
  get level(){let s=this.score;return s>=100000?5:s>=50000?4:s>=10000?3:s>=5000?2:s>=1000?1:0}
  get rush(){return this.mode==='A'}
@@ -341,10 +636,7 @@ class Run {
  get speed(){return 340+Math.min(this.streak,11)*10}
  get stride(){return this.rush?1050:Math.max(460,218/this.period)}
  get canPay(){return !this.settled&&!this.over&&!this.miss&&this.total>0&&!this.ride}
- get pot(){return PRIZES[this.riichi]}
- get waitPitch(){
-  return this.song.id===FREESTYLE?60+basePitch[motif[(this.ronAt-1)%16]]:this.song.notes[(this.ronAt-1)%this.song.notes.length][0]
- }
+ get riichi(){return this.table.reach&&!this.table.done}
  plan(sound=-1){
    const row=this.rows[0];this.period=row.dt;
    this.arc=row.gap*.32+Math.min(62,Math.sqrt(row.gap)*3.4)+(sound===13||sound===16?9:0)+(this.boost?28:0);
@@ -353,7 +645,7 @@ class Run {
  }
  // A pinned collectible is only an offer. Pinning and previewing never pay.
  offer(row){
-   if(!row.special||this.riichi||this.ride)return null;
+   if(!row.special||this.ride)return null;
    const c=this.collection;
    if(c?.wish&&row.branch&&row.n>=8){
     const item=CATALOG.find(a=>a[0]===c.wish&&!c.owned[c.wish]);
@@ -366,9 +658,6 @@ class Run {
    const [name,cost,label]=OFFERS[id];return {id,name,cost,label}
  }
  pads(row){
-   if(this.riichi&&row.n===this.ronAt){
-    return [row.p[0],{...row.p[1],side:0,ron:true,risk:false,w:74},{...row.east,side:1,skip:true}];
-   }
    const offer=this.offer(row);
    if(!offer)return row.p;
    const projected=100*Math.max(0,row.n-this.total-1);
@@ -381,10 +670,9 @@ class Run {
     if(!buy(this.collection,this,item.id))return false;
     this.collection.wish='';this.bought++;return true
    }
-   if(this.score<item.cost||this.riichi||!OFFERS[item.id])return false;
+   if(this.score<item.cost||!OFFERS[item.id])return false;
    this.spent+=item.cost;this.bought++;
    switch(item.id){
-    case 'reach':this.riichi=1;this.ronAt=(Math.floor(this.total/4)+2)*4;break;
     case 'mouse':this.bath=9;break;
     case 'horn':this.factor=2;this.power=6;break;
     case 'bird':this.duet=13;break;
@@ -399,7 +687,6 @@ class Run {
    return true
  }
  missed(emit){
-   this.riichi=0;this.ronAt=0;
    if(this.guard){
     this.guard=false;this.rescued=true;this.chain=0;if(!this.rush)this.y=this.last;
     this.x=this.rows[0].p[0].x;this.clock=0;this.train=Math.max(this.train,2);
@@ -411,7 +698,7 @@ class Run {
    if(this.over)return;
    const row=this.rows[0];
    this.seconds+=dt;
-   for(let k of ['flash','look','lyric','singer','curtain'])this[k]=Math.max(0,this[k]-dt);
+   for(let k of ['flash','look','lyric','singer','curtain','goldTime'])this[k]=Math.max(0,this[k]-dt);
    if(this.ride)target=row.p[0].x;
    const dx=(this.ride?1450:this.stride)*dt;
    this.x=clamp(this.x+clamp(target-this.x,-dx,dx),17,373);
@@ -454,17 +741,16 @@ class Run {
    this.pending=false;this.bonus+=tip;if(tip)this.singer=.46;
    const n=prev%this.song.notes.length,[pitch,duration]=this.song.notes[n];
    const degree=clamp(motif[prev%16]+(p.side===1?2:Math.abs(this.x-p.x)>p.w*.22?Math.sign(this.x-p.x):0)+(Math.floor(prev/16)%2),0,7);
-   const note={m:p.ron?this.waitPitch:this.song.id===FREESTYLE?60+basePitch[degree]:pitch,t:p.sound,time:this.seconds};
+   const note={m:this.song.id===FREESTYLE?60+basePitch[degree]:pitch,t:p.sound,time:this.seconds};
    this.notes.push(note);if(this.notes.length>8)this.notes.shift();
-   const value=(p.gold||p.ron)&&!(this.count%4)?cash(this.count):0;
-   const ron=p.ron?this.pot:0;
-   let doubled=false,expired=false;
-   if(this.riichi&&row.n===this.ronAt){
-    if(ron){this.ronTotal+=ron;this.ronCount++;this.singer=.64}
-    if(p.skip&&this.riichi<3){this.riichi++;this.ronAt+=4;doubled=true}
-    else{if(!ron)expired=true;this.riichi=0;this.ronAt=0}
+   const value=p.gold&&!(this.count%4)?cash(this.count):0;
+   const tile=this.table.play(this.total),win=tile.win;
+   if(win){
+    win.time=this.seconds;this.singer=.58;this.lyric=.55;
+    if(win.frog){this.curtain=1.35;this.goldTime=2.2}
    }
    const complete=n+1===this.song.notes.length;
+   if(complete&&this.song.id===0&&this.chain>=this.song.notes.length&&!this.table.bonusUsed)this.table.bonus=true;
    const earned=(before.power?(before.factor-1)*100:0)+(before.duet?40:0)+(before.violin?100:0)+(before.level>=3?25:0);
    this.bonusPay+=earned;
    const add=(hadFever?100:0)+(fast&&!hadFever&&!before.ride?50:0)+(p.risk?200:0)+(complete?1000:0);
@@ -474,7 +760,7 @@ class Run {
    if(rank>=2)band.chord=true;
    if(rank>=4||this.choir)Object.assign(band,{choir:true,beat:true,chord:true});
    if(this.duet)band.sui=true;if(this.violin)band.chord=true;if(this.bath)band.beat=true;
-   const out={type:'note',pitch:note.m,note,pad:p,h:row.h,x:p.x,up:fast,n:this.total,amount:value,ron,doubled,expired,tip,time:this.seconds,complete,add,stage:this.stage,
+   const out={type:'note',pitch:note.m,note,pad:p,h:row.h,x:p.x,up:fast,n:this.total,amount:value,tile,win,tip,time:this.seconds,complete,add,stage:this.stage,
     stash:this.count,precise:Math.abs(this.x-p.x)<p.w*.2,echo:this.mode==='D'||p.sound===17,tune:value?this.notes.slice(-4):null,band,fever:hadFever,follow:this.tape.length>3?this.tape.at(-4)[1][0][2]:note.m,
     purchase,earned,levelUp:rank>before.level?rank:0,violin:this.violin,accent:row.strong};
    this.trail.push({x:p.x,h:row.h,m:note.m,time:this.seconds});if(this.trail.length>24)this.trail.shift();
@@ -524,15 +810,21 @@ function scoreMusic(e){
  const m=e.pitch,t=e.note.t,b=e.band||{},lead=m;
  const a=[[0,t,lead,e.accent?.345:.294]];
  if(e.purchase){
-  if(e.purchase.id==='reach')a.push([0,6,lead,.19],[.105,7,lead+7,.15]);
-  else if(e.purchase.id==='horn')a.push([0,3,lead,.19],[.07,0,lead+12,.14]);
+  if(e.purchase.id==='horn')a.push([0,3,lead,.19],[.07,0,lead+12,.14]);
   else if(['drum','route'].includes(e.purchase.id))a.push([0,13,48,.21],[.068,13,43,.15]);
   else if(e.purchase.id==='rock')a.push([0,11,lead,.2],[.046,11,lead+7,.18]);
   else a.push([.02,14,lead+12,.15],[.105,3,lead+7,.09])
  }
  if(e.violin)a.push([.025,12,lead+7,.077]);
 
- if(e.ron)a.push([0,4,lead,.23],[.085,7,lead+7,.21],[.16,6,lead+12,.23],[.21,14,lead+19,.12]);
+ if(e.tile?.declared)a.push([.012,6,lead,.15],[.10,7,lead+7,.12]);
+ if(e.tile?.rival&&!e.win)a.push([.035,[0,6,7,4][e.tile.rival],lead,.11]);
+ if(e.win){
+  const w=e.win;
+  a.push([.025,w.tsumo?3:4,lead,.17],[.084,7,lead+7,.14],[.163,6,lead+12,.15]);
+  if(w.han>=5)a.push([.18,14,lead+19,.09]);
+  if(w.frog)a.push([.22,4,lead-12,.12],[.29,6,lead,.11],[.36,7,lead+12,.12])
+ }
  const bass=lead-12;
  if(e.n%2===1)a.push([.009,5,bass,.062]);
  if(e.echo||e.precise)a.push([.123,0,lead+12,.033]);
@@ -892,7 +1184,7 @@ function coin(x,y,s=1,w=1){
 }
 function frog(x,y,s,jump=0,face='smile',side=0,kind=0,blink=false,tilt=0){
  pos(x,y,s,tilt);
- const golden=kind===0&&typeof run!=='undefined'&&run&&run.level>=5;
+ const golden=kind===0&&typeof run!=='undefined'&&run&&(run.level>=5||run.goldTime>0);
  const dark=['#27412a','#08483f','#693c1b'][kind],skin=[['#ecff77','#abee3c','#5ab533'],['#aaffcc','#4fd390','#209270'],['#fff0a4','#ffbd53','#dc7c30']][kind],green=golden?grad(-48,22,"#fffda2","#ffd12f","#e58517"):grad(-48,22,...skin),foot=grad(-7,25,skin[1],skin[2]);
  const sing=face==='sing',save=face==='save',open=sing||face==='joy',slim=kind===1;
  g.scale(slim?.85:1,kind===2?.85:1);
@@ -1026,6 +1318,130 @@ function homeScene(t){
  end()
 }
 
+// Painted faces stay legible on systems without a mahjong glyph font.
+const designs=new Map;
+function frogMark(n,color='#49bd55'){
+ const ink='#075038';
+ for(let d of [-1,1])ellipse(10*d,-17,7.8,8.5,color,ink,1.9);
+ ellipse(0,-7,20.6,13.2,color,ink,1.8);
+ ellipse(0,-3,14.5,7.8,'#e7ffad');
+ for(let d of [-1,1]){
+  if(n===4||n===32){pos(10*d,-16);path('M-3 0 Q0 -6 3 0',null,ink,2.3);end()}
+  else{ellipse(10*d,-17,4.2,5.6,'#fff');ellipse(10*d,-16,2.9,3.8,'#093e2c');ellipse(10*d-1,-17.9,1.1,1.2,'#fff')}
+  ellipse(d*14,-7,3,1.9,'#ffac71')
+ }
+ if(n===3||n===6||n===32)path('M-6 -7 Q0 -4 6 -7 Q1 6 -6 -7','#584031',ink,1.4);
+ else path('M-7 -7 Q0 0 7 -7',null,ink,2.3);
+ if(n===8){ellipse(0,-14,1.7,1.7,'#fffad9');ellipse(-4,-13,1,1,'#fffad9');ellipse(4,-13,1,1,'#fffad9')}
+}
+function face(id,x,y,size=1,a=0){
+ const t=typeOf(id),code=red(id)?t+34:t;
+ if(!designs.has(code)){
+  const img=document.createElement('canvas');img.width=120;img.height=160;
+  let previous=g;g=img.getContext('2d');
+  try{
+   g.scale(2,2);g.translate(30,40);g.lineJoin='round';g.lineCap='round';
+   const n=rankOf(t),s=suitOf(t),leaf=green(t),c=red(id)?'#cf123b':['#ac1e39','#154ba4','#116660','#262e57'][s];
+   rect(-28,-32,56,71,'#062c43',9);
+   rect(-27,-35,54,72,leaf?'#0f9e69':'#52a2bb',8,'#102847',1.7);
+   rect(-27,-37,54,68,leaf?'#f7ffdc':'#fff7df',8,'#fffefa',1.8);
+   if(leaf){
+    frogMark(t===32?t:n,t===32?'#34c88a':n===8?'#a6d62f':'#71d756');
+    words(t===32?'發':String(n),0,17,25,'#07543e','#ddffb9',1.1)
+   }else if(s===3){
+    if(t===31)rect(-16,-27,32,48,null,3,'#3664a9',4);
+    else words('東南西北白發中'[t-27],0,-1,44,t===33?'#be193b':c,'#fff1cb',.4)
+   }else{
+    words(String(n),0,-16,32,c,'#fff3c7',.01);
+    if(s===0)words('萬',0,14,26,'#b51e36','#fff6ce',.1);
+    if(s===1)for(let k=0;k<n;k++){
+     const columns=n<4?n:Math.ceil(n/3),rows=Math.ceil(n/columns),wide=n<4?13:11,high=25/rows;
+     let x=(k%columns-(columns-1)*.5)*wide,y=14+(Math.floor(k/columns)-(rows-1)*.5)*high;
+     ellipse(x,y,n<4?5.5:3.8,n<4?5.5:3.8,k%2&&n!==5?'#1a72a3':'#ce2941');
+     ellipse(x,y,1.6,1.6,'#ffefc8')
+    }
+    if(s===2){for(let k=-1;k<=1;k++){
+     rect(-3+11*k,3,6,21,k===0?'#cf2641':'#176452',3);rect(-4+11*k,12,8,3,'#9bc777',1)
+    }}
+   }
+   designs.set(code,img)
+  }finally{g=previous}
+ }
+ pos(x,y,size,a);g.drawImage(designs.get(code),-30,-40,60,80);end()
+}
+function drawPack(canvas,hand,slots=14,fresh=null){
+ let old=g;if(!canvas.getContext)return;
+ g=canvas.getContext('2d');
+ try{
+  g.clearRect(0,0,canvas.width,canvas.height);
+  const dx=canvas.width/slots,scale=Math.min(dx/60,canvas.height/84);
+  for(let i=0;i<slots;i++){
+   const x=dx*(i+.5),y=canvas.height/2;
+   if(i>=hand.length){pos(x,y,scale);rect(-25,-31,50,62,'#0c1934',7,'#aaf5ea51',2);end();continue}
+   if(hand[i]===fresh){pos(x,y,scale);rect(-29,-40,58,80,'#ffdf4b',8,'#ffea67',1.5);end()}
+   face(hand[i],x,y,scale*(hand[i]===fresh?.89:1))
+  }
+  canvas.setAttribute('aria-label',hand.map(tileName).join('、')||'手牌0枚')
+ }finally{g=old}
+}
+function pickup(r,row,y,t,tight){
+ const m=r.table;
+ if(m.next===null)return;
+ const wobble=reduced?0:Math.sin(6*t)*2;
+ const pad=row.p[0];
+ let x=row.branch?132:pad.x>230?pad.x+pad.w*.5+17:pad.x-pad.w*.5-17;
+ if(row.duet)x=pad.x+pad.w*.5+16;
+ if(row.branch&&r.mode==='C')x-=5;
+ const yy=y+(tight?0:-8)+wobble;
+ x=clamp(x,17,373);
+ if(m.rival){
+  pos(x,yy-20,.5);
+  frogMark(2,['','#f37c77','#5cc8f5','#ffd65e'][m.rival]);end()
+ }
+ if(green(typeOf(m.next))&&!reduced)glow(x,yy,25,'#97ffbcaa');
+ face(m.next,x,yy,tight||row.branch?.321:.4,-.08)
+}
+function rack(r){
+ const m=r.table,ev=m.recent,w=m.last,show=w&&r.seconds-w.time<1.62;
+ let ids=m.hand,text='',fresh=ev?.id;
+ if(show){
+  ids=w.tiles;fresh=ids.at(-1);
+  text=winTitle(w)+(w.frog?'':"　"+(w.tag||w.roles.find(q=>!['リーチ','一発','門前ツモ'].includes(q[0]))?.[0]||w.roles[0][0]))
+ }else if(m.reach){
+  text=m.status;
+  if(ev.rival)text+='　'+singers[ev.rival-1]+'の'+tileName(ev.id);
+  else if(!ev.declared)text+='　仲間の番！';
+  if(text.length>24)text='リーチ　'+(m.furiten?'ツモ待ち':m.waits.length+'種待ち')+'　'+(ev.rival?singers[ev.rival-1]+'の'+tileName(ev.id):'')
+ }else if(ev?.draw)text='流局　次の手へ';
+ else if(m.cut!==null)text='ちゃりんが'+tileName(m.cut)+'を捨てたよ';
+ else text=m.hand.length<13?'手牌 '+m.hand.length+' 枚　·　捨て牌はおまかせ':'13枚そろった！';
+ if(!show&&ev?.rival&&!ev.win)ids=[...ids,ev.id];
+ $('rack').className=show?w.frog?'jackpot':'won':m.reach?'locked':'';
+ $('mj').textContent=text;
+ drawPack($('fan'),ids,14,fresh)
+}
+function showTable(id,m){
+ const box=$(id);box.replaceChildren();
+ const pause=id==='brief',w=m.best;
+ if(!pause&&!w)return;
+ function row(ids){
+  let el=node(box,'canvas','strip');el.width=1092;el.height=104;
+  drawPack(el,ids,14,ids.length===14?ids.at(-1):null)
+ }
+ if(pause&&!(m.recent?.win&&m.recent.win===w)){
+  node(box,'div','deal',m.status);
+  row(m.done&&m.last?.n===m.recent?.n&&m.last?m.last.tiles:m.hand);
+  node(box,'div','detail','ドラ表示牌　'+tileName(m.front)+(m.cut!==null?'　捨て牌　'+tileName(m.cut):''));
+ }
+ if(w){
+  node(box,'div','deal',(m.wins>1?'最高の手　':'')+winTitle(w));
+  row(w.tiles);
+  node(box,'div','detail',winDetails(w)+'　'+w.points.toLocaleString('ja-JP')+'点');
+  node(box,'div','detail','ドラ表示牌　'+w.indicators.map(tileName).join('・裏 ')+(w.rival?'　'+singers[w.rival-1]+'からロン':''));
+ }
+}
+drawPack($('collection'),[19,20,21,23,25,32].map(t=>4*t),6)
+
 let profile=dataFrom(read2()),stage=profile.stage,light=false,demo=0,toastTimer=0,roomTab='楽曲',poor=false;
 function read2(){try{return localStorage.getItem('kj2.save')}catch{return null}}
 function write2(){try{localStorage.setItem('kj2.save',JSON.stringify(profile));poor=false}catch{if(!poor)toast('保存できないため、今回の画面内でのみ有効です');poor=true}}
@@ -1101,7 +1517,7 @@ function drawRedone(){playback=null;drawBackdrop()}
 function ending(){
  stopDemo();const p=box('月はいくら？');
  node(p,'div','shine','☾　黄金の月を手に入れた！');
- for(let s of ['「月、ください！」','10万を差し出すと、お月さまはひとこと。','「それはね、今夜の出演料だよ」','ちゃりんが首をかしげたそのとき、池じゅうのカエルと、空いっぱいの星が歌いだしました。','こうして今夜も、カネの為にカエルは鳴く。'])node(p,'p','',s);
+ for(let s of ['「月、ください！」','10万ケロを差し出すと、お月さまはひとこと。','「それはね、今夜の出演料だよ」','ちゃりんが首をかしげたそのとき、池じゅうのカエルと、空いっぱいの星が歌いだしました。','こうして今夜も、カネの為にカエルは鳴く。'])node(p,'p','',s);
  node(p,'div','').id='musicReadout';p.append(act('音楽室に戻る',()=>{stopDemo();room()}));if(sound.on)hear(4)
 }
 function selectSong(i){
@@ -1124,7 +1540,7 @@ function room(same=false){
    if(here)item.querySelector('.info').classList.add('shine')
   }
  }else if(roomTab==='持ち物'){
-  node(p,'div','note','貯金 '+money(profile.balance)+'。「舞台に出す」で1品を無料指定。8音ごとの分岐に現れた値札に乗ると入手。リーチ中や自動演奏中はお休みです。');
+  node(p,'div','note','貯金 '+money(profile.balance)+'。「舞台に出す」で1品を無料指定。8音ごとの分岐に現れた値札に乗ると入手。自動演奏中はお休みです。');
   for(const [id,name,cost,desc,cat] of ITEMS){
    let b;
    if(!profile.owned[id])b=prizeButton(id);
@@ -1161,7 +1577,7 @@ function moreChoices(){
  if(run.tape.length)p.append(act('演奏を聴く',()=>audition(run.tape,'リプレイ'),true));
  p.append(act('音楽室',()=>{run=null;openRoom()},true))
 }
-const sound=new Sound(),money=n=>n.toLocaleString('ja-JP')+' 円';
+const sound=new Sound(),money=n=>n.toLocaleString('ja-JP')+' ケロ';
 let state='home',mode='B',cam=0,run=null,target=195,keys=new Set,owner=null,px=0,fx=[],lastFrame=0,elapsed=0,acc=0,scoreLine='',playSeed=17,playTip=true,adjust=true;
 const frames=[],perf={count:0,max:0},coarse=matchMedia('(pointer:coarse)').matches;
 function read(k,d=''){try{return localStorage.getItem('kj1.'+k)??d}catch{return d}}
@@ -1181,7 +1597,7 @@ function controlsClear(){owner=null;keys.clear();if(run)target=run.x}
 function view(next){
  if(demo)stopDemo();$('toast').hidden=true;state=next;let modal=!['home','play'].includes(next);
  $('home').hidden=next!=='home';$('curtain').hidden=!modal;$('top').hidden=modal;
- $('cue').hidden=next!=='play';$('pause').hidden=next!=='play';$('bag').hidden=next!=='play';
+ $('cue').hidden=next!=='play';$('rack').hidden=next!=='play';$('pause').hidden=next!=='play';$('bag').hidden=next!=='play';
  $('lab').textContent=next==='play'?'手取り':'ベスト';
  $('places').hidden=next!=='home';$('meter').hidden=next!=='play';
  $('extra').hidden=next!=='room';$('more').hidden=next!=='end';
@@ -1215,16 +1631,12 @@ function hud(){
  let next=r.rows.slice(0,4).find(q=>q.branch||q.duet&&r.offer(q));
  let upcoming=next&&r.offer(next);
  let title='',line='';
- if(r.riichi){
-  title='リーチ　'+syllable(r.waitPitch)+'待ち　＋'+money(r.pot);
-  line='中央でロン　'+(r.riichi<3?'右で次は＋'+money(r.pot*2):'これが最後のチャンス')
- }else if(r.ride){
+ if(r.ride){
   title='仲間が先導中　あと'+r.train+'音';line='自動で無料の道へ'
  }else if(upcoming){
   const cost=upcoming.cost,canAfford=r.score+(upcoming.keep?r.collection.balance:0)>=cost;
   title='右　'+upcoming.name+'　−'+money(cost);
-  if(upcoming.id==='reach')line='左で換金　中央で貯める　右でリーチ';
-  else if(upcoming.keep)line='貯金を先に使って入手';
+  if(upcoming.keep)line='貯金を先に使って入手';
   else line=OFFERS[upcoming.id][3];
   if(!canAfford&&next.n-r.total===1)line='残高不足のため、右も無料で通過'
  }else{
@@ -1232,20 +1644,23 @@ function hud(){
   line='左の金貨で換金　中央で貯める'
  }
  if(!r.total){title=r.rush?'楽器に触れて上へ！':'光る楽器をめざそう';line=coarse?'指で左右にスライド':'マウスか左右キーで移動'}
- $('cue').className=r.riichi?'ron':upcoming?'risk':'';
+ const latest=fx.at(-1);
+ if(latest&&latest.n===r.total&&latest.purchase&&$('toast').hidden)line=latest.purchase.name+'　−'+money(latest.purchase.cost);
+ $('cue').className=upcoming?'risk':'';
+ rack(r);
  $('lineA').textContent=title;$('lineB').textContent=line
 }
 
 function start(){
  if(!['home','guide','end'].includes(state))return;
  $('toast').hidden=true;stopDemo();sound.wake();sound.play([[0,1,60,.17],[.07,0,67,.12]]);
- syncData();run=new Run(mode,playSeed,playTip,adjust,stage,profile.picks[stage],ensemble(),profile);fx=[];cam=0;controlsClear();scoreLine='';acc=0;lastFrame=performance.now();
+ syncData();playSeed=Math.floor(Math.random()*4294967296);run=new Run(mode,playSeed,playTip,adjust,stage,profile.picks[stage],ensemble(),profile);fx=[];cam=0;controlsClear();scoreLine='';acc=0;lastFrame=performance.now();
  view('play');hud();canvas.focus({preventScroll:true})
 }
 function pause(){
  if(state!=='play')return;syncData();
  sound.stop();controlsClear();$('status').textContent=modes[mode]+'　'+run.chain+' コンボ　'+money(run.score);
- $('toast').hidden=true;view('pause')
+ $('toast').hidden=true;view('pause');showTable('brief',run.table)
 }
 function resume(){
  if(state!=='pause')return;
@@ -1262,24 +1677,23 @@ function caught(e){
    $('toast').hidden=true;controlsClear();
    const [record,delta]=finish();
    view('end');sound.play(scoreMusic(e));
-   $('badge').textContent=modes[mode]+(e.score>record?'　ベスト更新！':'　ベスト '+money(record));
+   $('badge').textContent=modes[mode]+'　'+run.record+'コンボ　'+(e.score>record?'　ベスト更新！':'　ベスト '+money(record));
    $('big').textContent=money(e.score);
-   $('bill').innerHTML=[['確定済み',money(run.bank)],['持ち帰り（'+run.count+'音）',money(run.count*100)],['おつり',money(run.bonus)],['疾走・完奏など',money(run.extra)],['ケロン！ '+run.ronCount+'回',money(run.ronTotal)],['投げ銭・楽器・所持特典',money(run.bonusPay)],['今回の稼ぎから使用','−'+money(run.spent)],['貯金から使用','−'+money(run.priorSpent)],['最高コンボ',run.record+' 回'],['高さ',Math.floor(run.peak/10)+' m'],['貯金残高',money(profile.balance)]].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('');
+   $('bill').innerHTML=[['確定済み',money(run.bank)],['持ち帰り（'+run.count+'音）',money(run.count*100)],['おつり',money(run.bonus)],['疾走・完奏など',money(run.extra)],['麻雀のおまけ　'+run.table.wins+'回',money(run.table.earnings)],['投げ銭・楽器・所持特典',money(run.bonusPay)],['今回の稼ぎから使用','−'+money(run.spent)],['貯金から使用','−'+money(run.priorSpent)],['最高コンボ',run.record+' 回'],['高さ',Math.floor(run.peak/10)+' m'],['貯金残高',money(profile.balance)]].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('');
    $('endText').textContent='手取り ＋'+money(delta)+'　'+(run.finishes?run.finishes+'回完奏！':run.total<3?'光る楽器を追いかけよう！':'完奏まであと '+(run.song.notes.length-run.total%run.song.notes.length)+' 音');
-   moreChoices();return
+   showTable('highlights',run.table);moreChoices();return
  }
  profile.seen[e.pad.sound]=true;
+ if(e.complete)profile.clear[run.song.id]=(profile.clear[run.song.id]||0)+1;
  if(e.purchase){
   const u=e.purchase;
   if(u.keep){write2();run.band=ensemble();drawRedone()}
   toast(u.name+(u.keep?' を入手！':'！')+'　−'+money(u.cost))
  }
- else if(e.ron)toast('ケロン！ '+syllable(e.pitch)+'で ＋'+money(e.ron)+'！');
- else if(e.doubled)toast('見送り！ 次の中央で＋'+money(run.pot));
- else if(e.expired)toast('リーチ終了。次のチャンスへ！');
- else if(e.complete)toast('完奏！ ＋1,000円　アンコール！');
+ else if(e.complete)toast('完奏！ ＋1,000ケロ　アンコール！');
  else if(e.levelUp)toast(BADGES[e.levelUp]+'！ 手取り '+money(run.score));
  else if(e.goFever)toast('フィーバー！ 8音のボーナス');
+ if(e.win||run.riichi||run.table.last&&run.seconds-run.table.last.time<1.62)$('toast').hidden=true;
  fx.push({...e,born:run.seconds});hud();
 }
 // A vertical stave, a highlighted next note and a quiet trail of played notes.
@@ -1344,22 +1758,16 @@ function animal(id){
  else ellipse(0,4,2.4,2.2,'#693349')
 }
 function token(p,y,t,tight){
- const item=p.offer,id=item?.id,active=p.ready||p.ron;
+ const item=p.offer,id=item.id,active=p.ready;
  pos(p.x,y);
- if(active)glow(0,-3,58,p.ron||id==='reach'?'#ff4b539b':'#ffcc49aa');
+ if(active)glow(0,-3,58,'#ffcc49aa');
  rect(-42,-2,84,17,active?grad(-2,15,'#fff4a6','#ffb638','#ed7629'):'#8aa4ad',6,'#352342',2);
  rect(-39,0,78,3,active?'#fff8d6':'#c7e1ea',2);
  for(let k=-3;k<=3;k++)ellipse(k*10,9,2,2,active?'#95442e':'#546283');
  pos(0,-12+(reduced?0:1.35*Math.sin(t*4)));
- if(p.ron){
-  rect(-28,-21,56,34,'#17785e',6,'#29163e',1.8);rect(-27,-22,54,30,'#fff9d9',5,'#ffc968',2);
-  words('ロン',0,-6,20,'#be2241','#fffde8',1)
- }else if(id==='reach'||id==='choirTip'){
+ if(id==='choirTip'){
   frog(0,-1,.39,.12,'sing',-.22,1);
-  if(id==='reach'){
-   path('M-16 -16 Q0 -11 16 -16 L17 -10 Q0 -6 -17 -10Z','#e82637','#82192a',1);
-   path('M13 -12 L30 -18 L25 -11 L29 -7Z','#ef3547','#8d1229',1);ellipse(0,-12,2.5,2.5,'#fff8c2')
-  }else{noteIcon(-28,3,.7,'#fffbc3');noteIcon(27,3,.7,'#fffbc3')}
+  noteIcon(-28,3,.7,'#fffbc3');noteIcon(27,3,.7,'#fffbc3')
  }else if(['mouse','bird','turtle','rabbit'].includes(id))animal(id);
  else if(id==='drum'||id==='route'){
   rect(-22,-16,44,23,'#e15937',7,'#66294b',2);ellipse(0,-15,22,6,'#ffea96','#633049',2);
@@ -1377,10 +1785,10 @@ function token(p,y,t,tight){
   rect(-14,-23,28,30,'#fff3c8',3,'#883e37',2);noteIcon(2,1,.8,'#c53457')
  }
  end();
- const sub=p.ron?'＋'+rCash(run.pot)+'円':active?'−'+rCash(item.cost)+'円':'残高不足';
- const title=p.ron?'':item.id==='reach'?'リーチ':item.keep?item.name:item.label;
+ const sub=active?'−'+rCash(item.cost)+'ケロ':'残高不足';
+ const title=item.keep?item.name:item.label;
  if(!tight&&title)sign(title,0,-49,active?'#52213d':'#34475b',active?'#ffc588':'#acb6cb',106,14);
- sign(sub,0,tight?5:25,active?p.ron?'#aa153d':'#7c2037':'#3a5268',active?'#ffda74':'#9fb7c9',95,14);
+ sign(sub,0,tight?5:25,active?'#7c2037':'#3a5268',active?'#ffda74':'#9fb7c9',95,14);
  end()
 }
 function rCash(x){return x.toLocaleString('ja-JP')}
@@ -1392,12 +1800,12 @@ function showNotes(r,off,t,base){
   const pads=r.pads(row),tight=row.gap<82||(r.rows[i+1]?.gap||90)<82;
   for(const p of pads){
    pos(0,0);g.globalAlpha=i===0?1:i<3?.94:.76;
-   if(p.offer||p.ron)token(p,y,t,tight);
+   if(p.offer)token(p,y,t,tight);
    else {
     if(!i&&!reduced)glow(p.x,y,63,'#90ffee66');
-    if(p.gold||p.skip||row.branch&&p.side===1){
+    if(p.gold||row.branch&&p.side===1){
      pad(tight?{...p,gold:false}:p,y,t,!i);
-     let label=p.gold?'換金':p.skip?r.riichi===3?'見送り終了':'見送り ×2':p.risk?'貯める ＋200':'貯める';
+     let label=p.gold?'換金':p.risk?'貯める ＋200':'貯める';
      if(p.gold&&i<4)label='換金 '+rCash(cash(r.count+i+1));
      sign(label,p.x,y+(tight?7:34),p.gold?'#64311e':'#093456',p.gold?'#ffdb56':'#79e4d9',102,13.8,p.gold?'#fff1a0':'#cdfff8')
     }else{
@@ -1410,6 +1818,7 @@ function showNotes(r,off,t,base){
    }
    end()
   }
+  if(!i)pickup(r,row,y,t,tight);
   if(row.rest&&row.gap>=100){
    pos(row.mid,y+row.gap*.35);g.globalAlpha=.72;ellipse(0,0,25,6,'#b2faff42','#a5e4fc',1.2);
    words('休',0,-9,13,'#fffbd8');end()
@@ -1443,6 +1852,9 @@ function drawPlaying(t){
     if(i%3===0)noteIcon(dx,dy,.54,i%2?'#82ffed':'#ffd949',q*.4);
     else glint(dx,dy,7,e.amount?'#ffda32':'#fdffe5')
    }
+   if(e.win?.frog&&!reduced)for(let j=0;j<12;j++){
+    const a=TWO*j/12;glint(q*130*Math.cos(a),q*92*Math.sin(a),11,'#ffde48')
+   }
    if(e.amount&&profile.owned.gold&&!reduced)for(let j=0;j<7;j++)coin((j-3)*q*25,-Math.sin(Math.PI*q)*(42+14*(j%3)),.49);
    end()
  }
@@ -1450,11 +1862,10 @@ function drawPlaying(t){
  if(r.level||r.duet||r.bath||r.choir||r.riichi||r.singer>0||r.fever>0||r.band.sui||r.band.dai||r.band.choir)for(let d of [-1,1]){
   if(!(d===1&&(r.riichi||r.duet||r.level))&&!(d===-1&&(r.bath||r.level>=2))&&!r.choir&&!r.singer&&!r.fever&&!r.band.choir&&!r.band[d<0?'sui':'dai'])continue;
   let q=Math.max(r.singer/.46,r.flash/.2);frog(d<0?38:352,64+q*7,.48,.4,'sing',0,d<0?1:2);noteIcon(d<0?70:320,41,.49,'#ffef91');
-  if(r.riichi&&d===1){rect(307,1,53,27,'#ffffde',10,'#b63450',2);words(syllable(r.waitPitch)+'♪',333,15,16,'#af2045','#fffee0',1)}
  }
  const expression=r.lyric>0?'sing':r.look>0?'save':k>.3?'joy':'smile';
  let dir=r.look>0?-1:clamp((target-r.x)/12,-1,1),tilt=dir*.12;
- if(r.level>=5)glow(r.x,yy-18,60,'#ffcd36cd');
+ if(r.level>=5||r.goldTime)glow(r.x,yy-18,60,'#ffcd36cd');
  frog(r.x,yy-17,.563+.025*k,Math.min(.99,Math.abs(k)*.8+.28),expression,dir,0,false,tilt);
  if(r.total>0){
    const e=fx.at(-1);
@@ -1462,13 +1873,11 @@ function drawPlaying(t){
    if(r.power)msg='基本給 ×'+r.factor+'　残り'+r.power+'音';
    else if(r.level)msg=BADGES[r.level]+'　'+msg;
    if(e&&r.seconds-e.born<.58){
-    if(e.ron)msg='ケロン！ ＋'+money(e.ron);
-    else if(e.amount)msg='チャリン！ '+money(e.amount);
-    else if(e.tip)msg='おつり ＋100円';
+    if(e.amount)msg='チャリン！ '+money(e.amount);
+    else if(e.tip)msg='おつり ＋100ケロ';
     else if(e.purchase)msg=e.purchase.name+'！';
-    else if(e.doubled)msg='次は＋'+money(r.pot)
    }
-   if($('toast').hidden!==false&&!r.miss)words(msg,195,78,17,'#fff6c1')
+   if($('toast').hidden!==false&&!r.miss&&H>=680)words(msg,195,46,16,'#fff6c1')
  }
  end()
 }
@@ -1546,5 +1955,6 @@ $('modeBtn').onchange=e=>{setMode(e.target.value);toast($('desc').textContent)};
 $('closeTop').onclick=()=>state==='pause'?resume():home();
 document.querySelectorAll('[data-place]').forEach(el=>el.onclick=()=>stagePick(+el.dataset.place));
 sound.on=read('sound2',read('sound','1'))!=='0';audioIcon();const linkMode=new Map([['beat','B'],['song','M'],['rush','A']]).get(new URLSearchParams(window.location?.search||'').get('mode'));
+if(new URLSearchParams(window.location?.search||'').get('song')==='kaeru')profile.picks[stage]=0;
 setMode(linkMode||read('choice2',read('choice','M')),false);resize();home();requestAnimationFrame(render);
 </script></body></html>

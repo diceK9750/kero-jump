@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>カネの為にカエルは鳴く</title>
 <meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。左右に動いて楽器を跳び渡り、自分だけの旋律で空へ！">
-<meta name="theme-color" content="#081637"><meta name="version" content="2.1.0">
+<meta name="theme-color" content="#081637"><meta name="version" content="2.1.1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%2396df32'/%3E%3Ccircle cx='29' cy='31' r='9'/%3E%3Ccircle cx='71' cy='31' r='9'/%3E%3Cpath d='M25 53 Q50 80 75 53' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{--unit:1px;--gold:#ffdb5e;--night:#0b203c;color-scheme:dark;font:16px "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#fffdf0}
@@ -174,7 +174,7 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 <section class="panel" role="dialog" aria-modal="true" aria-labelledby="head">
 <div id="bar"><h1 id="head"></h1><button id="closeTop" aria-label="閉じる">×</button></div>
 <div id="guide" hidden>
-<p class="where">カネの為にカエルは鳴く　v2.1.0</p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
+<p class="where">カネの為にカエルは鳴く　v2.1.1</p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
 <p><strong>左右だけで演奏</strong>　スマホは片指でスライド。PCはマウスか左右キー。ジャンプは自動だよ。</p>
 <p><strong>4音ごとに分かれ道</strong>　左の金貨で確定！ 右でためると8音で1,200円、12音で2,400円に。落ちても残りの1音につき100円は持ち帰れるよ。</p>
 <p><strong>おつり</strong>　確定した次の着地に成功すると仲間が歌って100円プラス！</p>
@@ -1338,7 +1338,7 @@ canvas.addEventListener('pointerdown',e=>{
 canvas.addEventListener('pointermove',e=>movePointer(e));
 for(const k of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(k,e=>{if(owner===e.pointerId)owner=null});
 $('start').onclick=start;$('pause').onclick=pause;$('go').onclick=()=>state==='pause'?resume():start();
-$('homeBtn').onclick=()=>state==='shop'?resume():home;$('help').onclick=()=>view('guide');$('mode').onchange=e=>setMode(e.target.value);
+$('homeBtn').onclick=()=>state==='shop'?resume():home();$('help').onclick=()=>view('guide');$('mode').onchange=e=>setMode(e.target.value);
 $('sound').onclick=()=>{
  sound.on=!sound.on;save('sound2',sound.on?'1':'0');
  if(!sound.on)sound.stop();else {sound.wake();sound.play([[0,0,72,.19]])}audioIcon()

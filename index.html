@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>カネの為にカエルは鳴く</title>
 <meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。縦の楽譜を跳んで集めよう、金貨とカエル柄の牌！ 左右移動だけで名曲を奏でよう。">
-<meta name="theme-color" content="#081637"><meta name="version" content="4.1.0">
+<meta name="theme-color" content="#081637"><meta name="version" content="4.2.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%2396df32'/%3E%3Ccircle cx='29' cy='31' r='9'/%3E%3Ccircle cx='71' cy='31' r='9'/%3E%3Cpath d='M25 53 Q50 80 75 53' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{--unit:1px;--gold:#ffdb5e;--night:#0b203c;color-scheme:dark;font:16px "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#fffdf0}
@@ -217,7 +217,7 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 <button data-place="0">月明かりの池</button><button data-place="1">桜舞う城下町</button><button data-place="2">オルゴール塔</button>
 </div>
 <div id="home">
-<div class="combo"><button id="songName"></button><select id="modeBtn" aria-label="モードを変更"><option value="B">一定テンポ</option><option value="M">曲に合わせる</option><option value="A">疾走</option><option value="C">かけひき</option><option value="D">共鳴</option></select></div>
+<div class="combo"><button id="songName"></button><select id="modeBtn" aria-label="モードを変更"><option value="B">一定テンポ</option><option value="M">曲に合わせる</option><option value="A">疾走</option></select></div>
 <button class="prime" id="start"><svg viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z"/></svg>あそぶ</button>
 <div class="links">
 
@@ -231,12 +231,16 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 <section class="panel" role="dialog" aria-modal="true" aria-labelledby="head">
 <div id="bar"><h1 id="head"></h1><button id="closeTop" aria-label="閉じる">×</button></div>
 <div id="guide" hidden>
-<p class="where">カネの為にカエルは鳴く　v4.1.0</p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
+<p class="where">カネの為にカエルは鳴く　v4.2.0</p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
 <p><strong>左右だけで演奏</strong>　スマホは片指でスライド。PCはマウスか左右キー。ジャンプは自動だよ。</p>
 <div data-free="on" hidden>
 <p><strong>疾走　FREE JUMP</strong>　頭・横・足のどこで触れても、すぐに跳ねるよ。近くの楽器を飛ばして、もっと上をねらってみよう。順番に鳴らすと曲になるよ。</p>
 <p><strong>落ちてもチャンス！</strong>　まだ鳴らしていない楽器へ横移動。何段下でもコンボは続くよ。画面の下に完全に消えるまであきらめないでね。</p>
 </div><div data-free="off">
+<div id="beatGuide" hidden>
+<p><strong>一定テンポ</strong>　上から楽器を踏んで、0.6秒ごとにジャンプ。着地のたびに高い音と低い音が重なり、水色の波紋が広がるよ。</p>
+<p><strong>分かれ道のかけひき</strong>　4段目は広め。8段目は左の金貨が少し遠く、金貨と牌の楽器が小さくなるよ。そのあとは交互に登場！</p>
+</div>
 <p><strong>近道と寄り道</strong>　二重の矢印がついた2段は上を直接ねらえるよ。ピンクの音符の楽器は別の音！ 飛ばした楽器の分は入らないけど、コンボは続くよ。</p>
 <p><strong>落ちてもあきらめない</strong>　下に残った水色の光へ戻れば、もう一度ジャンプ！ 復帰は1つの足場で1回だけ。コンボは切れ、ケロや牌は増えません。</p>
 </div><p><strong>虫をつかまえよう</strong>　近づくと自動でパクリ！ ホタルは100ケロ、黄金のトンボは直近4音までの基本給をもう一度。金の線は同じ舞台・曲・モードでの最高到達点だよ。</p>
@@ -260,10 +264,11 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 </details>
 <p><strong>貯めると</strong>　1,000ケロで輪唱、5,000ケロで和音、1万ケロで1音＋25ケロ、5万ケロで大合奏、10万ケロで黄金の姿。使って残高が下がると特典も変わります。</p>
 <p><strong>仲間と楽譜</strong>　楽器や動物には今回の手取りだけを使います。音楽室で指定した品は貯金から先に支払います。価格は全額得点からも引くため、今回の得点がマイナスになることがあります。所持ケロはマイナスになりません。すべてゲーム内の金額です。</p>
-<p><strong>一定テンポ</strong>　上から楽器を踏むと、0.6秒ごとに跳ねるよ。かけひきは分岐が広く、共鳴は音が重なります。</p>
+
 <p><strong>疾走</strong>　同じジャンプでも、楽器に触れた瞬間に次のジャンプ！ 上昇中は頭で、横からは体で触れても跳ねるよ。早く触れるほど、曲も速くなるよ。</p>
+<p><strong>これまでの記録</strong>　「一定テンポ」には、以前の「一定テンポ」「かけひき」「共鳴」のベストが残るよ。得点は舞台ごと、高さは舞台と曲ごとに、いちばん高い記録を引き継ぎます。</p>
 <p><strong>完奏</strong>　8音つなぐと仲間が歌うよ。順番どおりに1曲奏でると＋1,000ケロでアンコール。異なる3曲の完奏で「星のかんむり」を入手！フィーバー中は8音のあいだ1音＋100ケロ。</p>
-<div id="setting"><label for="mode">遊び方</label><select id="mode"><option value="B">一定テンポ</option><option value="M">曲に合わせる</option><option value="A">疾走</option><option value="C">かけひき</option><option value="D">共鳴</option></select></div><div id="desc"></div>
+<div id="setting"><label for="mode">遊び方</label><select id="mode"><option value="B">一定テンポ</option><option value="M">曲に合わせる</option><option value="A">疾走</option></select></div><div id="desc"></div>
 </div>
 <div id="extra" hidden></div>
 <div id="results" hidden><div id="badge"></div><div id="big"></div><dl id="bill"></dl><p id="endText"></p><div id="highlights"></div><details id="breakdown"><summary>ケロの内訳を見る</summary><dl id="parts"></dl></details></div>
@@ -348,8 +353,8 @@ function credit(d,r){
  const delta=r.score;
  d.balance+=r.unbanked;d.income+=r.gross;r.credited=delta;
  const k=r.stage+'-'+r.mode;
- d.altitude[r.highKey]=Math.max(d.altitude[r.highKey]||0,Math.floor(r.peak/10));
- d.best[k]=Math.max(d.best[k]||0,delta);return delta
+ d.altitude[r.highKey]=Math.max(recordMax(d.altitude,r.stage,r.mode,'-'+r.song.id),Math.floor(r.peak/10));
+ d.best[k]=Math.max(recordMax(d.best,r.stage,r.mode),delta);return delta
 }
 
 // The action course deals physical tiles (4 per type, red fives occupy copy 0).
@@ -636,7 +641,19 @@ function encore(cost){
 }
 const basePitch=[0,2,4,7,9,12,14,16,19,21],motif=[0,2,3,2,1,3,4,5,4,2,3,1,0,3,2,0];
 
-const modes={B:'一定テンポ',M:'曲に合わせる',A:'疾走',C:'かけひき',D:'共鳴'};
+const modes={B:'一定テンポ',M:'曲に合わせる',A:'疾走'};
+// Old C/D preferences and public links resolve to B. Keep their record
+// keys and recorded audio intact so a return to the old build remains safe.
+function playMode(id){return id==='A'||id==='M'?id:'B'}
+const beatKeys=['B','C','D'];
+function recordMax(records,stage,mode,suffix=''){
+ let top=0;
+ for(const id of mode==='B'?beatKeys:[mode]){
+  const value=Number(records?.[stage+'-'+id+suffix]);
+  if(Number.isSafeInteger(value)&&value>top)top=value
+ }
+ return top
+}
 const BEAT=.60;
 const syllable=m=>['ド','ド♯','レ','ミ♭','ミ','ファ','ファ♯','ソ','ソ♯','ラ','シ♭','シ'][m%12];
 // The music room and the game use the same score. Scale the entire phrase
@@ -686,10 +703,11 @@ function firstTouch(row,pads,stage,x0,y0,x,y,padding,body=FROG_BODY){
  return best
 }
 class Run {
- constructor(mode='B',seed=17,change=true,adjust=true,stage=0,song=stage,band={},collection=null) {
-   Object.assign(this,{stage,song:SONGS[song],band,collection,spent:0,priorSpent:0,table:new FrogTable(seed),goldTime:0,guard:false,rescued:false,miss:false,clock:0,period:BEAT,arc:92,unit:beatSeconds(SONGS[song]),tape:[],chain:0,record:0,charge:0,fever:0,train:0,bath:0,finishes:0,extra:0,mode,seed,change,adjust,notes:[],rows:[],x:195,y:0,v:720,last:0,seconds:0,bank:0,goldRun:0,offersWon:0,gifts:[],draws:0,count:0,total:0,bonus:0,paid:0,pending:false,over:false,peak:0,flash:0,look:0,lyric:0,singer:0,trail:[],power:0,factor:1,duet:0,violin:0,choir:0,boost:0,bonusPay:0,bought:0,curtain:0,slot:0});
+ constructor(mode='B',seed=17,change=true,_legacyAdjust=true,stage=0,song=stage,band={},collection=null) {
+   mode=playMode(mode);
+   Object.assign(this,{stage,song:SONGS[song],band,collection,spent:0,priorSpent:0,table:new FrogTable(seed),goldTime:0,guard:false,rescued:false,miss:false,clock:0,period:BEAT,arc:92,unit:beatSeconds(SONGS[song]),tape:[],chain:0,record:0,charge:0,fever:0,train:0,bath:0,finishes:0,extra:0,mode,seed,change,notes:[],rows:[],x:195,y:0,v:720,last:0,seconds:0,bank:0,goldRun:0,offersWon:0,gifts:[],draws:0,count:0,total:0,bonus:0,paid:0,pending:false,over:false,peak:0,flash:0,look:0,lyric:0,singer:0,trail:[],power:0,factor:1,duet:0,violin:0,choir:0,boost:0,bonusPay:0,bought:0,curtain:0,slot:0});
    this.highKey=stage+'-'+mode+'-'+song;
-   this.bestHeight=Number(collection?.altitude?.[this.highKey])||0;
+   this.bestHeight=recordMax(collection?.altitude,stage,mode,'-'+song);
    this.broke=false;this.recordAt=-10;this.recordChime=false;
    this.ledge=null;this.retry=false;this.recoveries=0;this.skips=0;this.choices=0;
    this.flies=0;this.insectPay=0;this.catchAt=-10;this.meal=null;this.bugs=[];
@@ -733,7 +751,8 @@ class Run {
    const w=clamp((n<5?95:86)-Math.min(13,Math.floor(n/8))+(length>1?12:length<1||dt<.34?-8:0),66,106);
    const kind=(n-1+Math.floor(j/5)+Math.floor((n-1)/len))%4;
    const pad=(x,k=0)=>({x,w,t:(kind+k)%4,sound:STAGES[this.stage].sound[(kind+k)%4],fast:this.rush,side:k,accent:strong});
-   const narrow=this.mode==='C'&&this.adjust?8:0;
+   // Alternate the familiar wide fork and the former risk fork.
+   const narrow=this.mode==='B'&&branch&&n%8===0?8:0;
    const main=branch?[{...pad(69-narrow),gold:true,w:85-narrow},{...pad(195,1),w:80-narrow,tile:true}]:[pad(mid)];
    const east={...pad(FEE_X,2),w:77,side:2};
    const rest=this.mode==='M'&&j===0&&n>1&&before>=2;
@@ -1024,7 +1043,7 @@ class Run {
    if(rank>=4||this.choir)Object.assign(band,{choir:true,beat:true,chord:true});
    if(this.duet)band.sui=true;if(this.violin)band.chord=true;if(this.bath)band.beat=true;
    const out={type:'note',row:row.n,phrase,lap,skip:!!before.skipped,wing:!!p.wing,pitch:note.m,note,pad:p,h:row.h,x:p.x,up:!!touch&&touch.v>0,touch,n:this.total,amount:value,tile,win,grab,gift,tip,time:this.seconds,complete,add,stage:this.stage,
-    stash:this.count,precise:Math.abs(this.x-p.x)<p.w*.2,echo:this.mode==='D'||p.sound===17,tune:value?this.notes.slice(-4):null,band,fever:hadFever,follow:this.tape.length>3?this.tape.at(-4)[1][0][2]:note.m,
+    stash:this.count,precise:Math.abs(this.x-p.x)<p.w*.2,echo:this.mode==='B'||p.sound===17,tune:value?this.notes.slice(-4):null,band,fever:hadFever,follow:this.tape.length>3?this.tape.at(-4)[1][0][2]:note.m,
     purchase,earned,levelUp:rank>before.level?rank:0,violin:this.violin,accent:row.strong};
    if(!fast)this.trail.push({x:p.x,h:row.h,m:note.m,time:this.seconds});if(this.trail.length>24)this.trail.shift();
    if(row.branch){this.count=0;this.notes.length=0;if(grab)this.look=.22}
@@ -2020,7 +2039,7 @@ function refreshHome(){
  document.querySelectorAll('[data-place]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.place===stage)));
  $('lab').textContent='ベスト';$('earn').textContent=money(best());
  $('modeBtn').value=mode;$('songName').textContent='♫ '+song.name;
- $('hint').textContent=(coarse?'指で左右にスライド':'マウスか左右キーで移動')+'　·　'+(mode==='A'?'触れたらジャンプ！':'右の値札で支払い');
+ $('hint').textContent=(coarse?'指で左右にスライド':'マウスか左右キーで移動')+'　·　'+(mode==='A'?'触れたらジャンプ！':mode==='B'?'0.6秒ごとに着地':'右の値札で支払い');
  canvas.setAttribute('aria-label',STAGES[stage].name+'　'+song.name+'を楽器で演奏するカエルのちゃりん');
 }
 function stopDemo(){clearTimeout(demo);demo=0;sound.stop();const a=$('musicReadout');if(a)a.textContent=''}
@@ -2213,19 +2232,27 @@ function freeHud(r){
 }
 
 const sound=new Sound(),money=n=>n.toLocaleString('ja-JP')+' ケロ';
-let state='home',mode='B',cam=0,run=null,target=195,keys=new Set,owner=null,px=0,fx=[],lastFrame=0,elapsed=0,acc=0,scoreLine='',playSeed=17,playTip=true,adjust=true;
+let state='home',mode='B',cam=0,run=null,target=195,keys=new Set,owner=null,px=0,fx=[],lastFrame=0,elapsed=0,acc=0,scoreLine='',playSeed=17,playTip=true;
 const frames=[],perf={count:0,max:0},coarse=matchMedia('(pointer:coarse)').matches;
 function read(k,d=''){try{return localStorage.getItem('kj1.'+k)??d}catch{return d}}
 function save(k,v){try{localStorage.setItem('kj1.'+k,v)}catch{}}
-function best(){return Math.max(stage===0?Number(read(mode,0))||0:0,profile.best[stage+'-'+mode]||0)}
+function best(){
+ let high=recordMax(profile.best,stage,mode);
+ if(stage===0)for(const key of mode==='B'?beatKeys:[mode]){
+  const value=Number(read(key,0));
+  if(Number.isSafeInteger(value))high=Math.max(high,value)
+ }
+ return high
+}
 function audioIcon(){
  $('sound').classList.toggle('off',!sound.on);$('sound').setAttribute('aria-label',sound.on?'消音':'音を出す');
  $('sound').setAttribute('aria-pressed',String(!sound.on))
 }
 function setMode(m,remember=true){
  if(!['home','guide'].includes(state))return;
- mode=m in modes?m:'B';$('mode').value=mode;if(remember)save('choice2',mode);
- $('desc').textContent=({A:'FREE JUMP　どの楽器でも、触れた瞬間にジャンプ！',B:'上から楽器を踏んで、0.6秒ごとに跳ぶよ。',M:'長い音でふわっと、短い音で小刻みに。バーが満ちると着地！',C:'左右に広がる分かれ道。早めにねらいを定めよう。',D:'音の輪が広がり、次の楽器も応えるよ。'})[mode];
+ mode=playMode(m);$('mode').value=mode;$('modeBtn').value=mode;
+ $('beatGuide').hidden=mode!=='B';if(remember)save('choice2',mode);
+ $('desc').textContent=({A:'FREE JUMP　どの楽器でも、触れた瞬間にジャンプ！',B:'0.6秒ごとにジャンプ。分かれ道を選んで、重なる音を楽しもう！',M:'長い音でふわっと、短い音で小刻みに。バーが満ちると着地！'})[mode];
  for(const el of document.querySelectorAll('[data-free]'))el.hidden=(el.dataset.free==='on')!==(mode==='A');
  if(state==='home')refreshHome()
 }
@@ -2284,7 +2311,7 @@ function hud(){
 function start(){
  if(!['home','guide','end'].includes(state))return;
  $('toast').hidden=true;stopDemo();sound.wake();sound.play([[0,1,60,.17],[.07,0,67,.12]]);
- syncData();playSeed=Math.floor(Math.random()*4294967296);run=new Run(mode,playSeed,playTip,adjust,stage,profile.picks[stage],ensemble(),profile);fx=[];cam=0;controlsClear();scoreLine='';acc=0;lastFrame=performance.now();
+ syncData();playSeed=Math.floor(Math.random()*4294967296);run=new Run(mode,playSeed,playTip,true,stage,profile.picks[stage],ensemble(),profile);fx=[];cam=0;controlsClear();scoreLine='';acc=0;lastFrame=performance.now();
  view('play');hud();canvas.focus({preventScroll:true})
 }
 function pause(){
@@ -2650,7 +2677,7 @@ $('music').onclick=$('songName').onclick=openRoom;
 $('modeBtn').onchange=e=>{setMode(e.target.value);toast($('desc').textContent)};
 $('closeTop').onclick=()=>state==='pause'?resume():home();
 document.querySelectorAll('[data-place]').forEach(el=>el.onclick=()=>stagePick(+el.dataset.place));
-sound.on=read('sound2',read('sound','1'))!=='0';audioIcon();const linkMode=new Map([['beat','B'],['song','M'],['rush','A'],['risk','C'],['echo','D']]).get(new URLSearchParams(window.location?.search||'').get('mode'));
+sound.on=read('sound2',read('sound','1'))!=='0';audioIcon();const linkMode=new Map([['beat','B'],['song','M'],['rush','A'],['risk','B'],['echo','B']]).get(new URLSearchParams(window.location?.search||'').get('mode'));
 if(new URLSearchParams(window.location?.search||'').get('song')==='kaeru')profile.picks[stage]=0;
 setMode(linkMode||read('choice2',read('choice','A')),false);resize();home();requestAnimationFrame(render);
 

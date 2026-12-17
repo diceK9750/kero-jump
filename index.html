@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>カネの為にカエルは鳴く</title>
 <meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。縦の楽譜を跳んで集めよう、金貨とカエル柄の牌！ 左右移動だけで名曲を奏でよう。">
-<meta name="theme-color" content="#081637"><meta name="version" content="4.2.0">
+<meta name="theme-color" content="#081637"><meta name="version" content="4.2.1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%2396df32'/%3E%3Ccircle cx='29' cy='31' r='9'/%3E%3Ccircle cx='71' cy='31' r='9'/%3E%3Cpath d='M25 53 Q50 80 75 53' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{--unit:1px;--gold:#ffdb5e;--night:#0b203c;color-scheme:dark;font:16px "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#fffdf0}
@@ -13,6 +13,7 @@ body,html{margin:0;overflow:hidden;width:100%;height:100%;background:#0a1939;use
 #scene{display:block;position:fixed;inset:0;width:100%;height:100%;touch-action:none}
 #top{position:fixed;left:max(env(safe-area-inset-left),14px);right:max(env(safe-area-inset-right),14px);top:max(env(safe-area-inset-top),14px);display:flex;gap:8px;align-items:flex-start;pointer-events:none}
 #top>*:first-child{margin-right:auto}
+#titleVersion{align-self:center;flex:none;margin-right:2px;font-size:clamp(12px,1.65vh,15px);font-weight:700;font-variant-numeric:tabular-nums;letter-spacing:.035em;line-height:1.4;white-space:nowrap;color:#d4f8ff;text-shadow:0 1px 3px #041331,0 0 6px #041331}
 button,select,input{font:inherit;color:inherit;cursor:pointer;pointer-events:auto;touch-action:manipulation}
 button{display:inline-flex;justify-content:center;align-items:center;gap:.45em;border:0;font-weight:900;letter-spacing:.055em;transition:transform .12s}
 button:active{transform:translateY(3px) scale(.97)}button:focus-visible,select:focus-visible{outline:3px solid #92f5ff;outline-offset:4px}
@@ -208,6 +209,7 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 <canvas id="scene" tabindex="-1" role="img" aria-label="月明かりの池で、ちゃりんを左右に動かして楽器を跳び渡ろう"></canvas>
 <div id="top">
 <div><div class="chip"><span id="lab">ベスト</span><b id="earn">0 ケロ</b></div><div id="bag" hidden><i id="dots"></i><span id="num"></span><b id="rate"></b></div></div>
+<span id="titleVersion"></span>
 <button class="icon" id="sound" aria-label="消音" aria-pressed="false"><svg viewBox="0 0 24 24"><path d="M3 9h4l5-5v16l-5-5H3z"/><path class="wave" d="M16 9q3 3 0 6m3-10q6 7 0 14"/><path class="slash" d="m16 9 6 6m0-6-6 6"/></svg></button>
 <button class="icon" id="full" aria-label="全画面"><svg viewBox="0 0 24 24"><path d="M4 9V4h5m6 0h5v5M4 15v5h5m6 0h5v-5"/></svg></button>
 <button class="icon" id="pause" hidden aria-label="一時停止"><svg viewBox="0 0 24 24"><path stroke-width="4" d="M8 5v14M16 5v14"/></svg></button>
@@ -231,7 +233,7 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 <section class="panel" role="dialog" aria-modal="true" aria-labelledby="head">
 <div id="bar"><h1 id="head"></h1><button id="closeTop" aria-label="閉じる">×</button></div>
 <div id="guide" hidden>
-<p class="where">カネの為にカエルは鳴く　v4.2.0</p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
+<p class="where">カネの為にカエルは鳴く　<span id="guideVersion"></span></p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
 <p><strong>左右だけで演奏</strong>　スマホは片指でスライド。PCはマウスか左右キー。ジャンプは自動だよ。</p>
 <div data-free="on" hidden>
 <p><strong>疾走　FREE JUMP</strong>　頭・横・足のどこで触れても、すぐに跳ねるよ。近くの楽器を飛ばして、もっと上をねらってみよう。順番に鳴らすと曲になるよ。</p>
@@ -1449,6 +1451,8 @@ function flightFeedback(r,off,t){
 }
 
 const $=x=>document.getElementById(x),canvas=$('scene'),layer=$('backdrop');
+const versionLabel='v'+document.querySelector('meta[name="version"]').content;
+$('titleVersion').textContent=$('guideVersion').textContent=versionLabel;
 let heading,firefly,playback,staticPads=new Map(),stand;
 let g=canvas.getContext('2d'),W,H,D,S,C,sky,moonX,moonY,moonR,horizon;
 const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches;
@@ -2260,6 +2264,7 @@ function controlsClear(){owner=null;keys.clear();if(run)target=run.x}
 function view(next){
  if(demo)stopDemo();$('toast').hidden=true;state=next;let modal=!['home','play'].includes(next);
  $('home').hidden=next!=='home';$('curtain').hidden=!modal;$('top').hidden=modal;
+ $('titleVersion').hidden=next!=='home';
  $('cue').hidden=next!=='play';$('rack').hidden=next!=='play';$('pause').hidden=next!=='play';$('bag').hidden=next!=='play';
  $('lab').textContent=next==='play'?'得点':'ベスト';
  $('places').hidden=next!=='home';$('meter').hidden=next!=='play';

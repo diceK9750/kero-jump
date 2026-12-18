@@ -2,9 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>カネの為にカエルは鳴く</title>
-<meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。縦の楽譜を跳んで集めよう、金貨とカエル柄の牌！ 左右移動だけで名曲を奏でよう。">
-<meta name="theme-color" content="#081637"><meta name="version" content="4.2.1">
+<title>カネの為にカエルは鳴く ｜ おたまじゃくし交響曲</title>
+<meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。おたまじゃくしの楽譜を跳んで集めよう、金貨とカエル柄の牌！ 左右移動だけで名曲を奏でよう。">
+<meta name="theme-color" content="#081637"><meta name="version" content="5.0.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%2396df32'/%3E%3Ccircle cx='29' cy='31' r='9'/%3E%3Ccircle cx='71' cy='31' r='9'/%3E%3Cpath d='M25 53 Q50 80 75 53' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{--unit:1px;--gold:#ffdb5e;--night:#0b203c;color-scheme:dark;font:16px "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#fffdf0}
@@ -206,7 +206,7 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 </style></head>
 <body>
 <canvas id="backdrop" aria-hidden="true"></canvas>
-<canvas id="scene" tabindex="-1" role="img" aria-label="月明かりの池で、ちゃりんを左右に動かして楽器を跳び渡ろう"></canvas>
+<canvas id="scene" tabindex="-1" role="img" aria-label="月明かりの池で、ちゃりんを左右に動かしておたまじゃくしと楽器を跳び渡ろう"></canvas>
 <div id="top">
 <div><div class="chip"><span id="lab">ベスト</span><b id="earn">0 ケロ</b></div><div id="bag" hidden><i id="dots"></i><span id="num"></span><b id="rate"></b></div></div>
 <span id="titleVersion"></span>
@@ -225,7 +225,7 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 
 <button class="minor" id="music"><svg viewBox="0 0 24 24"><path d="M8 17V6l12-3v11M8 10l12-3"/><ellipse cx="5" cy="18" rx="3" ry="2"/><ellipse cx="17" cy="15" rx="3" ry="2"/></svg>音楽室</button>
 <button class="minor" id="help"><svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M9 9a3 3 0 1 1 4 3q-1 .3-1 2m0 3v.1"/></svg>あそびかた</button>
-</div><p id="hint">左右に動いて、楽器を踏もう</p>
+</div><p id="hint">左右に動いて、音符を踏もう</p>
 </div>
 <div id="rack" hidden><canvas id="fan" width="984" height="94" role="img"></canvas><span id="mj"></span></div>
 <div id="cue" hidden><span id="lineA"></span><span id="lineB"></span></div>
@@ -233,35 +233,39 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 <section class="panel" role="dialog" aria-modal="true" aria-labelledby="head">
 <div id="bar"><h1 id="head"></h1><button id="closeTop" aria-label="閉じる">×</button></div>
 <div id="guide" hidden>
-<p class="where">カネの為にカエルは鳴く　<span id="guideVersion"></span></p><p>お月さまは大きな金貨？ カエルの<strong>ちゃりん</strong>と、音をつないで空へ跳ぼう。</p>
+<p class="where">カネの為にカエルは鳴く　<span id="guideVersion"></span></p>
+<p><strong>おたまじゃくし交響曲</strong>　いつもの足場はおたまじゃくし。特別な音は楽器だよ。上へ跳ぶほど仲間と音が増えていくよ。</p>
+<button type="button" class="minor" id="listenKero">♪ ケロン！を聴く</button>
+<p><strong>２つ取り、できるかな？</strong>　金貨・牌・値札の並びは変わるよ。空中で印を光らせて、同じ段の別の楽器で跳ぶとまとめて獲得！ 近い印をねらって切り返そう。３つ届かない並びもあるよ。</p>
+<p><strong>値札は自動購入</strong>　値札を光らせて同じ段で跳ぶと、ケロを使うよ。同時に取った金貨も使えます。足りないときは無料で通過。足場を外しても支払いはありません。</p>
 <p><strong>左右だけで演奏</strong>　スマホは片指でスライド。PCはマウスか左右キー。ジャンプは自動だよ。</p>
 <div data-free="on" hidden>
-<p><strong>疾走　FREE JUMP</strong>　頭・横・足のどこで触れても、すぐに跳ねるよ。近くの楽器を飛ばして、もっと上をねらってみよう。順番に鳴らすと曲になるよ。</p>
-<p><strong>落ちてもチャンス！</strong>　まだ鳴らしていない楽器へ横移動。何段下でもコンボは続くよ。画面の下に完全に消えるまであきらめないでね。</p>
+<p><strong>疾走　FREE JUMP</strong>　頭・横・足のどこで触れても、すぐに跳ねるよ。近くの足場を飛ばして、もっと上をねらってみよう。順番に鳴らすと曲になるよ。</p>
+<p><strong>落ちてもチャンス！</strong>　まだ鳴らしていない足場へ横移動。何段下でもコンボは続くよ。画面の下に完全に消えるまであきらめないでね。</p>
 </div><div data-free="off">
 <div id="beatGuide" hidden>
-<p><strong>一定テンポ</strong>　上から楽器を踏んで、0.6秒ごとにジャンプ。着地のたびに高い音と低い音が重なり、水色の波紋が広がるよ。</p>
-<p><strong>分かれ道のかけひき</strong>　4段目は広め。8段目は左の金貨が少し遠く、金貨と牌の楽器が小さくなるよ。そのあとは交互に登場！</p>
+<p><strong>一定テンポ</strong>　上から足場を踏んで、0.6秒ごとにジャンプ。着地のたびに高い音と低い音が重なり、水色の波紋が広がるよ。</p>
+<p><strong>分かれ道のかけひき</strong>　4段ごとに楽器が並ぶよ。8段ごとに少し遠くなるので早めに動こう。</p>
 </div>
-<p><strong>近道と寄り道</strong>　二重の矢印がついた2段は上を直接ねらえるよ。ピンクの音符の楽器は別の音！ 飛ばした楽器の分は入らないけど、コンボは続くよ。</p>
+<p><strong>近道と寄り道</strong>　二重の矢印がついた2段は上を直接ねらえるよ。ピンクの印の音符は別の音！ 飛ばした楽器の分は入らないけど、コンボは続くよ。</p>
 <p><strong>落ちてもあきらめない</strong>　下に残った水色の光へ戻れば、もう一度ジャンプ！ 復帰は1つの足場で1回だけ。コンボは切れ、ケロや牌は増えません。</p>
 </div><p><strong>虫をつかまえよう</strong>　近づくと自動でパクリ！ ホタルは100ケロ、黄金のトンボは直近4音までの基本給をもう一度。金の線は同じ舞台・曲・モードでの最高到達点だよ。</p>
 <div data-free="on" hidden>
-<p><strong>ケロを集める</strong>　楽器は1回だけ使えるよ。1音100ケロに疾走ボーナス。金貨は400から最高1,200ケロまで増えて、金貨の山はその2倍。牌を拾うか買い物をすると次は400に戻るよ。</p>
-<p><strong>牌を拾う</strong>　牌がのった楽器で1枚。捨てる牌はちゃりんにおまかせ。だって、カエルなんだもん。</p>
-<p><strong>買い物</strong>　上昇中に赤い値札の楽器の真ん中をねらうと支払い。端に触れた時や、灰色の値札、落下中は無料で跳べるよ。</p>
+<p><strong>ケロを集める</strong>　1音100ケロに疾走ボーナス。金貨は400から最高1,200ケロまで増えて、金貨が3枚重なった特別なおたまじゃくしなら2倍！</p>
+<p><strong>牌を拾う</strong>　牌の印で手牌が増えるよ。リーチ後の仲間の番には拾えません。</p>
+<p><strong>疾走の分岐</strong>　真ん中の印は通り抜けられるよ。両端の楽器のどちらかに触れて獲得。落下中や下の段への復帰では買い物はしません。</p>
 </div><div data-free="off"><p><strong>上に進む楽譜</strong>　「曲に合わせる」では、短い音の次はすぐ上へ、長い音の次は遠くへ。青い光を追えばメロディに。寄り道しても減点はないよ。</p>
-<p><strong>4段ごとに選ぼう</strong>　左は金貨、中央は麻雀牌、右の値札は買い物。どの道でも1音につき100ケロ。稼いだケロから使った分を引いたのが今回の得点だよ。</p>
-<p><strong>左で金貨</strong>　連続で取ると、400、600、800、1,000、1,200ケロと増えるよ。5回目からは毎回1,200ケロ！ 次の音におつりも100ケロ。中央や右に進むと次の金貨は400ケロに戻るよ。</p>
-<p><strong>中央で麻雀牌</strong>　手牌は0枚から。中央の楽器を選んだときだけ、見えている牌を1枚拾うよ。捨てる牌はちゃりんが決める。だって、カエルなんだもん。</p>
-<p><strong>右で買い物</strong>　値札をねらって、仲間を呼んだり楽器を鳴らしたり。灰色なら無料で通過。500ケロ以上なら、その後の連続ジャンプでご祝儀がもらえるよ。</p>
+<p><strong>4段ごとの分岐</strong>　楽器の上で跳べば1音100ケロ。空中で光らせた印と、最後に踏んだ足場の分を一度ずつ受け取ります。</p>
+<p><strong>金貨を連続で</strong>　連続で取ると、400、600、800、1,000、1,200ケロと増えるよ。5回目からは毎回1,200ケロ！ 次の音におつりも100ケロ。分岐で金貨を逃すと次の金貨は400ケロに戻るよ。</p>
+<p><strong>麻雀牌</strong>　手牌は0枚から。牌の印を集めると1枚ずつ増えるよ。捨て牌はちゃりんにおまかせ。だって、カエルなんだもん。</p>
+<p><strong>仲間と楽器</strong>　500ケロ以上の買い物は、連続ジャンプでご祝儀を狙えます。</p>
 </div><details><summary>ご祝儀の条件</summary>
-<p>500ケロ以上なら4音で25％、1,000ケロ以上は8音で50％、3,000ケロ以上は12音で75％が戻るよ。自動演奏の音は数えません。ミスすると進行中のご祝儀はなくなります。</p></details>
+<p>500ケロ以上なら4音で25％、1,000ケロ以上は8音で50％、3,000ケロ以上は12音で75％が戻るよ。ミスすると進行中のご祝儀はなくなります。</p></details>
 <p><strong>目指せ、蛙一色！</strong>　この6種だけであがると役満。『かえるの合唱』をノーミスで1周すると、次の手で一度だけ大チャンス！</p>
 <canvas id="collection" width="864" height="174" role="img" aria-label="カエル柄の二索、三索、四索、六索、八索、發"></canvas>
 <details><summary>ちゃりんの麻雀ルール</summary>
 <p>最初の13枚を集めたら、14枚目からツモと自動打牌。門前でテンパイすると無料でリーチ！ 以降は手を固定し、あがれない牌はそのまま捨てます。</p>
-<p>リーチ後に<span data-free="off">中央で</span>引いてあがれなかったら、次の3段で仲間が順番に牌を出すよ。待ち牌が出たら鳴き声で「ケロン！」。自分で待ち牌を捨てていたらツモだけ。チー、ポン、カンはしません。</p>
+<p>リーチ後に牌を引いてあがれなかったら、次の3段で仲間が順番に牌を出すよ。待ち牌が出たら鳴き声で「ケロン！」。自分で待ち牌を捨てていたらツモだけ。チー、ポン、カンはしません。</p>
 <p>短い曲でも楽しめるように、役を作りやすい牌順で、リーチ後には当たり牌も出やすくなります。東場の南家として、1点＝1ケロ。蛙一色は32,000ケロ。赤・表・裏ドラあり。リーチ後の最初のツモには一発がつきます。役満は複合しても1つ分。牌が尽きたら次の手へ。</p>
 </details>
 <p><strong>貯めると</strong>　1,000ケロで輪唱、5,000ケロで和音、1万ケロで1音＋25ケロ、5万ケロで大合奏、10万ケロで黄金の姿。使って残高が下がると特典も変わります。</p>
@@ -274,13 +278,14 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 </div>
 <div id="extra" hidden></div>
 <div id="results" hidden><div id="badge"></div><div id="big"></div><dl id="bill"></dl><p id="endText"></p><div id="highlights"></div><details id="breakdown"><summary>ケロの内訳を見る</summary><dl id="parts"></dl></details></div>
-<div id="pauseTip" hidden><p id="status"></p><div data-free="off">左で金貨、中央で麻雀牌を1枚。<p>右の値札に乗ると支払います。</p></div><p data-free="on" hidden>飛ばした楽器で落下中も復帰！<br>上昇中に赤い値札の楽器の中央をねらうと支払います。</p><div id="brief"></div></div>
+<div id="pauseTip" hidden><p id="status"></p><p>同じ段で光らせた印はまとめ取り！<br>値札に触れるとケロを使うよ。</p><div id="brief"></div></div>
 <button class="prime" id="go"></button>
 <div id="more" hidden></div><button class="minor" id="homeBtn">タイトルに戻る</button>
 </section></div>
 <div id="toast" hidden role="status"></div>
 <script>
 // Lead lines are our short performing editions. No files or recordings are loaded.
+const practiceOnly=typeof window!=='undefined'&&new URLSearchParams(window.location?.search||'').get('practice')==='1';
 const STAGES=[
  {name:'月明かりの池',code:'月',label:'水辺の夜想曲',sound:[0,1,2,3],names:['ベル','木琴','ピアノ','鉄琴'],verbs:['響きが広がる','木の音で弾む','鍵盤を走る','軽い踏み切り']},
  {name:'桜舞う城下町',code:'桜',label:'花吹雪の宴',sound:[10,11,12,13],names:['箏','三味線','尺八','和太鼓'],verbs:['弦の上を滑る','歯切れよい響き','息の長い音が響く','跳躍の弧が高くなる']},
@@ -333,7 +338,7 @@ function dataFrom(raw){
  if(['scarf','crown','pirate','halo'].includes(a.outfit)&&d.owned[a.outfit])d.outfit=a.outfit;
  if(d.owned.night&&a.night)d.night=true;
  if(a.altitude&&typeof a.altitude==='object')for(const [key,v] of Object.entries(a.altitude))if(/^[012]-[ABMCD]-[0-9]{1,2}$/.test(key)&&Number.isSafeInteger(v)&&v>=0)d.altitude[key]=v;
- if(Array.isArray(a.tape)&&a.tape.every(e=>Array.isArray(e)&&Number.isFinite(e[0])&&e[0]>=0&&Array.isArray(e[1])&&e[1].length<=20&&e[1].every(v=>Array.isArray(v)&&v.length===4&&v.every(Number.isFinite)&&v[3]>=0&&v[3]<=.5&&Number.isInteger(v[1])&&v[1]>=0&&v[1]<=17&&v[2]>0&&v[2]<110)))d.tape=a.tape.slice(-150);
+ if(Array.isArray(a.tape)&&a.tape.every(e=>Array.isArray(e)&&Number.isFinite(e[0])&&e[0]>=0&&Array.isArray(e[1])&&e[1].length<=20&&e[1].every(v=>Array.isArray(v)&&v.length===4&&v.every(Number.isFinite)&&v[3]>=0&&v[3]<=.5&&Number.isInteger(v[1])&&v[1]>=0&&v[1]<=18&&v[2]>0&&v[2]<110)))d.tape=a.tape.slice(-150);
  if(typeof a.tapeName==='string')d.tapeName=a.tapeName;
  }catch{}
  return d
@@ -666,10 +671,10 @@ const SCALE_Y=200;
 const OFFERS={
  horn:['金のラッパ',300,'5音 ×2','次の5音の基本給が2倍'],
  mouse:['ネズミ',100,'リズム','8音の打楽器と判定拡大'],
- turtle:['カメ',500,'お守り','1回だけミスを救う'],
+ turtle:['カメ',500,'お守り','1回復活。復帰直後は短時間の落下保護付き'],
  bird:['小鳥',300,'ハモリ','12音の高音伴奏と1音＋40ケロ'],
- drum:['大太鼓',500,'大跳躍','大きく跳び、次の4音を自動演奏'],
- rabbit:['ウサギ',1000,'先導','8音の自動演奏とお守り'],
+ drum:['大太鼓',500,'大跳躍','次の4音はジャンプ力アップ。空中でも左右に動ける'],
+ rabbit:['ウサギ',1000,'俊足','8音のあいだ左右に速く動ける。お守り付き'],
  violin:['バイオリン',800,'合奏','12音の和音と1音＋100ケロ'],
  rock:['ギター',1000,'4音 ×5','次の4音は判定が狭くなり基本給5倍'],
  choirTip:['合唱団',3000,'大合唱','16音の大合唱と基本給3倍'],
@@ -677,7 +682,14 @@ const OFFERS={
 };
 const ORDER=['horn','turtle','mouse','bird','drum','route','violin','rock','rabbit','choirTip'];
 const BADGES=['','輪唱','伴奏','増収','管弦楽','黄金'];
-const FEE_X=325;
+// Reward order uses a separate random stream so the score, stage and tile wall are independent.
+const DEALS=['gti','git','tgi','tig','igt','itg'];
+function noteWidth(len){return len<1?42:len===1?48:len>=4?54:52}
+function isBell(sound){return sound===0||sound===16}
+function depthOf(p,stage){
+ if(p.tad)return .57*p.w;
+ return isBell(p.sound)?.86*p.w:DEPTHS[stage][p.t]*p.w/100
+}
 // Match the actual instruments' depths in padBody / pad2. World y points up.
 // Head, body and feet move together, independent of costume and squash.
 const DEPTHS=[[30,23,26,23],[22,26,17,29],[22,25,28,18]];
@@ -686,12 +698,10 @@ function firstTouch(row,pads,stage,x0,y0,x,y,padding,body=FROG_BODY){
  const dx=x-x0,dy=y-y0;
  let best=null;
  for(const p of pads){
-  const lane=p.offer&&body===FROG_BODY;
-  const depth=lane?16:DEPTHS[stage][p.t]*p.w/100;
+  const depth=depthOf(p,stage);
   for(const [radius,low,high] of body){
-   const half=lane?p.w/2+5:p.w/2+radius+padding;
-   // Keep the paid lane deliberate. Grazing its price label is free.
-   const l=lane?Math.max(290,p.x-half):p.x-half,r=p.x+half,b=row.h-depth-high,t=row.h-low;
+   const half=p.w/2+radius+padding;
+   const l=p.x-half,r=p.x+half,b=row.h-depth-high,t=row.h-low;
    if(Math.max(x0,x)<l||Math.min(x0,x)>r||Math.max(y0,y)<b||Math.min(y0,y)>t)continue;
    // Intersect the whole physics step with the pad. A diagonal graze can
    // cross one edge and leave through the other during a single frame.
@@ -707,7 +717,8 @@ function firstTouch(row,pads,stage,x0,y0,x,y,padding,body=FROG_BODY){
 class Run {
  constructor(mode='B',seed=17,change=true,_legacyAdjust=true,stage=0,song=stage,band={},collection=null) {
    mode=playMode(mode);
-   Object.assign(this,{stage,song:SONGS[song],band,collection,spent:0,priorSpent:0,table:new FrogTable(seed),goldTime:0,guard:false,rescued:false,miss:false,clock:0,period:BEAT,arc:92,unit:beatSeconds(SONGS[song]),tape:[],chain:0,record:0,charge:0,fever:0,train:0,bath:0,finishes:0,extra:0,mode,seed,change,notes:[],rows:[],x:195,y:0,v:720,last:0,seconds:0,bank:0,goldRun:0,offersWon:0,gifts:[],draws:0,count:0,total:0,bonus:0,paid:0,pending:false,over:false,peak:0,flash:0,look:0,lyric:0,singer:0,trail:[],power:0,factor:1,duet:0,violin:0,choir:0,boost:0,bonusPay:0,bought:0,curtain:0,slot:0});
+   Object.assign(this,{stage,song:SONGS[song],band,collection,spent:0,priorSpent:0,table:new FrogTable(seed),goldTime:0,guard:false,rescued:false,miss:false,clock:0,period:BEAT,arc:92,unit:beatSeconds(SONGS[song]),tape:[],chain:0,record:0,charge:0,fever:0,swift:0,shield:0,doubles:0,triples:0,bath:0,finishes:0,extra:0,mode,seed,change,notes:[],rows:[],x:195,y:0,v:720,last:0,seconds:0,bank:0,goldRun:0,offersWon:0,gifts:[],draws:0,count:0,total:0,bonus:0,paid:0,pending:false,over:false,peak:0,flash:0,look:0,lyric:0,singer:0,power:0,factor:1,duet:0,violin:0,choir:0,boost:0,bonusPay:0,bought:0,curtain:0,slot:0});
+   this.scatter=rand32(this.seed^0x20f50603);this.deal=-1;
    this.highKey=stage+'-'+mode+'-'+song;
    this.bestHeight=recordMax(collection?.altitude,stage,mode,'-'+song);
    this.broke=false;this.recordAt=-10;this.recordChime=false;
@@ -734,7 +745,7 @@ class Run {
    const long=this.mode==='M'&&dt>=.72;
    const duet=long&&n>4&&n%4===2;
    // Leave fast runs clear of optional fees. Keep regular checkpoints.
-   const vending=duet||branch&&(n===4||dt>=.34||n%8===0);
+   const vending=duet||branch;
    const special=vending?ORDER[this.slot++%ORDER.length]:'';
    const base=84+222*(pitch-this.low)/Math.max(1,this.high-this.low);
    let mid=n===1?195:base,prev=a?.mid||195;
@@ -750,23 +761,35 @@ class Run {
    const sign=(Math.floor((n-(upper?1:0))/8)%2?-1:1);
    if(pair||upper)mid=195+(pair?-1:1)*sign*(74+tier*3);
    if(n%8===5)mid=195;
-   const w=clamp((n<5?95:86)-Math.min(13,Math.floor(n/8))+(length>1?12:length<1||dt<.34?-8:0),66,106);
    const kind=(n-1+Math.floor(j/5)+Math.floor((n-1)/len))%4;
-   const pad=(x,k=0)=>({x,w,t:(kind+k)%4,sound:STAGES[this.stage].sound[(kind+k)%4],fast:this.rush,side:k,accent:strong});
-   // Alternate the familiar wide fork and the former risk fork.
-   const narrow=this.mode==='B'&&branch&&n%8===0?8:0;
-   const main=branch?[{...pad(69-narrow),gold:true,w:85-narrow},{...pad(195,1),w:80-narrow,tile:true}]:[pad(mid)];
-   const east={...pad(FEE_X,2),w:77,side:2};
+   const specialNote=branch||duet||n%8===5;
+   const w=specialNote?56:noteWidth(length);
+   const pad=(x,k=0)=>({x,w,t:(kind+k)%4,sound:STAGES[this.stage].sound[(kind+k)%4],side:k,accent:strong,tad:!specialNote,length});
+   const narrow=this.mode==='B'&&n%8===0;
+   const span=narrow?130:91+Math.floor(this.scatter()*31);
+   const main=branch?[pad(195-span),pad(195,1),pad(195+span,2)]:[pad(mid)];
+   if(branch)for(const p of main)p.w=narrow?50:55;
+   // A bell needs more vertical space than a keyboard on very short notes.
+   if(specialNote&&gap<88)for(const p of main)if(isBell(p.sound)){
+    p.t=[0,1,2,3].find(t=>!main.some(q=>q.t===t));
+    p.sound=STAGES[this.stage].sound[p.t]
+   }
+   if(duet){
+    if(this.scatter()<.5){mid=main[0].x=390-mid;main.push(pad(65,2))}
+    else main.push(pad(325,2));
+   }
    const rest=this.mode==='M'&&j===0&&n>1&&before>=2;
    if(!branch&&!duet&&!pair&&!upper&&(n%8===3||n%8===1&&n>1)){
-     // A smaller off-axis instrument plays a consonant answer.
+     // A smaller off-axis tadpole plays a consonant answer.
      let dir=mid>195?-1:1;
      mid=main[0].x=clamp(mid,143,247);
      const alt=pad(dir===1?324:66,2);
-     alt.w=74-3*tier;alt.wing=true;alt.pitch=pitch+(dir===1?7:-5);
+     alt.w=45;alt.tad=true;alt.wing=true;alt.pitch=pitch+(dir===1?7:-5);
      main.push(alt)
    }
-   const row={n,h,gap,dt,pitch,length,mid,branch,strong,special,duet,rest,east,p:main,pair,upper,tier};
+   const row={n,h,gap,dt,pitch,length,mid,branch,strong,special,duet,rest,p:main,pair,upper,tier};
+   if(branch)this.bundle(row,main.map(p=>p.x));
+   if(duet)row.loot=[{x:main[1].x,kind:'i'}];
    if(tier>=2&&dt>=.4&&!branch&&!pair&&!upper&&!duet&&n%8===1){
     for(const p of main){p.home=p.x;p.sway=(tier-1)*4}
    }
@@ -795,15 +818,13 @@ class Run {
  }
  get level(){let s=this.score;return s>=100000?5:s>=50000?4:s>=10000?3:s>=5000?2:s>=1000?1:0}
  get rush(){return this.mode==='A'}
- get ride(){return this.train>0}
- get stride(){return this.rush?1050:Math.max(460,218/this.period)}
- get canPay(){return !this.settled&&!this.over&&!this.miss&&this.total>0&&!this.ride}
+ get stride(){return (this.rush?1050:Math.max(460,218/this.period))*(this.swift?1.32:1)}
+ get canPay(){return !this.settled&&!this.over&&!this.miss&&this.total>0}
  get riichi(){return this.table.reach&&!this.table.done}
  plan(sound=-1){
    if(this.rush)return this.flight.launch(sound);
    const row=this.rows[0];
-   // Beat and rush share the same launch, gravity and row spacing. A
-   // touch restarts the arc at the frog's actual position, even mid-rise.
+   // The two landing modes share a parabolic jump with different note lengths.
    this.origin=this.y;
    this.period=row.dt;
    this.reachY=row.gap;
@@ -816,7 +837,7 @@ class Run {
  }
  // A pinned collectible is only an offer. Pinning and previewing never pay.
  offer(row){
-   if(!row.special||this.ride)return null;
+   if(!row.special)return null;
    const c=this.collection;
    if(c?.wish&&row.branch&&row.n>=8){
     const item=CATALOG.find(a=>a[0]===c.wish&&!c.owned[c.wish]);
@@ -829,13 +850,41 @@ class Run {
    const [name,cost,label]=OFFERS[id];return {id,name,cost,label}
  }
  pads(row){
-   if(this.rush)return this.flight.pads(row);
    for(const p of row.p)if(p.sway)p.x=p.home+p.sway*Math.sin(this.seconds*1.6+row.n);
-   const offer=this.offer(row);
-   if(!offer)return row.p;
-   const projected=100*Math.max(0,row.n-this.played-1-(this.rows[0].pair&&this.upperLane?1:0));
-   const ready=(offer.keep?this.wallet:this.score)+projected>=offer.cost;
-   return [...row.p,{...row.east,offer,ready}];
+   return row.p
+ }
+ bundle(row,xs){
+   const k=(this.deal+1+Math.floor(this.scatter()*(this.deal<0?6:5)))%6;
+   this.deal=k;
+   row.loot=xs.sort((a,b)=>a-b).map((x,i)=>({x,kind:DEALS[k][i]}));
+ }
+ // Light only the symbols crossed during this flight. Bounce to claim them.
+ sweepLoot(row,ox,oy,x=this.x){
+   if(!row.loot||this.miss)return;
+   const low=this.rush?-68:-19,high=this.rush?33:48+(this.boost?28:0);
+   if(Math.min(this.y,oy)>row.h+high||Math.max(this.y,oy)<row.h+low)return;
+   for(const a of row.loot){
+    if(a.used||a.lit||(a.kind==='t'&&this.rush&&this.table.rival))continue;
+    if(a.kind==='i'&&this.rush&&(this.v<0||row.n<=this.played))continue;
+    if(Math.max(x,ox)<a.x-23||Math.min(x,ox)>a.x+23)continue;
+    a.lit=true
+   }
+ }
+ clearLights(){
+   for(const r of this.rows)if(r.loot)for(const a of r.loot)a.lit=false
+ }
+ collect(row,p,back){
+   let gold=!!p.gold,tile=!!p.tile,item=null;
+   for(const a of row.loot||[]){
+    if(a.used||(!a.lit&&Math.abs(p.x-a.x)>1))continue;
+    if(a.kind==='i'&&back)continue;
+    a.used=true;
+    if(a.kind==='g')gold=true;
+    if(a.kind==='t')tile=true;
+    if(a.kind==='i')item=this.offer(row)
+   }
+   this.clearLights();
+   return {gold,tile,item}
  }
  spend(item){
    if(!this.canPay||!item)return false;
@@ -850,9 +899,9 @@ class Run {
     case 'horn':this.factor=2;this.power=6;break;
     case 'bird':this.duet=13;break;
     case 'turtle':this.guard=true;break;
-    case 'rabbit':this.train=9;this.guard=true;break;
+    case 'rabbit':this.swift=9;this.guard=true;break;
     case 'violin':this.violin=13;break;
-    case 'drum':this.train=5;this.boost=2;break;
+    case 'drum':this.boost=5;break;
     case 'route':this.factor=3;this.power=11;break;
     case 'rock':this.factor=5;this.power=5;break;
     case 'choirTip':this.choir=17;this.factor=3;this.power=17;break
@@ -864,7 +913,7 @@ class Run {
    for(let i=this.bugs.length-1;i>=0;i--){
      const b=this.bugs[i],x=this.bugX(b);
      if(b.h<(this.rush?this.flight.bottom-18:this.y-170)){this.bugs.splice(i,1);continue}
-     if(!this.rush&&(this.played<b.n-1||this.played>b.n)||this.ride||Math.abs(x-this.x)>54||Math.abs(b.h-this.y-27)>31)continue;
+     if(!this.rush&&(this.played<b.n-1||this.played>b.n)||Math.abs(x-this.x)>54||Math.abs(b.h-this.y-27)>31)continue;
      this.bugs.splice(i,1);this.flies++;
      // Double only the base pay for up to four notes. Never multiply
      // a mahjong win, the wallet, or a previous insect reward.
@@ -879,7 +928,7 @@ class Run {
    let hit=this.rush?firstTouch(l,[l.p],this.stage,this.oldX,oy,this.x,this.y,0):
     oy>=l.h&&this.y<=l.h&&Math.abs(this.x-l.p.x)<=l.p.w/2+10?{y:l.h}:null;
    if(!hit)return false;
-   this.ledge=null;this.y=hit.y;this.retry=true;this.recoveries++;this.backAt=this.seconds;
+   this.clearLights();this.ledge=null;this.y=hit.y;this.retry=true;this.recoveries++;this.backAt=this.seconds;
    this.chain=0;this.sequence=0;this.clean=false;this.gifts.length=0;
    this.clock=0;this.plan();this.look=.26;
    const audio=[[0,l.p.sound,l.pitch,.23],[.065,14,l.pitch+12,.084]];
@@ -888,9 +937,11 @@ class Run {
  }
  missed(emit){
    this.ledge=null;this.retry=false;this.sequence=0;this.clean=false;
-   if(this.guard){
+   this.clearLights();
+   if(this.guard||this.seconds<this.shield){
+    if(this.guard)this.shield=this.seconds+1.15;
     this.guard=false;this.rescued=true;this.chain=0;this.goldRun=0;this.gifts.length=0;this.y=this.last;
-    this.x=this.rows[0].p[0].x;this.clock=0;this.train=Math.max(this.train,2);
+    this.x=this.rows[0].mid;this.clock=0;
     this.plan();emit({type:'save',time:this.seconds});return
    }
    this.over=true;this.pending=false;this.gifts.length=0;emit({type:'fail',score:this.score,time:this.seconds})
@@ -902,8 +953,7 @@ class Run {
    const ox=this.oldX=this.x,oy=this.y;
    this.seconds+=dt;
    for(let k of ['flash','look','lyric','singer','curtain','goldTime'])this[k]=Math.max(0,this[k]-dt);
-   if(this.ride)target=row.p[0].x;
-   const dx=(this.ride?1450:this.stride)*dt;
+   const dx=this.stride*dt;
    this.x=clamp(this.x+clamp(target-this.x,-dx,dx),17,373);
    this.clock+=dt;
    if(this.miss||this.rush&&this.clock>this.period+1e-9){
@@ -911,7 +961,7 @@ class Run {
    }else{
     // In landing modes commit at the apex. Both arcs share takeoff.
     // In song mode a shortcut spans the two original note durations.
-    if(!this.rush&&!this.ride&&row.pair&&!this.locked&&this.clock>=this.period*.5-1e-8){
+    if(row.pair&&!this.locked&&this.clock>=this.period*.5-1e-8){
      this.locked=true;
      const high=this.rows[1],dest=high.p[0].x;
      if(Math.abs(this.x-dest)<Math.abs(this.x-row.mid)&&Math.abs(target-dest)<Math.abs(target-row.mid)){
@@ -939,26 +989,13 @@ class Run {
     }
    }
    const end=this.clock+1e-9>=this.period,extra=(this.bath?18:0)-(this.power&&this.factor===5?8:0);
+   this.sweepLoot(row,ox,oy);
    let pad=null,touch=null;
-   if(this.rush){
-    // Sweep every reachable instrument in world space. A later row can
-    // win ONLY if it is physically touched first. Automatic rides stay low.
-    for(const q of row.pair&&!this.ride?[row,this.rows[1]]:[row]){
-      if(Math.max(oy,this.y)<q.h-86||Math.min(oy,this.y)>q.h+5)continue;
-      const z=firstTouch(q,this.pads(q),this.stage,ox,oy,this.x,this.y,extra);
-      if(z&&(!touch||z.f<touch.f)){touch=z;row=q}
-    }
-    if(touch)pad=touch.pad
-   }else if(end&&!this.miss){
+   if(end&&!this.miss){
     const pads=this.pads(row);
     const p=pads.reduce((m,p)=>Math.abs(p.x-this.x)<Math.abs(m.x-this.x)?p:m,pads[0]);
-    if(Math.abs(this.x-p.x)<=p.w/2+(p.offer?5:10+extra))pad=p
-   }
-   if(touch){
-    this.y=touch.y;
-    // Keep the horizontal input for the full tick. Do not teleport to
-    // the instrument. The impact velocity determines the approach.
-    touch.v=this.v
+    const margin=17+(this.shield>this.seconds?13:0);
+    if(Math.abs(this.x-p.x)<=p.w/2+margin+extra)pad=p
    }
    this.peak=Math.max(this.peak,this.y);
    if(!this.broke&&this.bestHeight&&Math.floor(this.peak/10)>this.bestHeight){
@@ -967,25 +1004,24 @@ class Run {
    this.hunt();
    if(pad){
     const skipped=row!==this.rows[0]?this.rows.shift():null;
-    const spare=skipped?.p[0]||row.p.find(q=>!row.branch&&q!==pad&&!q.offer&&!pad.offer);
-    this.ledge=spare&&!this.ride?{p:{...spare,sway:0},h:skipped?.h??row.h,pitch:spare.pitch??(skipped||row).pitch}:null;
+    const spare=skipped?.p[0]||row.p.find(q=>!row.branch&&!row.duet&&q!==pad);
+    this.ledge=spare?{p:{...spare,sway:0},h:skipped?.h??row.h,pitch:spare.pitch??(skipped||row).pitch}:null;
     this.retry=false;
     if(skipped){this.skips++;this.add()}
     if(pad.wing)this.choices++;
-    const before={skipped,level:this.level,power:this.power,factor:this.factor,duet:this.duet,violin:this.violin,ride:this.ride};
-    let purchase=null;
-    if(pad.offer&&pad.ready&&this.x>=290&&target>=285&&this.spend(pad.offer))purchase=pad.offer;
+    const before={skipped,level:this.level,power:this.power,factor:this.factor,duet:this.duet,violin:this.violin};
+    const rewards=this.collect(row,pad,false);
     this.clock=this.rush?0:Math.max(0,this.clock-this.period);
     this.last=row.h;
     if(!this.rush)this.y=row.h;
-    this.rows.shift();this.add();this.contact(row,pad,emit,purchase,before,touch);return
+    this.rows.shift();this.add();this.contact(row,pad,emit,rewards,before,touch);return
    }
    if(end&&!this.rush)this.miss=true;
    if(this.ledge&&this.v<0&&this.rescue(oy,emit))return;
    if(this.ledge&&this.y>=this.ledge.h-93)return;
    if(this.rush?end&&this.y<row.h-85:this.miss&&this.y<this.last-75)this.missed(emit)
  }
- contact(row,p,emit,purchase,before,touch){
+ contact(row,p,emit,rewards,before,touch){
    const hadFever=!!this.fever,fast=this.rush,prev=this.total;
    this.total++;this.chain++;this.record=Math.max(this.record,this.chain);
    this.count++;this.flash=.2;
@@ -1002,12 +1038,16 @@ class Run {
    const degree=clamp(motif[prev%16]+(p.side===1?2:Math.abs(this.x-p.x)>p.w*.22?Math.sign(this.x-p.x):0)+(Math.floor(prev/16)%2),0,7);
    const note={m:this.song.id===FREESTYLE?60+basePitch[degree]:pitch,t:p.sound,time:this.seconds};
    this.notes.push(note);if(this.notes.length>8)this.notes.shift();
-   const value=p.gold?this.prize*(p.rare?2:1):0;
-   if(fast?p.gold||p.tile||purchase:row.branch)this.goldRun=p.gold?this.goldRun+1:0;
+   const value=rewards.gold?this.prize*(p.rare?2:1):0;
+   if(fast?value||rewards.tile||rewards.item:row.branch)this.goldRun=value?this.goldRun+1:0;
    if(value){this.bank+=value;this.paid++;this.pending=this.change;this.lyric=.6}
-   // Entering a center fork is the only way to take a tile. A rival
-   // answers on the following ordinary notes, never as a player draw.
-   const grab=!!(row.branch&&p.tile&&!before.ride&&(!fast||!this.table.rival));
+   // One note, one draw at most. Credit its coin before testing affordability.
+   const item=rewards.item;
+   const purchase=item&&this.spend(item)?item:null;
+   const grab=!!(rewards.tile&&(!fast||!this.table.rival));
+   const picks=Number(!!value)+Number(grab)+Number(!!purchase);
+   if(picks===3)this.triples++;
+   else if(picks===2)this.doubles++;
    if(grab)this.draws++;
    // An unplayed pitch may advance a rival, never the player's draw.
    let tile={};
@@ -1029,7 +1069,7 @@ class Run {
    // Cheering pays only after subsequent player-controlled notes. A missed
    // jump (including one rescued by a guard) breaks the challenge.
    let gift=0;
-   if(!before.ride&&this.gifts.length){
+   if(this.gifts.length){
     this.gifts=this.gifts.filter(q=>{if(--q.left>0)return true;gift+=q.value;return false});
     this.offersWon+=gift
    }
@@ -1037,7 +1077,7 @@ class Run {
    if(offer){this.gifts.push(offer);this.gifts.sort((a,b)=>a.left-b.left)}
    const earned=(before.power?(before.factor-1)*100:0)+(before.duet?40:0)+(before.violin?100:0)+(before.level>=3?25:0);
    this.bonusPay+=earned;
-   const add=(hadFever?100:0)+(fast&&!hadFever&&!before.ride?50:0)+(complete?1000:0);
+   const add=(hadFever?100:0)+(fast&&!hadFever?50:0)+(complete?1000:0);
    this.extra+=add;
    const rank=this.level,band={...this.band};
    if(rank>=1)band.sui=true;
@@ -1046,11 +1086,11 @@ class Run {
    if(this.duet)band.sui=true;if(this.violin)band.chord=true;if(this.bath)band.beat=true;
    const out={type:'note',row:row.n,phrase,lap,skip:!!before.skipped,wing:!!p.wing,pitch:note.m,note,pad:p,h:row.h,x:p.x,up:!!touch&&touch.v>0,touch,n:this.total,amount:value,tile,win,grab,gift,tip,time:this.seconds,complete,add,stage:this.stage,
     stash:this.count,precise:Math.abs(this.x-p.x)<p.w*.2,echo:this.mode==='B'||p.sound===17,tune:value?this.notes.slice(-4):null,band,fever:hadFever,follow:this.tape.length>3?this.tape.at(-4)[1][0][2]:note.m,
-    purchase,earned,levelUp:rank>before.level?rank:0,violin:this.violin,accent:row.strong};
-   if(!fast)this.trail.push({x:p.x,h:row.h,m:note.m,time:this.seconds});if(this.trail.length>24)this.trail.shift();
+    purchase,picks,unpaid:!!item&&!purchase,earned,levelUp:rank>before.level?rank:0,violin:this.violin,accent:row.strong};
+
    if(row.branch){this.count=0;this.notes.length=0;if(grab)this.look=.22}
-   for(let k of ['fever','train','bath','power','duet','violin','boost','choir'])if(this[k])this[k]--;
-   if(!hadFever&&!before.ride&&++this.charge>=12){this.fever=8;this.charge=0;out.goFever=true}
+   for(let k of ['fever','swift','bath','power','duet','violin','boost','choir'])if(this[k])this[k]--;
+   if(!hadFever&&++this.charge>=12){this.fever=8;this.charge=0;out.goFever=true}
    if(complete){this.finishes++;this.fever=8;this.charge=0;out.goFever=true;this.curtain=1.35}
    this.plan(p.sound);
    if(out.skip||out.wing||Math.abs(out.follow-out.pitch)%12===1||Math.abs(out.follow-out.pitch)%12===6||Math.abs(out.follow-out.pitch)%12===11)out.follow=out.pitch;
@@ -1061,7 +1101,57 @@ class Run {
 }
 
 const SR=24000,TWO=Math.PI*2;
+function keron(sr){
+ const samples=new Float32Array(Math.floor(.58*sr)),tau=2*Math.PI;
+ let p=0,s=473,past=0,peak=0,k1=0,k2=0;
+ const rise=(x,a,b)=>{let q=Math.max(0,Math.min(1,(x-a)/(b-a)));return q*q*(3-2*q)};
+ const bell=(v,w)=>Math.exp(-.5*(v/w)**2);
+ for(let i=0;i<samples.length;i++){
+  const t=i/sr,second=rise(t,.169,.244),nose=rise(t,.33,.403);
+  const f=238+104*rise(t,.04,.08)-88*rise(t,.088,.17)+98*rise(t,.185,.281)-176*rise(t,.281,.484)+10*Math.sin(tau*23*t);
+  p+=tau*f/sr;
+  const a=585-86*second-206*nose-211*bell(t-.187,.022),b=2230-1160*second-175*nose-340*bell(t-.185,.025);
+  let sum=0;
+  for(let k=1;k<Math.min(39,9800/f);k++){
+   const hz=f*k;
+   let amp=1.2*bell(hz-a,123)+(.63-.2*second)*bell(hz-b,172)+.22*bell(hz-3080,235)+.09*bell(hz-4380,339)+.17/k;
+   amp=amp*(1-nose)+nose*(.91*bell(hz-251,92)+.085*bell(hz-1050,160)+.13/k);
+   sum+=amp*Math.sin(k*p+.08*k*k)/Math.pow(k,.26)
+  }
+  const shape=rise(t,.034,.057)*(1-.91*bell(t-.181,.009))*(1-rise(t,.394,.546));
+  const pulse=1+(.075+.16*second)*Math.sin(tau*34*t)+.045*Math.sin(.5*p);
+  s=(s*16807)%2147483647;const noise=s/1073741824-1;
+  const pop=1.45*k1-.82*k2+.27*noise;k2=k1;k1=pop;
+  const click=pop*(.92*bell(t-.012,.0025)+.27*bell(t-.022,.017)+.13*bell(t-.19,.004))+.045*(noise-past)*bell(t-.023,.02);past=noise;
+  let v=.51*sum*shape*pulse+click+.078*Math.sin(.5*p)*shape;
+  if(i>sr*.043)v+=samples[i-Math.round(sr*.043)]*.105;
+  samples[i]=v;peak=Math.max(peak,Math.abs(v))
+ }
+ for(let i=0;i<samples.length;i++)samples[i]*=.68/peak;
+ return samples
+}
+let throat;
+if(typeof requestIdleCallback==='function')requestIdleCallback(()=>{if(!throat)throat=keron(SR)});
+function callVoice(key){
+ const src=throat||(throat=keron(SR));
+ if(key===60)return src;
+ // Short kero, bright tsumo, falling cry, held vowel, harmony, rescue.
+ const [speed,span,slope]=({61:[1.18,.32,.15],62:[1.1,.35,.39],63:[.92,.39,-.38],64:[.83,.58,-.12],65:[1.24,.58,0],66:[1.33,.34,.2]})[key]||[1,.58,0];
+ const data=new Float32Array(Math.ceil(SR*span*1.7));
+ let j=0;
+ for(let i=0;i<src.length-1&&i<SR*span;i+=speed+slope*i/SR){
+  const k=Math.floor(i);
+  data[j++]=(src[k]+(src[k+1]-src[k])*(i-k))*clamp((span-i/SR)/.04,0,1)
+ }
+ return data.subarray(0,j)
+}
+function cries(w){
+ if(w.frog)return [[0,18,61,.34],[.19,18,65,.31],[.29,18,64,.34],[.4,18,60,.36]];
+ if(w.tsumo)return [[0,18,62,.49],...(w.tag?[[.13,18,65,.25]]:[])];
+ return [[0,18,w.tag?64:60,.5]]
+}
 function sample(t,m){
+ if(t===18)return callVoice(m);
  const dur=[.94,.37,1.15,.68,.21,.38,.22,.20,.46,.15,1.13,.5,.65,.39,1.1,.83,1.4,.49][t],pcm=new Float32Array(Math.ceil(SR*dur)),freq=440*2**((m-69)/12),sin=Math.sin;
  for(let i=0;i<pcm.length;i++){
    const a=i/SR,z=a/dur,p=TWO*freq*a,env=Math.min(1,a*300)*(1-z)**2;let val;
@@ -1092,6 +1182,8 @@ function scoreMusic(e){
  if(e.type==='fail')return [[0,9,54,.15],[.1,8,47,.17],[.25,8,40,.115]];
  const m=e.pitch,t=e.note.t,b=e.band||{},lead=m;
  const a=[[0,t,lead,e.accent?.345:.294]];
+ if(e.win)a.push(...cries(e.win));
+ else if(e.tile?.declared)a.push([0,18,61,.34],[.19,18,66,.29]);
  if(e.wing||e.skip)a.push([.036,15,lead+7,.061],[.076,14,lead+12,.055]);
  if(e.phrase)a.push([.032,6,lead,.116],[.104,7,lead+7,.089]);
  if(e.complete)a.push([.018,14,lead,.11],[.097,15,lead+7,.12],[.173,14,lead+12,.105]);
@@ -1146,7 +1238,7 @@ class Sound{
  play(a){
   if(!this.c||!this.on||this.fail)return;const c=this.c,stamp=c.currentTime;
   for(const [delay,t,m,v] of a){
-   if(this.live.size>=28){if(delay>.01)continue;const s=this.live.values().next().value;s.stop();this.live.delete(s)}
+   if(this.live.size>=28){if(delay>.01&&t!==18)continue;const s=this.live.values().next().value;s.stop();this.live.delete(s)}
    const key=t+','+m;
    if(!this.buffers.has(key)){const data=sample(t,m),b=c.createBuffer(1,data.length,SR);b.getChannelData(0).set(data);if(this.buffers.size>=128)this.buffers.delete(this.buffers.keys().next().value);this.buffers.set(key,b)}
    const s=c.createBufferSource(),g=c.createGain();s.buffer=this.buffers.get(key);
@@ -1189,7 +1281,7 @@ class FreeField{
   if(n>6&&!this.tight&&this.pick(14)===0)this.tight=3;
   const gap=n===1?118:n<=3?85:this.tight?55+this.pick(7):66+this.pick(30);
   if(this.tight)this.tight--;
-  const w=n<=4?64:54-4*tier;
+  const w=n<=4?50:Math.max(40,noteWidth(length)-tier*2);
   let x=195;
   if(n>1){
    const delta=n===2?70:65+this.pick(n<5?26:59);
@@ -1218,9 +1310,13 @@ class FreeField{
   const oldX=this.lastX;this.stallX=null;this.lastX=x;this.high+=gap;
   const t=(n-1+Math.floor(j/5)+Math.floor((n-1)/notes.length))%4;
   const instrument=(x,t,w)=>({x,t,w,sound:STAGES[r.stage].sound[t],side:0});
-  const p=instrument(x,t,w);
+  const p={...instrument(x,t,w),length,tad:n%8!==5};
+  if(!p.tad)p.w=54;
   let special='',east=null;
-  if(n===this.rareAt){p.rare=p.gold=true;this.rareAt+=18+this.pick(14)}
+  if(n===this.rareAt){
+   if(n===this.shopAt||!p.tad)this.rareAt++;
+   else{p.rare=p.gold=true;this.rareAt+=18+this.pick(14)}
+  }
   if(n===this.tilesAt&&!p.gold){p.tile=true;this.tilesAt+=3+this.pick(4)}
   if(this.tilesAt===n)this.tilesAt++;
   if(n===this.coinAt&&!p.tile&&!p.rare){p.gold=true;this.coinAt+=4+this.pick(4)}
@@ -1232,28 +1328,28 @@ class FreeField{
    else{
     special=ORDER[r.slot++%ORDER.length];
     this.stallX=at;
-    east={...instrument(at,(t+2)%4,Math.min(50,w)),stall:true,side:2};
+    east={...instrument(at,(t+2)%4,52),stall:true,side:2};
     this.shopAt+=5+this.pick(4)
    }
   }
   const row={n,h:this.high,gap,pitch,length,mid:x,strong:j%4===0,special,east,
     branch:!!(p.gold||p.tile||special),p:[p],tier};
+  if(east){
+   p.gold=p.tile=false;p.w=52;p.tad=false;
+   row.p.push(east);
+   r.bundle(row,[p.x,(p.x+east.x)/2,east.x])
+  }
   r.rows.push(row);
   if(n%8===5&&!special){
    const side=x<195?1:-1;
    r.bugs.push({x:195+side*98,h:row.h+19,side,n,kind:n%16===5?'dragon':'light'})
   }
  }
- pads(row){
-  if(!row.east)return row.p;
-  const r=this.r,offer=r.offer(row);
-  const ready=!!offer&&r.canPay&&r.v>0&&row.n>r.played&&(offer.keep?r.wallet:r.score)>=offer.cost;
-  return [...row.p,{...row.east,offer,ready}]
- }
+ pads(row){return row.p}
  next(){return this.r.rows.find(q=>q.n>this.r.played&&q.p.length)}
  launch(sound){
   const r=this.r;
-  this.launchX=r.x;this.steered=false;
+
   r.origin=r.y;r.period=BEAT;r.clock=0;r.miss=false;
   // A deep save must still be playable if the path above has been spent.
   // Give only the lift needed to rejoin the next unplayed free instrument.
@@ -1267,7 +1363,7 @@ class FreeField{
   let best=null;
   for(const q of r.rows){
    if(q.h<Math.min(oy,r.y)-6)continue;
-   if(q.h>Math.max(oy,r.y)+68)break;
+   if(q.h>Math.max(oy,r.y)+92)break;
    for(const p of this.pads(q)){
     const z=firstTouch(q,[p],r.stage,ox,oy,r.x,r.y,p.stall?0:extra,FREE_BODY);
     if(z&&(!best||z.f<best.hit.f))best={row:q,hit:z}
@@ -1277,29 +1373,24 @@ class FreeField{
  }
  hit(row,touch,target,emit){
   const r=this.r,p=touch.pad,skipped=row.n>r.played+1,back=touch.v<0||row.n<=r.played;
-  const before={skipped,front:r.played,level:r.level,power:r.power,factor:r.factor,duet:r.duet,violin:r.violin,ride:r.ride};
+  const before={skipped,front:r.played,level:r.level,power:r.power,factor:r.factor,duet:r.duet,violin:r.violin};
   if(skipped)r.skips++;
   if(back){r.recoveries++;r.backAt=r.seconds;r.look=.18}
   if(p.stall)r.choices++;
-  // Both edges bounce. Only a deliberate upward approach to the painted
-  // middle can spend money. Aiming through, descending and saving are free.
-  let purchase=null;
-  if(p.offer&&p.ready&&!back&&this.steered&&Math.abs(target-p.x)<=p.w*.44&&
-     Math.abs(touch.x-p.x)<=p.w*.44&&r.spend(p.offer))purchase=p.offer;
-  if(p.stall){row.east=null;row.special=''}
-  else row.p.length=0;
-  if(!row.p.length&&!row.east)r.rows.splice(r.rows.indexOf(row),1);
+  const rewards=r.collect(row,p,back);
+  row.p.splice(row.p.indexOf(p),1);
+  if(!row.p.length)r.rows.splice(r.rows.indexOf(row),1);
+  else row.mid=row.p[0].x;
   r.last=row.h;
-  r.contact(row,p,emit,purchase,before,touch)
+  r.contact(row,p,emit,rewards,before,touch)
  }
  step(dt,target,emit){
   const r=this.r,ox=r.oldX=r.x,oy=r.y;
   r.seconds+=dt;r.clock+=dt;
   for(const k of ['flash','look','lyric','singer','curtain','goldTime'])r[k]=Math.max(0,r[k]-dt);
-  if(r.ride)target=this.next()?.mid??r.x;
-  const mx=dt*(r.ride?1450:r.stride);
+  const mx=dt*r.stride;
   r.x=clamp(ox+clamp(target-ox,-mx,mx),17,373);
-  if(!r.ride&&Math.abs(r.x-this.launchX)>12)this.steered=true;
+
   r.y+=dt*(r.v-FREE_GRAVITY*dt/2);r.v-=dt*FREE_GRAVITY;
   const impact=this.sweep(ox,oy,(r.bath?14:0)-(r.power&&r.factor===5?6:0));
   if(impact){
@@ -1319,12 +1410,14 @@ class FreeField{
    r.recordAt=r.seconds;r.broke=r.recordChime=true;r.lyric=.5
   }
   r.hunt();
+  for(const row of r.rows)if(row.loot)r.sweepLoot(row,ox,oy,impact?.hit.x);
   if(impact){this.hit(impact.row,impact.hit,target,emit);return}
   if(r.v<0&&r.y+55<this.bottom){
-   if(r.guard){
+   if(r.guard||r.seconds<r.shield){
+    r.clearLights();if(r.guard)r.shield=r.seconds+1.15;
     const dest=this.next();
     r.guard=false;r.rescued=true;r.chain=0;r.sequence=0;r.clean=false;r.goldRun=0;r.gifts.length=0;
-    r.x=dest.mid;r.y=Math.max(this.bottom+58,dest.h-130);r.train=Math.max(r.train,2);
+    r.x=dest.mid;r.y=Math.max(this.bottom+58,dest.h-130);
     this.launch();emit({type:'save',time:r.seconds})
    }else r.missed(emit)
   }
@@ -1567,7 +1660,8 @@ function cacheScene(){
  heading=buffer(W,H*.396,D,()=>logo(0));
  firefly=buffer(32,32,1,()=>{glow(16,16,15,'#ffeb658a');ellipse(16,16,2,2,'#fcffad')});
  staticPads.clear();
- for(let i=0;i<8;i++)staticPads.set(i,buffer(110,42,Math.min(3,D*S*1.35),()=>{pos(55,5);padBody({t:i%4,fast:i>=4});end()}));
+ for(let i=0;i<4;i++)staticPads.set(i,buffer(112,104,Math.min(3,D*S*1.45),()=>{pos(56,8);padBody({t:i});end()}));
+ for(let i=0;i<5;i++)staticPads.set(4+i,buffer(96,90,Math.min(3,D*S*1.6),()=>{pos(40,45);paintTad(i);end()}));
  stand=buffer(260,95,D*S,()=>{pos(130,27);for(let i=0;i<4;i++)ellipse(0,12+i*6,92+i*19,17+i*6,null,'#bafff040',1.5);lily(0,5,1.65);end()})
 }
 function background(t){
@@ -1818,24 +1912,64 @@ function frog(x,y,s,jump=0,face='smile',side=0,kind=0,blink=false,tilt=0){
  }
  hat(kind);end();end()
 }
-function pad(p,y,tm,accent=false){
- pos(p.x,y,p.w/100);
- let type=p.t,black='#201838';
- if(p.gold){glow(0,-11,55,'#ffbf337d');coin(0,-24+Math.sin(tm*3)*2,1.12,.88+.12*Math.cos(tm*5))}
- g.drawImage(staticPads.get(p.t+(p.fast?4:0)),-55,-5,110,42);
- if(accent)path('M-49 0 Q-2 -4 49 0',null,p.gold?'#ffee67':'#fcffff',2.2);
+function paintTad(k){
+ const gold=k===4,style=gold?3:stage;
+ const [shine,base,deep,tip]=[
+  ['#e6fffa','#85ffec','#1ba7ce','#86f1ff'],
+  ['#fff3ec','#ffaabc','#d34790','#ffdfae'],
+  ['#fffcf6','#ffe9a2','#d28a40','#fbfafe'],
+  ['#fffdd9','#ffe45e','#ec7d21','#fff19a']
+ ][style];
+ const ink='#12203e';
+ if(k!==3){
+  path('M12 7 Q18 2 16 -29 Q20 -34 23 -30 Q25 -4 18 13Z',base,ink,2.4);
+  path('M18 -32 Q35 -30 31 -12 Q28 -20 19 -21Z',tip,ink,1.85);
+  if(k===0)path('M20 -21 Q36 -19 30 -5 Q27 -12 20 -12Z',base,ink,1.8);
+  path('M19 -9 L19 -28 Q26 -27 28 -22',null,shine,1.9)
+ }
+ const w=k===3?26:24;
+ ellipse(0,14,w,14,grad(0,30,shine,base,deep),ink,2.3,-.18);
+ ellipse(-2,15,w-3,10,k===2||k===3?'#fffce5':null,shine,1.1,-.18);
+ ellipse(-7,7,8,1.65,'#ffffffba',null,1,-.26);
+ for(const d of [-1,1]){
+  ellipse(-3+d*8,14,2.35,3.2,ink);ellipse(-3.55+d*8,13,.8,.9,'#ffffff');
+  ellipse(-3+d*13,18,2.9,1.5,stage===1?'#ca4f7c':'#ff9987')
+ }
+ path('M-6 18 Q-3 21 .5 18',null,ink,1.5);
+ if(gold||stage===2)glint(14,8,6,tip);
+ else if(stage===1)for(let j=0;j<5;j++)ellipse(14+Math.cos(j*TWO/5)*3,7+Math.sin(j*TWO/5)*3,2,2,'#fff5d6')
+}
+function pad(p,y,tm,accent=false,tight=false){
+ pos(p.x,y);
+ if(p.tad){
+  const k=p.rare?4:p.length<1?0:p.length===1?1:p.length>=4?3:2;
+  g.scale(p.w/48,p.w/48);
+  if(accent)ellipse(0,28,29,4,null,'#9dfbea9c',1.4);
+  const img=staticPads.get(4+k);
+  if(tight&&k!==3){
+   g.drawImage(img,0,0,img.width,img.height/2,-40,-22,96,22);
+   g.drawImage(img,0,img.height/2,img.width,img.height/2,-40,0,96,45)
+  }else g.drawImage(img,-40,-45,96,90);
+  if(accent&&!reduced)glint(-20,3,3+Math.sin(tm*5),'#ffffce')
+ }else{
+  g.scale(p.w/100,p.w/100);
+  g.drawImage(staticPads.get(p.t),-56,-8,112,104);
+  if(accent)glint(-37,0,9,'#fffdd4')
+ }
  end()
 }
 function padBody(p){
  let type=p.t,black='#201838';
- if(stage!==0)pad2(type);
- else if(type===0){
-  ellipse(0,19,49,9,'#482527',black,2.5);
-  path('M-47 15 Q-34 12 -30 4 C-26 -6 26 -6 30 4 Q34 12 47 15 Q49 26 0 23 Q-46 24 -47 15Z',grad(0,22,'#fff6a0','#ffd329','#d76d04'),goldInk,2.3);
-  ellipse(0,20,46,5,'#a44415','#ffcf42',3);
-  ellipse(0,25,7,6,'#ffd545',goldInk,2);ellipse(-23,7,9,2,'#ffffc9',null,1,-.19);
-  rect(-31,-2,62,5,'#fff9b4',3)
- }else if(type===1){
+ if(isBell(STAGES[stage].sound[type])){
+  ellipse(0,10,9,9,null,'#ffea81',5);
+  ellipse(0,67,45,12,'#722f2c',black,4);
+  ellipse(0,76,10,10,'#ffc13d',goldInk,3);
+  path('M-45 64 Q-32 54 -31 33 C-27 -2 27 -2 31 33 Q32 54 45 64 Q0 76 -45 64Z',grad(8,70,'#fff3a4','#ffd139','#d57406'),black,3.6);
+  path('M-45 64 Q0 77 45 64',null,'#fff391',6);
+  path('M-20 44 Q-18 18 -7 17',null,'#fff8cd',5.5);
+  glint(20,24,8,'#fffbd2')
+ }else if(stage!==0)pad2(type);
+ else if(type===1){
   rect(-49,2,98,21,'#9c4b2c',5,black,2.4);
   for(let i=0;i<6;i++){
    let x=-49+i*16.45;
@@ -1853,7 +1987,7 @@ function padBody(p){
   }
  }
 
- if(p.fast){path('M-10 10 L0 3 L10 10 M-10 18 L0 11 L10 18',null,'#fe5876',4)}
+
 }
 function noteIcon(x,y,s,color,turn=0){
  pos(x,y,s,turn);path('M0 0 V-23 L14 -20 Q20 -14 15 -11 L4 -16 V0 Q4 8 -6 8 Q-14 8 -12 2 Q-10 -3 0 0Z',color,'#342049',1.6);ellipse(-6,2,3,1.4,'#ffffffbb');end()
@@ -1883,6 +2017,7 @@ function logo(t){
 }
 function homeScene(t){
  g.drawImage(heading,0,0,W,H*.396);
+ if(H>=584)words('♪  おたまじゃくし交響曲  ♪',C,H*.308,clamp(H*.0175,12,17),'#bcfff0','#10244c',3);
  let y=H*.629;
  pos(C,y,S);
  g.drawImage(stand,-130,-27,260,95);
@@ -1899,7 +2034,7 @@ function homeScene(t){
   let fy=-69+n*3*d;noteIcon(d*101,fy,d===1?.82:1,d>0?'#ffce39':'#fd94ba',.4*d);
   noteIcon(d*119,fy-38,.55,d>0?'#80f3ff':'#ffdf52',d*-.3);glint(d*81,fy-47,9);
   coin(d*146,fy-9,1+.05*n,.78+.15*Math.sin(t*2+d));
-  pos(d*137,fy+18,.78,d*.15);pad({x:0,t:d===1?2:0,w:94},0,t);end()
+  pos(d*137,fy+18,.88,d*.13);pad({x:0,t:0,w:53,tad:true,length:d===1?1:.5},0,t);end()
  }
  end()
 }
@@ -1970,14 +2105,6 @@ function drawPack(canvas,hand,slots=14,fresh=null){
   canvas.setAttribute('aria-label',hand.map(tileName).join('、')||'手牌0枚')
  }finally{g=old}
 }
-function pickup(r,row,y,t,tight){
- const id=r.preview,yy=y+(tight?-16:-25)+(reduced?0:Math.sin(t*6)*1.2);
- if(id===null){
-  rect(185,yy-12,20,25,'#138577',4,'#e4ffdc',2);words('?',195,yy,14,'#feffda');return
- }
- if(!reduced&&(green(typeOf(id))||r.riichi))glow(195,yy,29,'#bfffc288');
- face(id,195,yy,tight?.31:.455)
-}
 function rack(r){
  const m=r.table,ev=m.recent,w=m.last,show=w&&r.seconds-w.time<1.62;
  let ids=m.hand,text='',fresh=ev?.id;
@@ -1988,17 +2115,17 @@ function rack(r){
   text=m.status;
   if(ev.rival&&ev.n===r.total)text+='　'+singers[ev.rival-1]+'の'+tileName(ev.id);
   else if(m.rival)text+='　仲間の番！';
-  else if(!ev.declared)text+='　中央でツモ';
+  else if(!ev.declared)text+='　牌でツモ';
   if(text.length>24)text='リーチ　'+(m.furiten?'ツモ待ち':m.waits.length+'種待ち')+'　'+(ev.rival?singers[ev.rival-1]+'の'+tileName(ev.id):'')
  }else if(ev?.draw)text='流局　次の手へ';
  else if(m.cut!==null)text='ちゃりんが'+tileName(m.cut)+'を捨てたよ';
- else text=m.hand.length<13?'手牌 '+m.hand.length+'枚　·　'+(m.hand.length?'捨て牌はおまかせ':'中央で1枚拾う'):'13枚そろった！　次の中央でツモ';
- if(!show&&!m.reach&&r.preview!=null&&!r.ride&&r.total>3&&(!ev||ev.n!==r.total)){
-  text='手牌 '+m.hand.length+'枚　／　次の中央　'+tileName(r.preview)
+ else text=m.hand.length<13?'手牌 '+m.hand.length+'枚　·　'+(m.hand.length?'捨て牌はおまかせ':'牌の印を拾おう'):'13枚そろった！　次の牌でツモ';
+ if(!show&&!m.reach&&r.preview!=null&&r.total>3&&(!ev||ev.n!==r.total)){
+  text='手牌 '+m.hand.length+'枚　／　次の牌　'+tileName(r.preview)
  }
  if(!show&&ev?.n===r.total&&ev.rival&&!ev.win)ids=[...ids,ev.id];
  $('rack').className=show?w.frog?'jackpot':'won':m.reach?'locked':'';
- if(r.rush)text=text.replace('中央で','牌で').replace('次の中央','次の牌');
+
  $('mj').textContent=text;
  drawPack($('fan'),ids,14,fresh)
 }
@@ -2026,7 +2153,7 @@ drawPack($('collection'),[19,20,21,23,25,32].map(t=>4*t),6)
 
 let profile=dataFrom(read2()),stage=profile.stage,light=false,demo=0,toastTimer=0,roomTab='楽曲',poor=false;
 function read2(){try{return localStorage.getItem('kj2.save')}catch{return null}}
-function write2(){try{localStorage.setItem('kj2.save',JSON.stringify(profile));poor=false}catch{if(!poor)toast('保存できないため、今回の画面内でのみ有効です');poor=true}}
+function write2(){if(practiceOnly)return;try{localStorage.setItem('kj2.save',JSON.stringify(profile));poor=false}catch{if(!poor)toast('保存できないため、今回の画面内でのみ有効です');poor=true}}
 function syncData(){let s=read2();if(!s||poor)return;let d=dataFrom(s);d.stage=stage;d.picks=profile.picks.map((i,k)=>canPlay(d,i)?i:d.picks[k]);Object.assign(d.seen,profile.seen);for(let k in profile.clear)d.clear[k]=Math.max(profile.clear[k],d.clear[k]||0);profile=d;if(run&&!run.settled)run.collection=profile}
 function toast(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,state==='play'?1550:2600)}
 function ensemble(){
@@ -2041,10 +2168,10 @@ function ping(seq){sound.wake();sound.play(seq)}
 function refreshHome(){
  const song=SONGS[profile.picks[stage]];
  document.querySelectorAll('[data-place]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.place===stage)));
- $('lab').textContent='ベスト';$('earn').textContent=money(best());
+ $('lab').textContent=practiceOnly?'練習・保存なし':'ベスト';$('earn').textContent=money(best());
  $('modeBtn').value=mode;$('songName').textContent='♫ '+song.name;
- $('hint').textContent=(coarse?'指で左右にスライド':'マウスか左右キーで移動')+'　·　'+(mode==='A'?'触れたらジャンプ！':mode==='B'?'0.6秒ごとに着地':'右の値札で支払い');
- canvas.setAttribute('aria-label',STAGES[stage].name+'　'+song.name+'を楽器で演奏するカエルのちゃりん');
+ $('hint').textContent=(coarse?'指で左右にスライド':'マウスか左右キーで移動')+'　·　'+(mode==='A'?'触れたらジャンプ！':mode==='B'?'0.6秒ごとに着地':'音の長さでジャンプ');
+ canvas.setAttribute('aria-label',STAGES[stage].name+'　'+song.name+'を演奏するカエルのちゃりん');
 }
 function stopDemo(){clearTimeout(demo);demo=0;sound.stop();const a=$('musicReadout');if(a)a.textContent=''}
 function audition(tape,title){
@@ -2113,7 +2240,7 @@ function room(same=false){
  let out=node(p,'div','');out.id='musicReadout';
  if(roomTab==='楽曲'){
   const all=SONGS.filter(a=>canPlay(profile,a.id)).length;
-  node(p,'div','note',mode==='A'?'「舞台に出す」は無料。上昇中に赤い値札の楽器の中央をねらうと貯金から先に支払います。':'「舞台に出す」は無料。演奏中に右の値札に乗ったときだけ、貯金から先に支払います。');
+  node(p,'div','note','「舞台に出す」は無料。演奏中、指定品の値札に触れて同じ段で跳ぶと、貯金から先に支払います。');
   let stats=node(p,'div','');stats.id='marquee';node(stats,'span','','所持 '+(all-1)+' / 11 曲');node(stats,'span','','完奏 '+SONGS.filter(a=>profile.clear[a.id]&&a.id!==FREESTYLE).length+' 曲');
   for(const a of [SONGS[stage],SONGS[FREESTYLE],...SONGS.filter(a=>a.id!==stage&&a.id!==FREESTYLE)]){
    const i=a.id,owns=canPlay(profile,i),here=i===profile.picks[stage];
@@ -2122,7 +2249,7 @@ function room(same=false){
    if(here)item.querySelector('.info').classList.add('shine')
   }
  }else if(roomTab==='持ち物'){
-  node(p,'div','note','貯金 '+money(profile.balance)+'。「舞台に出す」で1品を無料指定。'+(mode==='A'?'上昇中に指定品の赤い値札をねらうと入手。':'通常は8段ごとの分岐に現れた値札に乗ると入手。')+'自動演奏中はお休みです。');
+  node(p,'div','note','貯金 '+money(profile.balance)+'。「舞台に出す」で1品を無料指定。演奏中にその値札を取ると購入。');
   const has=profile.owned.halo;
   entry(p,'星のかんむり','異なる3曲を完奏するともらえる特別な衣装',act(!has?'未入手':profile.outfit==='halo'?'はずす':'着る',()=>{profile.outfit=profile.outfit==='halo'?'':'halo';write2();drawRedone();room(true)},true,!has));
   for(const [id,name,cost,desc,cat] of ITEMS){
@@ -2147,7 +2274,7 @@ function room(same=false){
    node(p,'p','shine',profile.tapeName);
    node(p,'p','','前回の演奏のうち直近 '+profile.tape.length+' 音を、当時の楽団と一緒に再生します。');
    p.append(act('再生 / 停止',()=>audition(profile.tape,'リプレイ')))
-  }else node(p,'p','','楽器に一度着地すると、ここで演奏を聴き返せます。');
+  }else node(p,'p','','足場で一度跳ぶと、ここで演奏を聴き返せます。');
   node(p,'p','note','最後の150音までをこのブラウザに保存します。マイクは使いません。')
  }
 }
@@ -2161,8 +2288,7 @@ function moreChoices(){
  if(run.tape.length)p.append(act('演奏を聴く',()=>audition(run.tape,'リプレイ'),true));
  p.append(act('音楽室',()=>{run=null;openRoom()},true))
 }
-// The entire instrument is live. Prices and the little ornaments above
-// the pads are deliberately outside the hit area.
+// Symbols light up independently. Only the solid footings trigger jumps.
 function freeNotes(r,off,t,base){
  flightObjects(r,off,t);
  const floor=r.flight.bottom;
@@ -2177,36 +2303,21 @@ function freeNotes(r,off,t,base){
   for(const p of r.pads(row)){
    const targetable=row.h>r.y-5&&row.h<r.y+190;
    pos(p.x,y);
-   const marker=p.offer&&row.n>r.played?38:p.tile||p.gold?32:0;
+   const marker=p.tile||p.gold?32:0;
    g.globalAlpha=clamp((py-r.clearY)/(16*S),0,1);
    if(targetable&&!reduced)glow(0,5,34,p.rare?'#ffe85cdb':'#a8fff44a');
-   pad({...p,x:0,gold:false},0,t,true);
+   pad({...p,x:0},0,t,targetable);
    if(marker)g.globalAlpha=clamp((py-r.clearY-marker*S)/(12*S),0,1);
    if(p.gold){
-    if(p.rare){
-     glow(0,-12,43,'#ffb83677');
-     coin(-10,-12,.66);coin(10,-12,.66);coin(0,-20,.83);
-     glint(18,-24,7,'#fff7a5')
-    }else coin(0,-14+.85*Math.sin(3*t),.79,.92+.08*Math.cos(4*t))
-   }else if(p.tile&&!r.ride&&!r.table.rival){
-    const id=r.table.next;
-    if(id!=null){
-     if(r.riichi&&r.table.waits.includes(typeOf(id)))glow(0,-16,38,'#ffcf2afd');
-     face(id,0,-16,.37,.06*Math.sin(t*2))
-    }
-   }else if(p.offer&&row.n>r.played){
-    const ready=p.ready,u=p.offer;
-    const label=u.keep?u.name:u.label;
-    const edge=ready?'#ffd17d':'#b4d1ea';
-    const bg=ready?'#742344':'#233b5b';
-    pos(0,-20);
-    rect(-43,-17,86,34,bg,9,edge,1.5);
-    words(label,0,-7,Math.min(12,73/label.length),'#fffdf0',bg,1);
-    words('−'+rCash(u.cost)+' ケロ',0,7,12,ready?'#ffe36d':'#c1d3e0',bg,1);
-    end()
+    const q=p.tad?-19:-15;
+    if(p.rare){coin(-9,q,.61);coin(9,q,.61);coin(0,q-9,.72)}
+    else coin(-5,q,.72,.92+.07*Math.cos(4*t))
+   }else if(p.tile&&!r.table.rival&&r.table.next!=null){
+    face(r.table.next,-4,-15,.35)
    }
    end()
   }
+  if(row.loot&&py>r.clearY+24*S)prizeStrip(r,row,y,t,true)
  }
 }
 function freePop(e,age){
@@ -2222,12 +2333,45 @@ function freePop(e,age){
  else if(e.grab)face(e.tile.id,0,-8-28*q,.31);
  else noteIcon(0,-5-24*q,.52,'#fff9c0',q*.27)
 }
+function flair(w){
+ if(w.frog)return 5;
+ return ({'役満':4,'数え役満':4,'三倍満':3,'倍満':2,'跳満':2,'満貫':1})[w.tag]||0
+}
+function winSpan(w){return [1,1.2,1.5,1.8,2,2.5][flair(w)]}
+function winStrip(r){
+ const w=r.table.last;
+ if(!w||r.seconds>=w.time+winSpan(w)||state!=='play'||r.dim)return;
+ const age=r.seconds-w.time,rank=flair(w),span=winSpan(w),sz=Math.min(1.16,(W-16)/362,H/424);
+ const y=H-Math.max(8,Math.min(30,H*.026))-32*sz;
+ const playerY=H*(H<520?.745:.737)+(cam-r.y)*S;
+ if(playerY>y-42*sz)return;
+ const slide=reduced?0:65*(1-clamp(age/.135,0,1))**3;
+ const edge=['#9afbe5','#ffe083','#ffb7e6','#ffdc72','#fcdd93','#a6ff72'][rank];
+ const bg=['#124559','#67411c','#5d2858','#76312a','#392458','#0c5141'][rank];
+ pos(W/2-slide,y,sz);
+ g.globalAlpha=clamp((span-age)/.13,0,1);
+ if(rank)glow(-119,0,60,edge+'70');
+ rect(-178,-30,356,60,grad(-30,30,bg,'#071a37'),16,edge,2.2);
+ if(rank>=2)for(let d of [-1,1])frog(-136+d*22,8,.31,.15,'sing',0,d===1?1:2);
+ frog(-137,3,.52,.18,'sing',0);
+ const role=w.frog?'蛙一色':w.roles.find(q=>!['リーチ','一発','門前ツモ'].includes(q[0]))?.[0]||w.roles[0][0];
+ const title=(w.tsumo?'ツモ！':'ケロン！')+'  '+role+(rank?'  '+w.tag:'');
+ words(title,23,-12,Math.min(15,230/title.length),edge,bg,2);
+ words('＋'+rCash(w.kero)+' ケロ',23,11,21,'#fff9d7','#241c24',2);
+ if(!reduced)for(let i=0;i<rank*2;i++){
+  const x=(i%2?-1:1)*(107+(i*27)%55),yy=-24+((i*19+55*age)%46);
+  if(rank>=3&&i%3===1)coin(x,yy,.38);else glint(x,yy,5+2*Math.cos(i+age*12),edge)
+ }
+ end()
+}
 function freeHud(r){
- const latest=fx.at(-1);
+ const latest=fx.at(-1),fork=r.rows.find(q=>q.loot&&q.n>r.played&&q.n-r.played<=2);
  let line='';
- if(r.total===0)line='左右に動いて、どの楽器からでも！';
- else if(r.total<4)line='飛ばした楽器で、落下中も跳ね返れるよ';
- else if(r.ride)line='自動演奏　あと '+r.train+' 音';
+ if(r.total===0)line='おたまじゃくしに触れてジャンプ！';
+ else if(r.total<4)line='飛ばした足場で落下中も跳べるよ';
+ else if(r.boost)line='大跳躍　あと '+r.boost+' 音';
+ else if(r.swift)line='俊足　あと '+r.swift+' 音';
+ else if(fork)line='２つ取りのチャンス！ '+r.offer(fork).name+'は自動購入';
  else if(r.power)line='基本給 ×'+r.factor+'　あと '+r.power+' 音';
  else if(r.gifts.length)line='ご祝儀まで '+r.gifts[0].left+'音　＋'+money(r.gifts[0].value);
  $('cue').className='';$('cue').hidden=!line;$('lineA').textContent=line;$('lineB').textContent='';
@@ -2239,7 +2383,7 @@ const sound=new Sound(),money=n=>n.toLocaleString('ja-JP')+' ケロ';
 let state='home',mode='B',cam=0,run=null,target=195,keys=new Set,owner=null,px=0,fx=[],lastFrame=0,elapsed=0,acc=0,scoreLine='',playSeed=17,playTip=true;
 const frames=[],perf={count:0,max:0},coarse=matchMedia('(pointer:coarse)').matches;
 function read(k,d=''){try{return localStorage.getItem('kj1.'+k)??d}catch{return d}}
-function save(k,v){try{localStorage.setItem('kj1.'+k,v)}catch{}}
+function save(k,v){if(practiceOnly)return;try{localStorage.setItem('kj1.'+k,v)}catch{}}
 function best(){
  let high=recordMax(profile.best,stage,mode);
  if(stage===0)for(const key of mode==='B'?beatKeys:[mode]){
@@ -2256,7 +2400,7 @@ function setMode(m,remember=true){
  if(!['home','guide'].includes(state))return;
  mode=playMode(m);$('mode').value=mode;$('modeBtn').value=mode;
  $('beatGuide').hidden=mode!=='B';if(remember)save('choice2',mode);
- $('desc').textContent=({A:'FREE JUMP　どの楽器でも、触れた瞬間にジャンプ！',B:'0.6秒ごとにジャンプ。分かれ道を選んで、重なる音を楽しもう！',M:'長い音でふわっと、短い音で小刻みに。バーが満ちると着地！'})[mode];
+ $('desc').textContent=({A:'FREE JUMP　足場に触れた瞬間にジャンプ！',B:'0.6秒ごとにジャンプ。切り返しで２つ取りをねらおう！',M:'長い音でふわっと、短い音で小刻みに。バーが満ちると着地！'})[mode];
  for(const el of document.querySelectorAll('[data-free]'))el.hidden=(el.dataset.free==='on')!==(mode==='A');
  if(state==='home')refreshHome()
 }
@@ -2285,7 +2429,7 @@ function view(next){
  $('curtain').querySelector('.panel').scrollTop=0;
 }
 function hud(){
- const r=run, a=r.song, key=[r.total,r.score,r.recoveries,r.broke,r.riichi,r.guard,r.miss,r.train,r.fever,r.bath,r.rescued].join('|');
+ const r=run, a=r.song, key=[r.total,r.score,r.recoveries,r.broke,r.riichi,r.guard,r.miss,r.swift,r.boost,r.notice||'',r.fever,r.bath,r.rescued].join('|');
  if(scoreLine===key)return;scoreLine=key;
  $('playing').textContent=a.name+'　'+(r.played?(r.played-1)%a.notes.length+1:0)+' / '+a.notes.length+' 音';
  $('meter').classList.toggle('hot',r.rush);
@@ -2293,29 +2437,49 @@ function hud(){
  $('earn').textContent=money(r.score);
  $('dots').textContent=Math.floor(r.peak/10)+' m';
  $('num').textContent=airNames[stage][zone(r)];$('rate').textContent='';
- if(r.rush)return freeHud(r);
+ if(r.notice==='win'){
+  $('cue').hidden=$('rack').hidden=$('toast').hidden=true;
+  return
+ }
+ if(r.rush){freeHud(r);if(r.notice)showCatch(r);return}
  const next=r.rows.slice(0,4).find(q=>q.branch||q.duet&&r.offer(q));
  const item=next&&r.offer(next),latest=fx.at(-1);
  let title='',line='';
- if(r.total<4)title=r.total?'金貨　・　牌　・　買い物':r.rush?'触れた瞬間にジャンプ！':'光る楽器を踏もう';
- else if(r.played===4&&!r.ride)title='二重の矢印へ飛び越せるよ';
- else if(r.ride)title='自動演奏　あと '+r.train+' 音';
+ if(r.total===0)title='光るおたまじゃくしを踏もう';
+ else if(r.total<4)title='空中で集めて着地！ 値札は自動購入';
+ else if(r.played===4)title='二重の矢印へ飛び越せるよ';
+ else if(r.boost)title='大跳躍　あと '+r.boost+' 音';
+ else if(r.swift)title='俊足　あと '+r.swift+' 音';
  else if(r.power)title='基本給 ×'+r.factor+'　あと '+r.power+' 音';
  else if(item&&next.n-r.played<=3){
-  title='右　'+item.name+'　'+(item.keep?'−'+money(item.cost):item.label);
-  if((item.keep?r.wallet:r.score)<item.cost&&next.n===r.played+1)title='右　残高不足のため通過';
+  title=item.name+'　−'+money(item.cost)+'　触れると購入';
  }else if(r.gifts.length)title='ご祝儀まで '+r.gifts[0].left+'音　＋'+money(r.gifts[0].value);
- else if(r.rows[0].pair&&!r.skips)title='上の楽器へ直接跳んでもOK';
- if(r.miss&&r.ledge)title='下の楽器で復帰！';
+ else if(r.rows[0].pair&&!r.skips)title='上の足場へ直接跳んでもOK';
+ if(r.miss&&r.ledge)title='下の足場で復帰！';
  $('cue').className=item?'risk':'';
  $('cue').hidden=!title;$('lineA').textContent=title;$('lineB').textContent=line;
  rack(r);
- $('rack').hidden=!(r.riichi||r.table.last&&r.seconds-r.table.last.time<1.62||latest?.grab&&r.total-latest.n<2||r.table.hand.length&&r.rows[0].branch)
+ $('rack').hidden=!(r.riichi||r.table.last&&r.seconds-r.table.last.time<1.62||latest?.grab&&r.total-latest.n<2||r.table.hand.length&&r.rows[0].branch);
+ if(r.notice)showCatch(r)
+}
+function showCatch(r){
+ $('cue').hidden=false;$('cue').className='';$('lineA').textContent=r.notice;$('lineB').textContent='';
+}
+function newNotice(r,e){
+ if(e.win){r.notice='win';r.until=r.seconds+winSpan(e.win);return}
+ if(r.notice==='win'||(!e.picks&&!e.unpaid))return;
+ const parts=[];
+ if(e.amount)parts.push('＋'+rCash(e.amount));
+ if(e.grab)parts.push('牌１枚');
+ if(e.purchase)parts.push(e.purchase.name+' −'+rCash(e.purchase.cost));
+ if(e.unpaid)parts.push('残高不足');
+ r.notice=(e.picks===3?'３つ取り！ ':e.picks===2?'２つ取り！ ':'')+parts.join('  ');
+ r.until=r.seconds+(e.picks>1?1.15:.8)
 }
 
 function start(){
  if(!['home','guide','end'].includes(state))return;
- $('toast').hidden=true;stopDemo();sound.wake();sound.play([[0,1,60,.17],[.07,0,67,.12]]);
+ $('toast').hidden=true;stopDemo();sound.wake();sound.play([[0,18,61,.37],[.04,1,60,.11],[.12,0,67,.08]]);
  syncData();playSeed=Math.floor(Math.random()*4294967296);run=new Run(mode,playSeed,playTip,true,stage,profile.picks[stage],ensemble(),profile);fx=[];cam=0;controlsClear();scoreLine='';acc=0;lastFrame=performance.now();
  view('play');hud();canvas.focus({preventScroll:true})
 }
@@ -2333,14 +2497,14 @@ function home(){
  stopDemo();if(run&&state==='pause')finish();run=null;cam=0;fx=[];controlsClear();view('home')
 }
 function caught(e){
- if(e.type==='back'){sound.play(e.audio);hud();return}
- if(e.type==='save'){target=run.x;toast('お守りで復活！ 2音は自動');sound.play([[0,6,72,.17],[.1,0,79,.18]]);hud();return}
+ if(e.type==='back'){sound.play([[0,18,66,.39],...e.audio]);hud();return}
+ if(e.type==='save'){target=run.x;toast('お守りで復活！　そのまま左右に動けるよ');sound.play([[0,18,66,.42],[0,6,72,.17],[.1,0,79,.18]]);hud();return}
  if(e.type!=='fail')sound.play(e.audio);
  if(e.type==='fail'){
    $('toast').hidden=true;controlsClear();
    const [record,delta]=finish();
-   view('end');sound.play(scoreMusic(e));
-   $('badge').textContent=modes[mode]+'　'+run.record+'コンボ　'+(e.score>record?'　ベスト更新！':'　ベスト '+money(record));
+   view('end');sound.play([[0,18,63,.35],...scoreMusic(e)]);
+   $('badge').textContent=(practiceOnly?'練習・保存なし　':'')+modes[mode]+'　'+run.record+'コンボ　'+(e.score>record?'　ベスト更新！':'　ベスト '+money(record));
    $('big').textContent=money(e.score);
    $('bill').innerHTML=[
     ['獲得総額',money(run.gross)],['使用額',(run.used?'−':'')+money(run.used)],['今回の得点',money(run.score)],
@@ -2353,11 +2517,12 @@ function caught(e){
     ['麻雀 '+run.draws+'枚・和了 '+run.table.wins+'回',money(run.table.earnings)],
     ['楽器・楽団など',money(run.bonusPay)],['ご祝儀',money(run.offersWon)],
     ['今回の稼ぎから使用',money(run.spent)],['貯金から使用',money(run.priorSpent)],
+    ['２つ取り / ３つ取り',run.doubles+'回 / '+run.triples+'回'],
     ['虫 '+run.flies+'匹',money(run.insectPay)],['飛び越し / 復帰',run.skips+'回 / '+run.recoveries+'回'],
     ['高さ',Math.floor(run.peak/10)+' m']
    ].map(([a,b])=>'<dt>'+a+'</dt><dd>'+b+'</dd>').join('');
    $('endText').textContent=(run.broke?'高さ更新！ ':'')+Math.floor(run.peak/10)+' m　'+airNames[stage][zone(run)]+
-    (run.finishes?'　'+run.finishes+'回完奏！':run.skips?'　'+run.skips+'回飛び越し！':run.total<3?(run.rush?'　横から触れても跳べるよ':'　光る楽器をねらおう'):'　'+run.total+' 音');
+    (run.finishes?'　'+run.finishes+'回完奏！':run.skips?'　'+run.skips+'回飛び越し！':run.total<3?(run.rush?'　横から触れても跳べるよ':'　光る足場をねらおう'):'　'+run.total+' 音');
    showTable('highlights',run.table);moreChoices();return
  }
  profile.seen[e.pad.sound]=true;
@@ -2376,34 +2541,22 @@ function caught(e){
  else if(e.complete){toast(run.unlocked?'3曲完奏！ 星のかんむりを入手':'完奏！ ＋1,000ケロ');run.unlocked=false}
 
  if(e.win||e.grab||run.riichi||run.table.last&&run.seconds-run.table.last.time<1.62)$('toast').hidden=true;
+ newNotice(run,e);
+ if(run.notice)$('toast').hidden=true;
  fx.push({...e,born:run.seconds});hud();
 }
-// A vertical stave, a highlighted next note and a quiet trail of played notes.
+// A vertical stave, a highlighted next note with no line behind the frog.
 function stave(r,off,t){
  const top=-H/S*.85,bot=H/S*.28;
  const c=['#8bffed','#fff0bc','#e6dbff'][stage];
  for(let k=0;k<5;k++){
   let x=53+71*k;
-  rect(x,top,k===2?2:1.45,bot-top,c+(k===2?'4f':'33'));
+  rect(x,top,k===2?2:1.45,bot-top,c+(k===2?'32':'20'));
   for(let y=off%100-900;y<bot;y+=100)ellipse(x,y,1.7,1.7,c+'6e')
- }
- let spots=r.trail.filter(p=>off-p.h<bot);
- if(spots.length){
-  g.beginPath();g.moveTo(spots[0].x,off-spots[0].h);
-  for(const q of spots)g.lineTo(q.x,off-q.h);
-  g.lineTo(r.x,off-r.y);g.lineWidth=2.4;g.strokeStyle=c+'a6';g.stroke();
- }
- for(const q of spots){
-  const y=off-q.h;
-  pos(q.x,y);g.globalAlpha=clamp(1-(r.seconds-q.time)*.44,.1,.85);
-  if(stage===0){ellipse(0,0,22,6,null,c,1.8);ellipse(0,0,30,10,null,c+'80',1.5)}
-  if(stage===1)for(let j=0;j<5;j++)ellipse(Math.cos(1.26*j)*10,Math.sin(1.26*j)*8,7,4,'#ffb3ce',null,1,j*1.26);
-  if(stage===2)glint(0,-4,18);
-  noteIcon(0,1,.53,c,.14);end()
  }
  const row=r.rows[r.upperLane?1:0],on=off-row.h;
  if(on>top){
-  let ww=row.branch?355:row.duet?315:row.p[0].w+22,xx=row.branch||row.duet?195:row.p[0].x;
+  let ww=row.loot?Math.max(...row.p.map(p=>p.x))-Math.min(...row.p.map(p=>p.x))+68:row.p[0].w+18,xx=row.loot?(Math.max(...row.p.map(p=>p.x))+Math.min(...row.p.map(p=>p.x)))/2:row.p[0].x;
   rect(xx-ww/2,on-4,ww,8,'#a0fff323',6);
   for(let d of [-1,1]){
    const x=xx+d*(ww/2+6);
@@ -2439,40 +2592,39 @@ function animal(id){
  if(id==='bird')path('M-5 1 L0 6 L6 1 L0 -1Z','#ff882b','#9e3d1c',1);
  else ellipse(0,4,2.4,2.2,'#693349')
 }
-function token(p,y,t,tight){
- const item=p.offer,id=item.id,active=p.ready;
- pos(p.x,y);
- if(active)glow(0,-3,58,'#ffcc49aa');
- rect(-42,-2,84,17,active?grad(-2,15,'#fff4a6','#ffb638','#ed7629'):'#8aa4ad',6,'#352342',2);
- rect(-39,0,78,3,active?'#fff8d6':'#c7e1ea',2);
- for(let k=-3;k<=3;k++)ellipse(k*10,9,2,2,active?'#95442e':'#546283');
- pos(0,-12+(reduced?0:1.35*Math.sin(t*4)));
- if(id==='choirTip'){
-  frog(0,-1,.39,.12,'sing',-.22,1);
-  noteIcon(-28,3,.7,'#fffbc3');noteIcon(27,3,.7,'#fffbc3')
- }else if(['mouse','bird','turtle','rabbit'].includes(id))animal(id);
- else if(id==='drum'||id==='route'){
-  rect(-22,-16,44,23,'#e15937',7,'#66294b',2);ellipse(0,-15,22,6,'#ffea96','#633049',2);
-  for(let j=-2;j<3;j++)ellipse(j*8,-1,2,2,'#ffed9f');
-  path('M-10 -17 L-24 -28 M10 -17 L24 -28',null,'#fff5a7',4)
- }else if(id==='horn'){
-  rect(-23,-10,33,8,'#ffc73a',3,'#64324c',1.6);rect(-15,-3,24,9,'#ffd039',4,'#64324c',2);
-  for(let k=-2;k<1;k++)rect(k*6,-15,3,14,'#fffbc4');
-  path('M5 -11 L23 -20 V6 L5 -3Z','#ffd733','#8f431d',1.8);ellipse(23,-7,4,13,'#dd7422','#ffec8b',2)
- }else if(id==='rock'||id==='violin'){
-  const col=id==='rock'?'#ff557a':'#e5843f';
-  ellipse(-10,0,12,10,col,'#60233b',2);ellipse(1,-8,10,8,col,'#60233b',2);
-  path('M0 -6 L20 -23',null,'#ffd15b',5);ellipse(-6,-3,4,4,'#441b46')
- }else{
-  rect(-14,-23,28,30,'#fff3c8',3,'#883e37',2);noteIcon(2,1,.8,'#c53457')
+function prizeStrip(r,row,y,t,tight=false){
+ if(!row.loot)return;
+ const item=r.offer(row);
+ for(const a of row.loot){
+  if(a.used||a.kind==='t'&&r.rush&&r.table.rival||a.kind==='i'&&r.rush&&row.n<=r.played)continue;
+  const lit=a.lit,blue=a.kind==='t',cash=a.kind==='g';
+  const c=cash?'#ffdd65':blue?'#97ffea':'#ffa9a3';
+  const cy=tight?-15:-24;
+  pos(a.x,y+cy);
+  if(lit){glow(0,0,34,'#82ffe6bc');ellipse(0,0,18,18,'#155352ee','#beff92',2);path('M-8 0 L-2 6 L9 -7',null,'#e9ffaf',3.5)}
+  else if(cash){
+   coin(0,0,tight?.68:.88,.91+.07*Math.cos(3*t))
+  }else if(blue){
+   const id=r.preview;
+   if(id!=null){
+    if(r.riichi&&r.table.waits.includes(typeOf(id)))glow(0,0,33,'#ffdf79e6');
+    face(id,0,0,tight?.31:.405)
+   }else words('牌',0,0,14,c)
+  }else if(item){
+   const enough=(item.keep?r.wallet:r.score)+100*Math.max(1,row.n-r.played)>=item.cost;
+   const bg=enough?'#ae2c49':'#3d496a';
+   rect(-34,-12,68,24,bg,7,enough?'#ffe897':'#b9d1e4',1.5);
+   ellipse(-26,0,2.45,2.45,cream5);
+   words('−'+rCash(item.cost),3,.5,Math.min(14,50/((''+item.cost).length*.72+1)),cream5,bg,1)
+  }
+  if(!tight){
+   const label=cash?'＋'+rCash(r.prize):blue?r.riichi?'ツモ':'牌':item?.name||'';
+   sign(label,0,cy*-1+depthOf(row.p.find(p=>p.x===a.x)||row.p[0],stage)+14,cash?'#69361f':blue?'#0e454a':'#71213b',c,82,13)
+  }
+  end()
  }
- end();
- const sub=active?'−'+rCash(item.cost)+'ケロ':'残高不足';
- const title=item.keep?item.name:item.label;
- if(!tight&&title)sign(title,0,-49,active?'#52213d':'#34475b',active?'#ffc588':'#acb6cb',106,14);
- sign(sub,0,tight?5:25,active?'#7c2037':'#3a5268',active?'#ffda74':'#9fb7c9',95,14);
- end()
 }
+const cream5='#fffadb';
 function rCash(x){return x.toLocaleString('ja-JP')}
 function showNotes(r,off,t,base){
  if(r.rush)return freeNotes(r,off,t,base);
@@ -2480,36 +2632,26 @@ function showNotes(r,off,t,base){
  for(let i=r.rows.length-1;i>=0;i--){
   const row=r.rows[i],y=off-row.h;
   if(y*S+base<(i>0?(W>750?86:152):-30))continue;
-  const lit=i===0&&!r.upperLane||i===1&&r.rows[0].pair&&!r.ride&&(!r.locked||r.upperLane);
+  const lit=i===0&&!r.upperLane||i===1&&r.rows[0].pair&&(!r.locked||r.upperLane);
   const pads=r.pads(row),tight=row.gap<82||(r.rows[i+1]?.gap||90)<82;
   for(const p of pads){
    pos(0,0);g.globalAlpha=lit?1:i<3?.91:.71;
-   if(p.offer)token(p,y,t,tight);
-   else {
-    if(lit&&!reduced)glow(p.x,y,63,p.wing?'#ffb2ef8c':'#90ffee66');
-    if(p.gold||row.branch&&p.side===1){
-     pad(tight?{...p,gold:false}:p,y,t,!i);
-     let label=p.gold?'金貨':r.riichi?'ツモ':'牌を取る';
-     if(p.gold&&i<4)label='＋'+rCash(r.prize)+'ケロ';
-     if(p.tile&&r.ride&&i<r.train)label='先導中';
-     if(p.tile&&i<4&&r.riichi&&r.preview!=null&&r.table.waits.includes(typeOf(r.preview)))label='あがり！';
-     sign(label,p.x,y+(tight?7:34),p.gold?'#64311e':'#093456',p.gold?'#ffdb56':'#79e4d9',102,13.8,p.gold?'#fff1a0':'#cdfff8')
-    }else{
-     pad(p,y,t,lit);
+   if(lit&&!reduced)glow(p.x,y,49,p.wing?'#ffb2ef8c':'#90ffee66');
+   pad(p,y,t,lit,tight);
+   if(!row.loot){
      if(p.wing){glint(p.x,y-14,9,'#ffc0e7');noteIcon(p.x+14,y-14,.42,'#ffcbea')}
      if(row.upper){
       pos(p.x,y-14);path('M-7 4 L0 -2 L7 4 M-7 -2 L0 -8 L7 -2',null,'#133255',5);
       path('M-7 4 L0 -2 L7 4 M-7 -2 L0 -8 L7 -2',null,'#a2ffef',2.5);end()
      }
      if(row.strong&&!tight)glint(p.x+p.w*.39,y-12,8,'#fff2a5');
-     let d=p.x>230?-1:1,dx=d*(p.w*.5+17);
+     let d=p.x>230?-1:1,dx=d*(p.w*.5+(p.tad?23:17));
      if(row.duet)d=-1,dx=-(p.w*.5+17);
      if(i<4&&!p.wing)words(syllable(p.pitch??row.pitch),p.x+dx,y+6,i?13:16,i?'#dbfffe':'#fff29b','#122342',3.6)
-    }
    }
    end()
   }
-  if(row.branch&&i<4&&(!r.ride||i>=r.train))pickup(r,row,y,t,tight);
+  if(row.loot)prizeStrip(r,row,y,t,tight||row.p.some(p=>isBell(p.sound))&&row.gap<99);
   if(row.rest&&row.gap>=100){
    pos(row.mid,y+row.gap*.35);g.globalAlpha=.72;ellipse(0,0,25,6,'#b2faff42','#a5e4fc',1.2);
    words('休',0,-9,13,'#fffbd8');end()
@@ -2527,14 +2669,15 @@ function drawPlaying(t){
    const a=(r.seconds-e.born),q=a/.64;
    if(q>=1)continue;
    pos(e.x,off-e.h);
-   if(r.rush){freePop(e,a);end();continue}
-   if(e.touch&&a<.12&&!reduced){
-    pos(0,0);g.globalAlpha=.75*(1-a/.12);
-    if(!e.pad.offer)pad({...e.pad,gold:false,x:0},0,t,true);
-    const tx=clamp(e.touch.x-e.x,-e.pad.w/2,e.pad.w/2);
-    glint(tx,clamp(e.h-e.touch.y-23,0,19),14,"#fff4a6");
+   if(e.pad.tad&&!reduced&&a<.28){
+    const f=a/.28;
+    pos(0,5*f);g.globalAlpha=1-f*f;
+    pad({...e.pad,x:0},0,t);
+    ellipse(-3,18,3.2,2.6+2*Math.sin(f*Math.PI),'#ad404a','#1c243d',1.4);
+    noteIcon(-17-19*f,-4-29*f,.48+.18*f,'#fff7aa',-.14);
     end()
    }
+   if(r.rush){freePop(e,a);end();continue}
    g.globalAlpha=(1-q)**1.4;
    ellipse(0,6,28+58*q,6+19*q,null,e.amount?'#ffe458':'#b3ffff',3*(1-q));
    if(e.echo)ellipse(0,0,191*q,151*q,null,'#95fffa',3);
@@ -2583,7 +2726,7 @@ function drawPlaying(t){
 function movement(dt){
  const dir=Number(keys.has('ArrowRight')||keys.has('KeyD'))-Number(keys.has('ArrowLeft')||keys.has('KeyA'));
  if(keys.size)target=clamp(run.x+dir*run.stride*dt,17,373);
- const missed=run.miss,wasRiding=run.ride,flies=run.flies;
+ const missed=run.miss,flies=run.flies;
  if(run.rush&&typeof H!=='undefined')run.flight.viewport(H/S,H<520?.745:.737,H);
  run.step(dt,target,caught);
  if(run.rush&&state==='play'){
@@ -2595,12 +2738,13 @@ function movement(dt){
   }
  }
  if(state==='play'){
-   if(run.recordChime){run.recordChime=false;sound.play([[0,14,72,.11],[.075,15,79,.105],[.144,14,84,.095]])}
+   if(run.notice&&run.seconds>=run.until){run.notice='';hud()}
+  if(run.recordChime){run.recordChime=false;sound.play([[0,14,72,.11],[.075,15,79,.105],[.144,14,84,.095]])}
    if(flies!==run.flies){sound.play([[0,3,84,.11],[.064,14,91,.08]]);hud()}
    const total=Math.floor(run.peak/10);
    if(total!==run.readout){run.readout=total;$('dots').textContent=total+' m';$('num').textContent=airNames[stage][zone(run)]}
  }
- if(wasRiding&&!run.ride)target=run.x;
+
  if(!missed&&run.miss&&state==='play')hud();
  if(run.rush)return;
  const travel=run.splice?run.rows[1].h-run.origin:run.reachY;
@@ -2627,7 +2771,7 @@ function render(stamp){
  lastDraw=stamp;playback=state;
  let t=reduced?0:elapsed;
  background(t);
- if(run) drawPlaying(t);else homeScene(t);
+ if(run){drawPlaying(t);winStrip(run)}else homeScene(t);
  requestAnimationFrame(render)
 }
 function movePointer(e,init=false){
@@ -2646,7 +2790,7 @@ canvas.addEventListener('pointerdown',e=>{
 canvas.addEventListener('pointermove',e=>movePointer(e));
 for(const k of ['pointerup','pointercancel','lostpointercapture'])canvas.addEventListener(k,e=>{if(owner===e.pointerId)owner=null});
 $('start').onclick=start;$('pause').onclick=pause;$('go').onclick=()=>state==='pause'?resume():start();
-$('homeBtn').onclick=home;$('help').onclick=()=>view('guide');$('mode').onchange=e=>setMode(e.target.value);
+$('homeBtn').onclick=home;$('help').onclick=()=>{$('listenKero').textContent='♪ ケロン！を聴く';view('guide')};$('mode').onchange=e=>setMode(e.target.value);
 $('sound').onclick=()=>{
  sound.on=!sound.on;save('sound2',sound.on?'1':'0');
  if(!sound.on)sound.stop();else {sound.wake();sound.play([[0,0,72,.19]])}audioIcon()
@@ -2684,6 +2828,11 @@ $('closeTop').onclick=()=>state==='pause'?resume():home();
 document.querySelectorAll('[data-place]').forEach(el=>el.onclick=()=>stagePick(+el.dataset.place));
 sound.on=read('sound2',read('sound','1'))!=='0';audioIcon();const linkMode=new Map([['beat','B'],['song','M'],['rush','A'],['risk','B'],['echo','B']]).get(new URLSearchParams(window.location?.search||'').get('mode'));
 if(new URLSearchParams(window.location?.search||'').get('song')==='kaeru')profile.picks[stage]=0;
+$('listenKero').onclick=()=>{
+ if(!sound.on){$('listenKero').textContent='タイトルで音をオンにしてね';return}
+ sound.wake();sound.stop();sound.play(cries({}));
+ $('listenKero').textContent=sound.fail?'音を再生できませんでした':'もう一度 ケロン！'
+};
 setMode(linkMode||read('choice2',read('choice','A')),false);resize();home();requestAnimationFrame(render);
 
 </script></body></html>

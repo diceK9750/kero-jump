@@ -2168,7 +2168,7 @@ function ping(seq){sound.wake();sound.play(seq)}
 function refreshHome(){
  const song=SONGS[profile.picks[stage]];
  document.querySelectorAll('[data-place]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.place===stage)));
- $('lab').textContent=practiceOnly?'練習・保存なし':'ベスト';$('earn').textContent=money(best());
+ $('lab').textContent=practiceOnly?'練習':'ベスト';$('earn').textContent=practiceOnly?'保存なし':money(best());
  $('modeBtn').value=mode;$('songName').textContent='♫ '+song.name;
  $('hint').textContent=(coarse?'指で左右にスライド':'マウスか左右キーで移動')+'　·　'+(mode==='A'?'触れたらジャンプ！':mode==='B'?'0.6秒ごとに着地':'音の長さでジャンプ');
  canvas.setAttribute('aria-label',STAGES[stage].name+'　'+song.name+'を演奏するカエルのちゃりん');

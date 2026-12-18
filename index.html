@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>カネの為にカエルは鳴く ｜ おたまじゃくし交響曲</title>
 <meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。おたまじゃくしの楽譜を跳んで集めよう、金貨とカエル柄の牌！ 左右移動だけで名曲を奏でよう。">
-<meta name="theme-color" content="#081637"><meta name="version" content="5.0.2">
+<meta name="theme-color" content="#081637"><meta name="version" content="5.0.3">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%2396df32'/%3E%3Ccircle cx='29' cy='31' r='9'/%3E%3Ccircle cx='71' cy='31' r='9'/%3E%3Cpath d='M25 53 Q50 80 75 53' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{--unit:1px;--gold:#ffdb5e;--night:#0b203c;color-scheme:dark;font:16px "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#fffdf0}
@@ -236,19 +236,19 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 <p class="where">カネの為にカエルは鳴く　<span id="guideVersion"></span></p>
 <p><strong>おたまじゃくし交響曲</strong>　いつもの足場はおたまじゃくし。特別な音は楽器だよ。上へ跳ぶほど仲間と音が増えていくよ。</p>
 <button type="button" class="minor" id="listenKero">♪ ケロン！を聴く</button>
-<p><strong>２つ取り、できるかな？</strong>　空中で印を光らせて同じ段で跳ぶと獲得！ 取り逃した金貨・牌・値札は、画面の下に流れるまで泡の中に残るよ。切り返して泡に触れれば追加でゲット。泡では跳ねないから次の足場もよく見てね。</p>
+<p><strong>２つ取り、できるかな？</strong>　空中で印を光らせて同じ段で跳ぶと獲得！ 取り逃した金貨・牌・値札は、画面の外に出ても泡の中に残るよ。切り返して泡に触れれば追加でゲット。泡では跳ねないから次の足場もよく見てね。</p>
 <p><strong>値札は自動購入</strong>　値札を光らせて同じ段で跳ぶか、上昇中に値札の泡に触れると購入。同時に取った金貨も使えるよ。ケロが足りないときは通過。仲間の番の牌はお休みだよ。</p>
 <p><strong>左右だけで演奏</strong>　スマホは片指でスライド。PCはマウスか左右キー。ジャンプは自動だよ。</p>
 <div data-free="on" hidden>
 <p><strong>疾走　FREE JUMP</strong>　頭・横・足のどこで触れても、すぐに跳ねるよ。近くの足場を飛ばして、もっと上をねらってみよう。順番に鳴らすと曲になるよ。</p>
-<p><strong>落ちてもチャンス！</strong>　まだ鳴らしていない足場へ横移動。何段下でもコンボは続くよ。画面の下に完全に消えるまであきらめないでね。</p>
+<p><strong>落ちてもチャンス！</strong>　落ちるとカメラも下がるよ。何段下でも、まだ使っていない足場に触れればコンボをつないで跳び直せるよ！ 足場はそれぞれ1回だけ。</p>
 </div><div data-free="off">
 <div id="beatGuide" hidden>
 <p><strong>一定テンポ</strong>　上から足場を踏んで、0.6秒ごとにジャンプ。着地のたびに高い音と低い音が重なり、水色の波紋が広がるよ。</p>
 <p><strong>分かれ道のかけひき</strong>　4段ごとに楽器が並ぶよ。8段ごとに少し遠くなるので早めに動こう。</p>
 </div>
 <p><strong>近道と寄り道</strong>　二重の矢印がついた2段は上を直接ねらえるよ。ピンクの印の音符は別の音！ 飛ばした楽器の分は入らないけど、コンボは続くよ。</p>
-<p><strong>落ちてもあきらめない</strong>　分かれ道で踏まなかった足場は、泡を取っても画面の下に流れるまで残るよ。水色の光を目印に、上から着地して跳び直そう！ 足場ごとに1回。復帰するとコンボは切れ、足場自体からはケロや牌はもらえないよ。</p>
+<p><strong>落ちてもあきらめない</strong>　踏まなかった足場は画面の外に出ても残るよ。何段下でも、落ちるとカメラも下がるよ。水色の光を目印に、上から着地して跳び直そう！ 足場ごとに1回。復帰するとコンボは切れ、足場自体からはケロや牌はもらえないよ。</p>
 </div><p><strong>虫をつかまえよう</strong>　近づくと自動でパクリ！ ホタルは100ケロ、黄金のトンボは直近4音までの基本給をもう一度。金の線は同じ舞台・曲・モードでの最高到達点だよ。</p>
 <div data-free="on" hidden>
 <p><strong>ケロを集める</strong>　1音100ケロに疾走ボーナス。金貨は400から最高1,200ケロまで増えて、金貨が3枚重なった特別なおたまじゃくしなら2倍！</p>
@@ -278,7 +278,7 @@ small{display:block;font-size:.82rem;line-height:1.45;color:#bcdcf1;font-weight:
 </div>
 <div id="extra" hidden></div>
 <div id="results" hidden><div id="badge"></div><div id="big"></div><dl id="bill"></dl><p id="endText"></p><div id="highlights"></div><details id="breakdown"><summary>ケロの内訳を見る</summary><dl id="parts"></dl></details></div>
-<div id="pauseTip" hidden><p id="status"></p><p>残った泡に触れて追加獲得！<br>上昇中は値札の泡でもケロを使うよ。</p><div id="brief"></div></div>
+<div id="pauseTip" hidden><p id="status"></p><p>画面の外にも、未使用の足場と泡が残るよ。<br>上昇中は値札の泡でもケロを使うよ。</p><div id="brief"></div></div>
 <button class="prime" id="go"></button>
 <div id="more" hidden></div><button class="minor" id="homeBtn">タイトルに戻る</button>
 </section></div>
@@ -714,11 +714,19 @@ function firstTouch(row,pads,stage,x0,y0,x,y,padding,body=FROG_BODY){
  }
  return best
 }
+// The camera clips drawing only. Search sorted heights so old pads and
+// prizes cost nothing to test or paint while they are far from play.
+function fromHeight(list,h){
+ let a=0,b=list.length;
+ while(a<b){const m=(a+b)>>>1;if(list[m].h<h)a=m+1;else b=m}
+ return a
+}
+const REJOIN_SPEED=620, LAND_FALL=560;
 class Run {
  constructor(mode='B',seed=17,change=true,_legacyAdjust=true,stage=0,song=stage,band={},collection=null) {
    mode=playMode(mode);
    Object.assign(this,{stage,song:SONGS[song],band,collection,spent:0,priorSpent:0,table:new FrogTable(seed),goldTime:0,guard:false,rescued:false,miss:false,clock:0,period:BEAT,arc:92,unit:beatSeconds(SONGS[song]),tape:[],chain:0,record:0,charge:0,fever:0,swift:0,shield:0,doubles:0,triples:0,bath:0,finishes:0,extra:0,mode,seed,change,notes:[],rows:[],x:195,y:0,v:720,last:0,seconds:0,bank:0,goldRun:0,offersWon:0,gifts:[],draws:0,count:0,total:0,bonus:0,paid:0,pending:false,over:false,peak:0,flash:0,look:0,lyric:0,singer:0,power:0,factor:1,duet:0,violin:0,choir:0,boost:0,bonusPay:0,bought:0,curtain:0,slot:0});
-   this.scatter=rand32(this.seed^0x20f50603);this.deal=-1;this.loose=[];this.floor=null;this.lastGoldRow=0;
+   this.scatter=rand32(this.seed^0x20f50603);this.deal=-1;this.loose=[];this.lights=[];this.floor=null;this.lastGoldRow=0;
    this.highKey=stage+'-'+mode+'-'+song;
    this.bestHeight=recordMax(collection?.altitude,stage,mode,'-'+song);
    this.broke=false;this.recordAt=-10;this.recordChime=false;
@@ -829,10 +837,18 @@ class Run {
    this.period=row.dt;
    this.reachY=row.gap;
    if(this.mode!=='M')this.reachY=Math.max(112,row.gap);
-   if(this.retry)this.reachY=Math.max(this.reachY,row.h-this.y-(this.rush?53:0));
+   if(this.retry){
+    // Cross a deep gap at bounded speed with full steering. The final
+    // approach gets the usual beat, independent of the distance fallen.
+    if(this.last-this.y>180){
+     this.origin=this.last;
+     this.clock=-(this.origin-this.y)/REJOIN_SPEED
+    }
+    this.reachY=Math.max(this.reachY,row.h-this.origin)
+   }
    this.upperLane=false;this.locked=false;this.splice=null;
    this.arc=this.reachY*.32+Math.min(62,Math.sqrt(this.reachY)*3.4)+(sound===13||sound===16?9:0)+(this.boost?28:0);
-   this.v=(this.reachY+this.arc*4)/this.period;
+   this.v=this.clock<0?REJOIN_SPEED:(this.reachY+this.arc*4)/this.period;
    this.miss=false
  }
  // A pinned collectible is only an offer. Pinning and previewing never pay.
@@ -867,11 +883,12 @@ class Run {
     if(a.used||a.lit||(a.kind==='t'&&this.table.rival))continue;
     if(a.kind==='i'&&this.rush&&(this.v<0||row.n<=this.played))continue;
     if(Math.max(x,ox)<a.x-23||Math.min(x,ox)>a.x+23)continue;
-    a.lit=true
+    a.lit=true;this.lights.push(a)
    }
  }
  clearLights(){
-   for(const r of this.rows)if(r.loot)for(const a of r.loot)a.lit=false
+   for(const a of this.lights)a.lit=false;
+   this.lights.length=0
  }
  collect(row,p,back){
    let gold=!!p.gold,tile=!!p.tile,item=null;
@@ -905,7 +922,7 @@ class Run {
     a.lift=this.rush?0:Math.max(0,Math.min(clearance,197,gap*.95+9)-a.base);
     a.h=row.h+a.base
    }
-   this.loose.push(row)
+   this.loose.splice(fromHeight(this.loose,row.h),0,row)
  }
  tally(row,rewards,fast,late=false){
    const value=rewards.gold?(row.goldQuote??this.prize)*(rewards.rare?2:1):0;
@@ -942,7 +959,7 @@ class Run {
  }
  // No extra bounce, base pay, note advance, opponent turn or combo.
  takeLoose(row,a,emit){
-   if(a.used||a.gone||this.settled||this.over)return;
+   if(a.used||this.settled||this.over)return;
    const rewards={gold:a.kind==='g',tile:a.kind==='t',item:a.kind==='i'?row.offer:null};
    const {value,purchase,grab,picks,unpaid}=this.tally(row,rewards,this.rush,true);
    if(!picks&&!unpaid)return;
@@ -960,17 +977,17 @@ class Run {
  }
  sweepLoose(ox,oy,emit,x=this.x){
    if(!this.loose.length)return;
-   const floor=this.rush?this.flight.bottom:(this.floor??this.last-210);
-   for(let j=this.loose.length-1;j>=0;j--){
+   // Include the full initial rise of a bubble, plus the swept body.
+   const low=Math.min(oy,this.y)-265;
+   for(let j=fromHeight(this.loose,Math.max(oy,this.y)+98)-1;j>=0&&this.loose[j].h>=low;j--){
     const row=this.loose[j];
     let remaining=false;
     const time=(this.seconds-row.opened)/row.floatTime;
     const u=clamp(time/.74,0,1);
     for(const a of row.loot){
-     if(a.used||a.gone)continue;
-     const prev=a.h;
+     if(a.used)continue;
+     const prev=time>=.80?row.h+a.base:a.h;
      a.h=row.h+a.base+4*a.lift*u*(1-u);
-     if(a.h+20<floor){a.gone=true;continue}
      const dx=a.kind==='i'?32:26;
      const near=Math.min(x,ox)<=a.x+dx&&Math.max(x,ox)>=a.x-dx&&
        Math.min(oy-prev,this.y-a.h)<=11&&Math.max(oy-prev,this.y-a.h)>=(this.rush?-52:-61);
@@ -1023,28 +1040,20 @@ class Run {
  // A reward can be taken in flight. Only an actual landing consumes a pad.
  // Keep the pad's original coordinates separately from the moving bubbles.
  keepLedges(row,pad,skipped){
-   // An ordinary shortcut still grants its original one-jump safety net.
-   for(let i=this.ledges.length-1;i>=0;i--)if(this.ledges[i].shortcut)this.ledges.splice(i,1);
-   const leave=(q,p,shortcut=false)=>{
-    this.ledges.push({p:{...p,sway:0},h:q.h,n:q.n,pitch:p.pitch??q.pitch,shortcut});
+   const leave=(q,p)=>{
+    this.ledges.push({p:{...p,sway:0},h:q.h,n:q.n,pitch:p.pitch??q.pitch});
    };
-   if(skipped)leave(skipped,skipped.p[0],true);
+   if(skipped)for(const p of skipped.p)leave(skipped,p);
    for(const p of row.p)if(p!==pad)leave(row,p)
- }
- trimLedges(){
-   const floor=this.floor??this.last-210;
-   for(let i=this.ledges.length-1;i>=0;i--){
-    const l=this.ledges[i];
-    if(l.h+(l.p.tad?36:5)<floor)this.ledges.splice(i,1)
-   }
  }
  rescue(oy,emit){
    if(!this.miss||this.v>=0||oy<=this.y)return false;
-   // Highest first. Interpolate x at the moment the feet cross the surface.
-   let i=this.ledges.length-1;
+   // Highest first. Neither losing sight of a pad nor resizing spends it.
+   let i=fromHeight(this.ledges,oy+.000001)-1;
    for(;i>=0;i--){
     const l=this.ledges[i];
-    if(oy<l.h||this.y>l.h||l.h<(this.floor??-Infinity))continue;
+    if(l.h<this.y)return false;
+    if(oy<l.h)continue;
     const x=this.oldX+(this.x-this.oldX)*(oy-l.h)/(oy-this.y);
     if(Math.abs(x-l.p.x)<=l.p.w/2+10)break
    }
@@ -1071,7 +1080,6 @@ class Run {
  step(dt,target,emit){
    if(this.over)return;
    if(this.rush)return this.flight.step(dt,target,emit);
-   if(this.ledges.length)this.trimLedges();
    let row=this.rows[0];
    const ox=this.oldX=this.x,oy=this.y;
    this.seconds+=dt;
@@ -1079,8 +1087,11 @@ class Run {
    const dx=this.stride*dt;
    this.x=clamp(this.x+clamp(target-this.x,-dx,dx),17,373);
    this.clock+=dt;
-   if(this.miss||this.rush&&this.clock>this.period+1e-9){
-    this.y+=this.v*dt-900*dt*dt;this.v-=1800*dt
+   if(this.miss){
+    const v=Math.max(-LAND_FALL,this.v-1800*dt);
+    this.y+=(Math.max(this.v,-LAND_FALL)+v)*dt*.5;this.v=v
+   }else if(this.clock<0){
+    this.v=REJOIN_SPEED;this.y=this.origin+this.clock*REJOIN_SPEED
    }else{
     // In landing modes commit at the apex. Both arcs share takeoff.
     // In song mode a shortcut spans the two original note durations.
@@ -1368,7 +1379,7 @@ class Sound{
 // FREE JUMP • Only the rush mode constructs this field. All coordinates are
 // relative to the pond. Row numbers encode pitches, never input permission.
 const FREE_SCALE=.48, FREE_BODY=FROG_BODY.map(a=>a.map(v=>v*FREE_SCALE/.57));
-const FREE_GRAVITY=700;
+const FREE_GRAVITY=700,FREE_FALL=680,FREE_LIFT=400;
 class FreeField{
  constructor(r){
   this.r=r;this.random=rand32(r.seed^0xb5297a4d);
@@ -1384,10 +1395,8 @@ class FreeField{
   this.bottom=this.camera-(1-anchor)*height
  }
  fill(){
-  const r=this.r;
-  while(this.high<this.camera+this.anchor*this.height+430)this.add();
-  // A pad only leaves the field after the last bit of its marker is gone.
-  while(r.rows.length&&r.rows[0].h+40<this.bottom)r.rows.shift()
+  // Generation is append-only. Only hit() may take a pad out of play.
+  while(this.high<this.camera+this.anchor*this.height+430)this.add()
  }
  add(){
   const r=this.r,n=++this.number,tier=Math.min(3,Math.floor((n-1)/36));
@@ -1469,16 +1478,17 @@ class FreeField{
   r.origin=r.y;r.period=BEAT;r.clock=0;r.miss=false;
   // A deep save must still be playable if the path above has been spent.
   // Give only the lift needed to rejoin the next unplayed free instrument.
-  const next=r.rows.find(q=>q.h>r.y+42&&q.p.length);
+  const next=r.rows[fromHeight(r.rows,r.y+42.000001)];
   const lift=next?next.h-r.y-24:0;
   r.arc=Math.max(182+(r.boost?34:0),lift);
-  r.v=Math.sqrt(2*FREE_GRAVITY*r.arc);r.reachY=r.arc
+  this.cruise=Math.max(0,r.arc-FREE_LIFT);
+  r.v=Math.sqrt(2*FREE_GRAVITY*Math.min(r.arc,FREE_LIFT));r.reachY=r.arc
  }
  sweep(ox,oy,extra){
   const r=this.r;
   let best=null;
-  for(const q of r.rows){
-   if(q.h<Math.min(oy,r.y)-6)continue;
+  for(let i=fromHeight(r.rows,Math.min(oy,r.y)-6);i<r.rows.length;i++){
+   const q=r.rows[i];
    if(q.h>Math.max(oy,r.y)+92)break;
    for(const p of this.pads(q)){
     const z=firstTouch(q,[p],r.stage,ox,oy,r.x,r.y,p.stall?0:extra,FREE_BODY);
@@ -1507,18 +1517,35 @@ class FreeField{
   const mx=dt*r.stride;
   r.x=clamp(ox+clamp(target-ox,-mx,mx),17,373);
 
-  r.y+=dt*(r.v-FREE_GRAVITY*dt/2);r.v-=dt*FREE_GRAVITY;
+  // Limit only exceptionally long returns and falls. Keep normal jumps.
+  let free=dt;
+  if(this.cruise>0){
+   const rise=Math.min(this.cruise,r.v*dt);
+   this.cruise-=rise;r.y+=rise;free=Math.max(0,dt-rise/r.v)
+  }
+  const v0=r.v;
+  if(r.v-FREE_GRAVITY*free>=-FREE_FALL){
+   r.y+=free*(r.v-FREE_GRAVITY*free/2);r.v-=free*FREE_GRAVITY
+  }else{
+   const accel=(r.v+FREE_FALL)/FREE_GRAVITY;
+   r.y+=(r.v-FREE_FALL)*.5*accel-FREE_FALL*(free-accel);r.v=-FREE_FALL
+  }
   const impact=this.sweep(ox,oy,(r.bath?14:0)-(r.power&&r.factor===5?6:0));
   if(impact){
    const z=impact.hit;
-   z.v=r.v+FREE_GRAVITY*dt*(1-z.f);r.y=z.y
+   z.v=v0+(r.v-v0)*z.f;r.y=z.y
   }
   r.peak=Math.max(r.peak,r.y);
-  // A soft spatial threshold, with no time-based catch-up on descent.
+  // A dead band keeps the view still around the apex. Pan down on a fall
+  // to reveal the next landing well before the frog crosses it.
+  const lowest=Math.min(r.last,r.rows[0]?.h??r.last);
   if(r.y>oy&&r.v>0){
    const d=r.y-(this.anchor-this.center)*this.height;
    const offset=d<=0?0:d<52?d*d/104:d-26;
    this.camera=Math.max(this.camera,offset)
+  }else if(r.y<oy&&r.v<0){
+   const down=Math.max(0,lowest,r.y-(this.anchor-.62)*this.height);
+   this.camera=Math.min(this.camera,down)
   }
   this.bottom=this.camera-(1-this.anchor)*this.height;
   this.fill();
@@ -1527,14 +1554,19 @@ class FreeField{
   }
   r.hunt();
   r.sweepLoose(ox,oy,emit,impact?.hit.x);
-  for(const row of r.rows)if(row.loot)r.sweepLoot(row,ox,oy,impact?.hit.x);
+  for(let i=fromHeight(r.rows,Math.min(oy,r.y)-34);i<r.rows.length;i++){
+   const row=r.rows[i];
+   if(row.h>Math.max(oy,r.y)+69)break;
+   if(row.loot)r.sweepLoot(row,ox,oy,impact?.hit.x)
+  }
   if(impact){this.hit(impact.row,impact.hit,target,emit);return}
-  if(r.v<0&&r.y+55<this.bottom){
+  if(r.v<0&&r.y<lowest-215){
    if(r.guard||r.seconds<r.shield){
     r.clearLights();if(r.guard)r.shield=r.seconds+1.15;
     const dest=this.next();
     r.guard=false;r.rescued=true;r.chain=0;r.sequence=0;r.clean=false;r.goldRun=0;r.gifts.length=0;
-    r.x=dest.mid;r.y=Math.max(this.bottom+58,dest.h-130);
+    r.x=dest.mid;r.y=dest.h-130;this.camera=Math.max(0,r.y-(this.anchor-this.center)*this.height);
+    this.bottom=this.camera-(1-this.anchor)*this.height;
     this.launch();emit({type:'save',time:r.seconds})
    }else r.missed(emit)
   }
@@ -1607,7 +1639,8 @@ function flightObjects(r,off,t){
   pos(0,y);g.setLineDash([7,6]);path('M0 0 L390 0',null,'#ffdf70df',2);g.setLineDash([]);
   sign('自己ベスト '+r.bestHeight+' m', 80,0,'#4c321b','#ffe398',142,14);end()
  }
- for(const l of r.ledges){
+ for(let i=fromHeight(r.ledges,off-H/S*.29-54);i<r.ledges.length;i++){
+  const l=r.ledges[i];if(l.h>off+H/S*.76+70)break;
   const y=off-l.h,fall=r.miss&&r.v<0&&r.y>=l.h;
   pos(l.p.x,y);g.globalAlpha=fall?1:.84;
   if(!reduced)glow(0,8,fall?47:36,fall?'#71ffefe0':'#65f5ff70');
@@ -2416,9 +2449,9 @@ function freeNotes(r,off,t,base){
   r.boundsW=W;r.boundsH=H;r.boundsCount=r.total;
   r.clearY=Math.max($('meter').getBoundingClientRect().bottom,$('top').getBoundingClientRect().bottom)+3
  }
- for(const row of r.rows){
-  const y=off-row.h,py=base+y*S;
-  if(py<=r.clearY||row.h+40<floor)continue;
+ for(let i=fromHeight(r.rows,floor-40);i<r.rows.length;i++){
+  const row=r.rows[i],y=off-row.h,py=base+y*S;
+  if(py<=r.clearY)break;
   for(const p of r.pads(row)){
    const targetable=row.h>r.y-5&&row.h<r.y+190;
    pos(p.x,y);
@@ -2487,7 +2520,7 @@ function freeHud(r){
  const latest=fx.at(-1),fork=r.rows.find(q=>q.loot&&q.n>r.played&&q.n-r.played<=2);
  let line='';
  if(r.total===0)line='おたまじゃくしに触れてジャンプ！';
- else if(r.total<4)line='飛ばした足場で落下中も跳べるよ';
+ else if(r.total<4)line='何段下でも残った足場で跳べるよ';
  else if(r.boost)line='大跳躍　あと '+r.boost+' 音';
  else if(r.swift)line='俊足　あと '+r.swift+' 音';
  else if(fork)line='２つ取りのチャンス！ '+r.offer(fork).name+'は自動購入';
@@ -2574,7 +2607,7 @@ function hud(){
   title=item.name+'　−'+money(item.cost)+'　触れると購入';
  }else if(r.gifts.length)title='ご祝儀まで '+r.gifts[0].left+'音　＋'+money(r.gifts[0].value);
  else if(r.rows[0].pair&&!r.skips)title='上の足場へ直接跳んでもOK';
- if(r.miss&&r.ledges.some(l=>l.h<=r.y))title='下の水色の足場で復帰！';
+ if(r.miss&&r.ledges[0]?.h<=r.y)title='下の水色の足場で復帰！';
  $('cue').className=item?'risk':'';
  $('cue').hidden=!title;$('lineA').textContent=title;$('lineB').textContent=line;
  rack(r);
@@ -2618,7 +2651,7 @@ function home(){
 }
 function caught(e){
  if(e.type==='back'){sound.play([[0,18,66,.39],...e.audio]);hud();return}
- if(e.type==='save'){target=run.x;toast('お守りで復活！　そのまま左右に動けるよ');sound.play([[0,18,66,.42],[0,6,72,.17],[.1,0,79,.18]]);hud();return}
+ if(e.type==='save'){if(!run.rush)cam=run.y;target=run.x;toast('お守りで復活！　そのまま左右に動けるよ');sound.play([[0,18,66,.42],[0,6,72,.17],[.1,0,79,.18]]);hud();return}
  if(e.type!=='fail')sound.play(e.audio);
  if(e.type==='fail'){
    $('toast').hidden=true;controlsClear();
@@ -2783,21 +2816,24 @@ function showNotes(r,off,t,base){
 // Floating rewards keep the same world position and collision point.
 // They never serve as platforms and cannot interrupt a jump.
 function drawLoose(r,off,t){
- for(const row of r.loose)for(const a of row.loot){
-  if(a.used||a.gone)continue;
-  const item=a.kind==='i',gold=a.kind==='g',edge=item?'#ffb9a3':gold?'#ffe675':'#abfff2';
-  const w=item?35:18;
-  pos(a.x,off-a.h);
-  const locked=item?(r.safeReturn(row)||(row.offer.keep?r.wallet:r.score)<row.offer.cost):!gold&&r.table.rival;
-  if(locked)g.globalAlpha=.67;
-  const base=item?locked?'#364967':'#a52b52':'#142b54ce';
-  rect(-w,-17,w*2,34,base,17,edge,1.8);
-  path(item?'M-29 -8 Q-26 -13 -19 -13':'M-12 -7 Q-10 -12 -5 -12',null,'#ffffffcb',2.2);
-  if(gold)coin(0,0,.8,.92+.08*Math.cos(4*t));
-  else if(item)words('−'+rCash(row.offer.cost),0,0,Math.min(14,58/(1+rCash(row.offer.cost).length*.72)),'#fffaeb',base,1);
-  else if(r.preview!=null)face(r.preview,0,0,.345);
-  else words('牌',0,0,14,edge);
-  end()
+ for(let j=fromHeight(r.loose,off-H/S*.29-248);j<r.loose.length;j++){
+  const row=r.loose[j];if(row.h>off+H/S*.76+30)break;
+  for(const a of row.loot){
+   if(a.used)continue;
+   const item=a.kind==='i',gold=a.kind==='g',edge=item?'#ffb9a3':gold?'#ffe675':'#abfff2';
+   const w=item?35:18;
+   pos(a.x,off-((r.seconds-row.opened)>=row.floatTime*.74?row.h+a.base:a.h));
+   const locked=item?(r.safeReturn(row)||(row.offer.keep?r.wallet:r.score)<row.offer.cost):!gold&&r.table.rival;
+   if(locked)g.globalAlpha=.67;
+   const base=item?locked?'#364967':'#a52b52':'#142b54ce';
+   rect(-w,-17,w*2,34,base,17,edge,1.8);
+   path(item?'M-29 -8 Q-26 -13 -19 -13':'M-12 -7 Q-10 -12 -5 -12',null,'#ffffffcb',2.2);
+   if(gold)coin(0,0,.8,.92+.08*Math.cos(4*t));
+   else if(item)words('−'+rCash(row.offer.cost),0,0,Math.min(14,58/(1+rCash(row.offer.cost).length*.72)),'#fffaeb',base,1);
+   else if(r.preview!=null)face(r.preview,0,0,.345);
+   else words('牌',0,0,14,edge);
+   end()
+  }
  }
 }
 function drawPlaying(t){
@@ -2887,9 +2923,8 @@ function movement(dt){
  if(state==='play'){
   if(run.rush)cam=run.flight.camera;
   // Let the player see the landing area through the bottom HUD on a miss.
-  const hide=run.rush?run.y<cam-.06*run.flight.height&&run.v<0
-   :run.miss&&run.floor!=null&&run.ledges.some(l=>l.h<=run.y&&l.h>=run.floor&&
-      (l.h-run.floor-36)*S<(H<680?83:124));
+  const hide=run.rush?run.v<0&&run.y<run.last-30
+   :run.miss&&run.ledges[0]?.h<=run.y;
   if(hide!==!!run.dim){
    run.dim=hide;
    for(const id of ['rack','cue','toast'])$(id).style.opacity=hide?'0':''
@@ -2906,12 +2941,12 @@ function movement(dt){
  if(!missed&&run.miss&&state==='play')hud();
  if(run.rush)return;
  const travel=run.splice?run.rows[1].h-run.origin:run.reachY;
- // Stop at the chosen note (the lower shortcut may be well below reachY).
- // On a miss, follow the descent instead of panning past the remaining pads.
- const follow=run.ledges.length
-  ?Math.min(run.origin+travel*clamp(run.clock/run.period,0,1),run.rows[run.upperLane?1:0].h,run.y+(run.miss?-32:40))
-  :Math.min(run.origin+travel*clamp(run.clock/run.period,0,1),run.y+105);
- cam+=(follow-cam)*(1-Math.exp(-(run.rush?22:16)*dt));
+ // Look down on a miss. Do not use a viewport edge as a loss condition.
+ const gate=run.rows[run.upperLane?1:0].h;
+ const follow=run.miss&&run.ledges.length?Math.max(0,run.ledges[0].h,run.y-146)
+  :run.clock<0?run.y-48
+  :Math.min(run.origin+travel*clamp(run.clock/run.period,0,1),gate,run.y+40);
+ cam=Math.max(0,cam+(follow-cam)*(1-Math.exp(-16*dt)));
 }
 let lastDraw=0,lag=0;
 function render(stamp){

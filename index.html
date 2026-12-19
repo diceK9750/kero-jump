@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>カネの為にカエルは鳴く ｜ おたまじゃくし交響曲</title>
 <meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。おたまじゃくしの楽譜を跳んで集めよう、金貨とカエル柄の牌！ 左右移動だけで名曲を奏でよう。">
-<meta name="theme-color" content="#151951"><meta name="version" content="5.1.0">
+<meta name="theme-color" content="#151951"><meta name="version" content="5.1.1">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%2396df32'/%3E%3Ccircle cx='29' cy='31' r='9'/%3E%3Ccircle cx='71' cy='31' r='9'/%3E%3Cpath d='M25 53 Q50 80 75 53' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{--unit:1px;--gold:#ffdb5e;--night:#0b203c;color-scheme:dark;font:16px "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#fffdf0}
@@ -331,6 +331,10 @@ body[data-stage="2"]{--accent:#9ef5fa;--shade:#19205e;--trim:#a6eafa}
 
 #places button:focus{outline:none}
 #places button:focus-visible{outline:3px solid white;outline-offset:2px}
+/* The result is ready immediately; only the panel entrance is animated. */
+[data-scene="end"] #curtain .panel{animation:resultArrive 150ms ease-out both}
+@keyframes resultArrive{from{opacity:.25}to{opacity:1}}
+@media(prefers-reduced-motion:reduce){[data-scene="end"] #curtain .panel{animation:none}}
 </style></head>
 <body>
 <canvas id="backdrop" aria-hidden="true"></canvas>
@@ -868,6 +872,38 @@ function fromHeight(list,h){
  return a
 }
 const LAND_FALL=560;
+// A fall ends only when no physical recovery or mid-air reward is possible.
+// Bound steering by the existing maximum speed and descent by the same
+// gravity/terminal velocity as the active mode. One physics tick of slack
+// protects swept collisions and the timed-mode discrete velocity clamp.
+function fallReach(r,dt,gravity,cap){
+ const speed=Math.min(cap,Math.max(0,-r.v));
+ const tCap=(cap-speed)/gravity,dCap=(speed+cap)*tCap*.5;
+ return (x,half,bottom)=>{
+   if(bottom>r.y+1e-7||x+half<17||x-half>373)return false;
+   const d=Math.max(0,r.y-bottom);
+   const t=d===0?0:d<=dCap?2*d/(speed+Math.sqrt(speed*speed+2*gravity*d)):tCap+(d-dCap)/cap;
+   return Math.abs(r.x-x)<=half+r.stride*(t+dt+1e-9)+1e-7
+ }
+}
+function fallRewards(r,reaches){
+ // Released coins/tiles really can be collected during descent. Purchases
+ // cannot, and the rival's pending turn blocks tile collection as before.
+ for(let j=fromHeight(r.loose,r.y+62)-1;j>=0;j--){
+   const row=r.loose[j];
+   for(const a of row.loot){
+     if(a.used||a.kind==='i'||a.kind==='t'&&r.table.rival)continue;
+     const bottom=row.h+a.base-(r.rush?52:61);
+     if(reaches(a.x,26,bottom))return true
+   }
+ }
+ // The insect's x can oscillate by 32; include the whole legal envelope.
+ for(const b of r.bugs){
+   if(!r.rush&&(r.played<b.n-1||r.played>b.n))continue;
+   if(reaches(b.x,54+32,b.h-58))return true
+ }
+ return false
+}
 class Run {
  constructor(mode='B',seed=17,change=true,_legacyAdjust=true,stage=0,song=stage,band={},collection=null) {
    mode=playMode(mode);
@@ -1341,10 +1377,18 @@ class Run {
     this.rows.shift();this.add();this.contact(row,pad,emit,rewards,before,touch);return
    }
    if(end&&!this.rush)this.miss=true;
-   if((this.miss||this.returnBeat)&&this.ledges.length){
-    if(this.rescue(oy,emit))return;
-    if(this.y>=this.ledges[0].h-93)return
+   if((this.miss||this.returnBeat)&&this.ledges.length&&this.rescue(oy,emit))return;
+   if(this.miss&&this.v<0&&!this.guard&&this.seconds>=this.shield){
+    const reaches=fallReach(this,dt,1800,LAND_FALL);
+    let possible=false;
+    for(let i=fromHeight(this.ledges,this.y+1e-7)-1;i>=0;i--){
+     const l=this.ledges[i];
+     if(reaches(l.p.x,l.p.w/2+10,l.h)){possible=true;break}
+    }
+    if(!possible&&!fallRewards(this,reaches)){this.missed(emit);return}
    }
+   // Keep the existing recovery item timing, and all original fall limits.
+   if((this.miss||this.returnBeat)&&this.ledges.length&&this.y>=this.ledges[0].h-93)return;
    if(this.miss&&this.y<this.origin-75)this.missed(emit)
  }
  contact(row,p,emit,rewards,before,touch){
@@ -1742,6 +1786,24 @@ class FreeField{
    if(row.loot)r.sweepLoot(row,ox,oy,impact?.hit.x)
   }
   if(impact){this.hit(impact.row,impact.hit,target,emit);return}
+  if(r.v<0&&!r.guard&&r.seconds>=r.shield){
+   const reaches=fallReach(r,dt,FREE_GRAVITY,FREE_FALL);
+   const extra=Math.max(0,(r.bath?14:0)-(r.power&&r.factor===5?6:0));
+   let possible=false;
+   // Same body parts and pad depths as firstTouch; pads below the view
+   // remain candidates without extending the player's ordinary jump.
+   for(let i=fromHeight(r.rows,r.y+200)-1;i>=0&&!possible;i--){
+    const row=r.rows[i];
+    for(const p of row.p){
+     for(const [radius,low,high] of FREE_BODY){
+      const bottom=row.h-depthOf(p,r.stage)-high;
+      if(reaches(p.x,p.w/2+radius+(p.stall?0:extra),bottom)){possible=true;break}
+     }
+     if(possible)break
+    }
+   }
+   if(!possible&&!fallRewards(r,reaches)){r.missed(emit);return}
+  }
   if(r.v<0&&r.y<lowest-215){
    if(r.guard||r.seconds<r.shield){
     r.clearLights();if(r.guard)r.shield=r.seconds+1.15;

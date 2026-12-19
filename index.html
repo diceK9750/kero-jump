@@ -4,7 +4,7 @@
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
 <title>カネの為にカエルは鳴く ｜ おたまじゃくし交響曲</title>
 <meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。おたまじゃくしの楽譜を跳んで集めよう、金貨とカエル柄の牌！ 左右移動だけで名曲を奏でよう。">
-<meta name="theme-color" content="#151951"><meta name="version" content="5.1.1">
+<meta name="theme-color" content="#151951"><meta name="version" content="5.2.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%2396df32'/%3E%3Ccircle cx='29' cy='31' r='9'/%3E%3Ccircle cx='71' cy='31' r='9'/%3E%3Cpath d='M25 53 Q50 80 75 53' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{--unit:1px;--gold:#ffdb5e;--night:#0b203c;color-scheme:dark;font:16px "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#fffdf0}
@@ -335,6 +335,21 @@ body[data-stage="2"]{--accent:#9ef5fa;--shade:#19205e;--trim:#a6eafa}
 [data-scene="end"] #curtain .panel{animation:resultArrive 150ms ease-out both}
 @keyframes resultArrive{from{opacity:.25}to{opacity:1}}
 @media(prefers-reduced-motion:reduce){[data-scene="end"] #curtain .panel{animation:none}}
+/* Mode selection uses the same visual language as stage selection. */
+.modeChoices{display:flex;align-items:stretch;gap:2px;width:100%;padding:3px;border:1.5px solid var(--trim);background:var(--shade);border-radius:40px}
+.modeChoices button{flex:1;min-width:0;white-space:nowrap;border-radius:2em;background:none;color:#fffbe8;padding:0 3px;letter-spacing:0;min-height:clamp(29px,4.15vh,42px);font-size:clamp(12px,min(3.48vw,1.84vh),16px)}
+.modeChoices button[aria-pressed=true]{background:var(--accent);color:#241b41;box-shadow:inset 0 -2px #602e4a3d}
+#home .modeChoices{width:min(94vw,55vh,446px);box-shadow:0 3px #0d104c77;margin:0 0 clamp(6px,1.15vh,12px)}
+#setting .modeChoices{width:100%}
+#home{top:59.5%}
+#home #places{margin-bottom:6px}
+#home .combo{min-height:clamp(28px,3.9vh,40px)}
+#home .combo button{min-height:clamp(26px,3.5vh,38px)}
+#home #start{margin:clamp(7px,1.2vh,14px) 0 0}
+#home .links{margin:clamp(9px,1.4vh,17px) 0 0}
+@media (orientation:portrait) and (max-height:690px){#home{top:57.5%}#home #places,#home .modeChoices{margin-bottom:4px}#home #start{margin-top:6px}#home .links{margin-top:8px}}
+@media (orientation:portrait) and (max-height:540px){#home{top:55%;overflow:auto;pointer-events:auto}#home #places,#home .modeChoices{width:96vw;padding:2px;margin-bottom:4px}.modeChoices button{min-height:26px}}
+@media (orientation:landscape) and (max-height:540px){#home{top:59%;gap:0}#home .modeChoices{width:min(45vw,310px);margin-bottom:4px;padding:2px}.modeChoices button{min-height:26px;font-size:12px}#home #start{margin:2px 0}#home .links{margin-top:7px}}
 </style></head>
 <body>
 <canvas id="backdrop" aria-hidden="true"></canvas>
@@ -351,7 +366,7 @@ body[data-stage="2"]{--accent:#9ef5fa;--shade:#19205e;--trim:#a6eafa}
 <div id="places" role="group" aria-label="ステージを選ぶ">
 <button data-place="0">月明かりの池</button><button data-place="1">桜舞う城下町</button><button data-place="2">オルゴール塔</button>
 </div>
-<div class="combo"><button id="songName"></button><select id="modeBtn" aria-label="モードを変更"><option value="B">一定テンポ</option><option value="M">曲に合わせる</option><option value="A">疾走</option></select></div>
+<div class="modeChoices" role="group" aria-label="モードを選ぶ"><button type="button" data-mode="B" aria-pressed="false">一定テンポ</button><button type="button" data-mode="M" aria-pressed="false">曲に合わせる</button><button type="button" data-mode="A" aria-pressed="false">疾走</button></div><div class="combo"><button id="songName"></button><input type="hidden" id="modeBtn"></div>
 <button class="prime" id="start"><svg viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z"/></svg>あそぶ</button>
 <div class="links">
 
@@ -403,10 +418,11 @@ body[data-stage="2"]{--accent:#9ef5fa;--shade:#19205e;--trim:#a6eafa}
 <p><strong>貯めると</strong>　1,000ケロで輪唱、5,000ケロで和音、1万ケロで1音＋25ケロ、5万ケロで大合奏、10万ケロで黄金の姿。使って残高が下がると特典も変わります。</p>
 <p><strong>仲間と楽譜</strong>　楽器や動物には今回の手取りだけを使います。音楽室で指定した品は貯金から先に支払います。価格は全額得点からも引くため、今回の得点がマイナスになることがあります。所持ケロはマイナスになりません。すべてゲーム内の金額です。</p>
 
+<p><strong>虫をパクッ！</strong>　触れた瞬間に大ジャンプ。落下中でも復帰のチャンス！ 次の足場から元の跳び方に戻るよ。</p>
 <p><strong>疾走</strong>　同じジャンプでも、楽器に触れた瞬間に次のジャンプ！ 上昇中は頭で、横からは体で触れても跳ねるよ。早く触れるほど、曲も速くなるよ。</p>
 <p><strong>これまでの記録</strong>　「一定テンポ」には、以前の「一定テンポ」「かけひき」「共鳴」のベストが残るよ。得点は舞台ごと、高さは舞台と曲ごとに、いちばん高い記録を引き継ぎます。</p>
 <p><strong>完奏</strong>　8音つなぐと仲間が歌うよ。順番どおりに1曲奏でると＋1,000ケロでアンコール。異なる3曲の完奏で「星のかんむり」を入手！フィーバー中は8音のあいだ1音＋100ケロ。</p>
-<div id="setting"><label for="mode">遊び方</label><select id="mode"><option value="B">一定テンポ</option><option value="M">曲に合わせる</option><option value="A">疾走</option></select></div><div id="desc"></div>
+<div id="setting"><div class="modeChoices" role="group" aria-label="遊び方"><button type="button" data-mode="B" aria-pressed="false">一定テンポ</button><button type="button" data-mode="M" aria-pressed="false">曲に合わせる</button><button type="button" data-mode="A" aria-pressed="false">疾走</button></div><input type="hidden" id="mode"></div><div id="desc"></div>
 </div>
 <div id="extra" hidden></div>
 <div id="results" hidden><div id="badge"></div><div id="big"></div><dl id="bill"></dl><p id="endText"></p><div id="highlights"></div><details id="breakdown"><summary>ケロの内訳を見る</summary><dl id="parts"></dl></details></div>
@@ -837,7 +853,7 @@ const DEALS=['gti','git','tgi','tig','igt','itg'];
 function noteWidth(len){return len<1?42:len===1?48:len>=4?54:52}
 function isBell(sound){return sound===0||sound===16}
 function depthOf(p,stage){
- if(p.tad)return .57*p.w;
+ if(p.tad)return p.shape?29:.57*p.w;
  return isBell(p.sound)?.86*p.w:DEPTHS[stage][p.t]*p.w/100
 }
 // Match the actual instruments' depths in padBody / pad2. World y points up.
@@ -897,13 +913,29 @@ function fallRewards(r,reaches){
      if(reaches(a.x,26,bottom))return true
    }
  }
- // The insect's x can oscillate by 32; include the whole legal envelope.
- for(const b of r.bugs){
-   if(!r.rush&&(r.played<b.n-1||r.played>b.n))continue;
-   if(reaches(b.x,54+32,b.h-58))return true
+ return false
+}
+function fallBugs(r,reaches){
+ // The insect's x can oscillate by 32; use its full legal envelope so
+ // a real air recovery is never rejected by a frame or camera boundary.
+ for(let i=fromHeight(r.bugs,r.y+58+1e-7)-1;i>=0;i--){
+  const b=r.bugs[i];if(reaches(b.x,54+32,b.h-58))return true
  }
  return false
 }
+// Segment vs the old catch envelope (relative to the moving insect).
+function bugSweep(x0,y0,x1,y1){
+ let lo=0,hi=1;
+ for(const [a,b,half] of [[x0,x1,54],[y0,y1,31]]){
+  const d=b-a;
+  if(!d){if(Math.abs(a)>half)return null;continue}
+  const u=(-half-a)/d,v=(half-a)/d;
+  lo=Math.max(lo,Math.min(u,v));hi=Math.min(hi,Math.max(u,v));
+  if(lo>hi+1e-9)return null
+ }
+ return lo
+}
+const BUG_RISE=1.25;
 class Run {
  constructor(mode='B',seed=17,change=true,_legacyAdjust=true,stage=0,song=stage,band={},collection=null) {
    mode=playMode(mode);
@@ -979,7 +1011,11 @@ class Run {
    }
    if(this.mode==='B'){
     arrangeBeat(n,main,a,sign);
-    if(!branch)mid=main[0].x
+    if(!branch)mid=main[0].x;
+    for(const p of main)if(p.tad){
+     p.shape=['beam2','tie','beam3'][n%3];
+     p.w=Math.round(p.w*(p.shape==='beam3'?1.48:p.shape==='tie'?1.42:1.34))
+    }
    }
    const row={n,h,gap,dt,pitch,length,mid,branch,strong,special,duet,rest,p:main,pair,upper,tier};
    if(branch)this.bundle(row,main.map(p=>p.x));
@@ -1030,6 +1066,7 @@ class Run {
    return high<=30&&high+3<dist(lower)
  }
  plan(sound=-1,ledge=null){
+   this.bugFlight=false;this.bugStandard=0;
    if(this.rush)return this.flight.launch(sound);
    // Reuse the original local beat. The high-water mark never sets jump height.
    this.returnBeat=ledge&&ledge.n<this.played?ledge.next:null;
@@ -1222,19 +1259,39 @@ class Run {
    }
    return true
  }
- bugX(b){return b.x+b.side*32*Math.sin(this.seconds*2.6+b.n)}
- hunt(){
-   for(let i=this.bugs.length-1;i>=0;i--){
-     const b=this.bugs[i],x=this.bugX(b);
-     if(b.h<(this.rush?this.flight.bottom-18:this.y-170)){this.bugs.splice(i,1);continue}
-     if(!this.rush&&(this.played<b.n-1||this.played>b.n)||Math.abs(x-this.x)>54||Math.abs(b.h-this.y-27)>31)continue;
-     this.bugs.splice(i,1);this.flies++;
-     // Double only the base pay for up to four notes. Never multiply
-     // a mahjong win, the wallet, or a previous insect reward.
-     const pay=b.kind==='dragon'?100*Math.min(4,this.total):100;
-     this.insectPay+=pay;this.meal={...b,x,pay};this.catchAt=this.seconds;
-     this.lyric=.24
+ bugX(b,time=this.seconds){return b.x+b.side*32*Math.sin(time*2.6+b.n)}
+ hunt(ox,oy,dt,emit,limit=1,beforeLaunch=null){
+   let best=null;
+   for(let i=fromHeight(this.bugs,Math.min(oy,this.y)-5);i<this.bugs.length;i++){
+     const b=this.bugs[i];if(b.h>Math.max(oy,this.y)+58)break;
+     const x0=this.bugX(b,this.seconds-dt),x=this.bugX(b);
+     const f=bugSweep(ox-x0,oy+27-b.h,this.x-x,this.y+27-b.h);
+     if(f===null||f>limit+1e-9||best&&f>=best.f)continue;
+     best={b,i,f,x:x0+(x-x0)*f}
    }
+   if(!best)return false;
+   const {b,i,f,x}=best;
+   this.x=ox+(this.x-ox)*f;this.y=oy+(this.y-oy)*f;
+   if(beforeLaunch)beforeLaunch();
+   this.bugs.splice(i,1);this.flies++;
+   const pay=b.kind==='dragon'?100*Math.min(4,this.total):100;
+   this.insectPay+=pay;this.meal={...b,x,pay};this.catchAt=this.seconds;
+   this.lyric=.24;
+   // A bug is a separate single-use launch, not a played note or a purchase.
+   if(this.rush){this.flight.launch();this.arc*=BUG_RISE;this.reachY=this.arc;this.v=Math.sqrt(2*FREE_GRAVITY*this.arc)}
+   else{
+    const d=this.mode==='B'?2*STEP_Y:this.splice?Math.max(this.reachY,this.rows[1].h-this.origin):this.reachY;
+    const a=this.arc||86,u=clamp(.5+d/(8*a),0,1);
+    const normal=d*u+4*a*u*(1-u);
+    this.bugHeight=(this.bugFlight&&this.bugStandard?this.bugStandard:normal)*BUG_RISE;this.bugFlight=true;
+    this.bugStandard=this.bugHeight/BUG_RISE;
+    this.origin=this.y;this.clock=0;this.returnBeat=null;this.beat=null;this.splice=null;
+    this.upperLane=false;this.locked=false;this.miss=false;
+    this.v=Math.sqrt(2*1800*this.bugHeight)
+   }
+   this.peak=Math.max(this.peak,this.y);
+   emit({type:'bug',time:this.seconds,x:this.x,h:this.y,pay,audio:[[0,18,72,.24],[.035,3,84,.12],[.105,14,91,.12]]});
+   return true
  }
  // A reward can be taken in flight. Only an actual landing consumes a pad.
  // Keep the pad's original coordinates separately from the moving bubbles.
@@ -1249,7 +1306,7 @@ class Run {
    for(const p of row.p)if(p!==pad)leave(row,p)
  }
  rescue(oy,emit){
-   if((!this.miss&&(!this.returnBeat||this.beat))||this.v>=0||oy<=this.y)return false;
+   if((!this.bugFlight&&!this.miss&&(!this.returnBeat||this.beat))||this.v>=0||oy<=this.y)return false;
    // Highest first. Neither losing sight of a pad nor resizing spends it.
    let i=fromHeight(this.ledges,oy+.000001)-1;
    for(;i>=0;i--){
@@ -1289,7 +1346,8 @@ class Run {
    const dx=this.stride*dt;
    this.x=clamp(this.x+clamp(target-this.x,-dx,dx),17,373);
    this.clock+=dt;
-   if(this.miss){
+   const bonus=!!this.bugFlight;
+   if(bonus||this.miss){
     const v=Math.max(-LAND_FALL,this.v-1800*dt);
     this.y+=(Math.max(this.v,-LAND_FALL)+v)*dt*.5;this.v=v
    }else{
@@ -1343,14 +1401,27 @@ class Run {
     }
    }
    const end=this.clock+1e-9>=this.period,extra=(this.bath?18:0)-(this.power&&this.factor===5?8:0);
+   // Evaluate the bug on the original complete sweep before any landing or
+   // failure. Loose rewards crossed up to the insect remain collectible.
+   if(this.hunt(ox,oy,dt,emit,1,()=>this.sweepLoose(ox,oy,emit)))return;
    this.sweepLoose(ox,oy,emit);
    const lane=this.beat&&(this.upperLane?this.beat.upper:this.beat.lower);
-   if(!this.beat||lane===row)this.sweepLoot(row,ox,oy);
+   if(!bonus&&(!this.beat||lane===row))this.sweepLoot(row,ox,oy);
+   if(bonus)for(let i=fromHeight(this.rows,Math.min(oy,this.y)-60);i<this.rows.length&&this.rows[i].h<=Math.max(oy,this.y)+60;i++)this.sweepLoot(this.rows[i],ox,oy);
    let pad=null,touch=null;
+   const margin=17+(this.shield>this.seconds?13:0);
+   if(bonus&&this.v<0&&oy>this.y){
+    // Only a real descending crossing is allowed during a bonus jump.
+    for(let i=fromHeight(this.rows,oy+1e-7)-1;i>=0&&this.rows[i].h>=this.y;i--){
+     const q=this.rows[i],x=ox+(this.x-ox)*(oy-q.h)/(oy-this.y);
+     const p=this.pads(q).filter(p=>Math.abs(x-p.x)<=p.w/2+margin+extra).sort((a,b)=>Math.abs(x-a.x)-Math.abs(x-b.x))[0];
+     if(p){row=q;pad=p;break}
+    }
+   }
    // Below the current score, land only on a real downward crossing.
    // Expiring the beat must never snap the frog to a distant note.
    const crosses=this.returnBeat&&oy>this.y&&oy>=row.h&&this.y<=row.h;
-   if(!this.miss&&(this.beat?end&&lane===row:this.returnBeat?crosses:end)){
+   if(!bonus&&!this.miss&&(this.beat?end&&lane===row:this.returnBeat?crosses:end)){
     const x=crosses?ox+(this.x-ox)*(oy-row.h)/(oy-this.y):this.x;
     const pads=this.pads(row);
     const p=pads.reduce((m,p)=>Math.abs(p.x-x)<Math.abs(m.x-x)?p:m,pads[0]);
@@ -1361,23 +1432,49 @@ class Run {
    if(!this.broke&&this.bestHeight&&Math.floor(this.peak/10)>this.bestHeight){
      this.recordAt=this.seconds;this.broke=this.recordChime=true;this.lyric=.5
    }
-   this.hunt();
    if(pad){
-    const skipped=row!==this.rows[0]?this.rows.shift():null;
+    // An insect can carry the frog past more than one row. Keep every
+    // bypassed pad and its original gap, and never mint duplicate rewards.
+    const bypassed=[];
+    while(row!==this.rows[0]){
+     const q=this.rows.shift(),next=this.rows[0];
+     if(next===row){bypassed.push(q);break}
+     for(const p of q.p)this.ledges.push({p:{...p,sway:0},h:q.h,n:q.n,pitch:p.pitch??q.pitch,next:{h:next.h,gap:next.gap,dt:next.dt}});
+     bypassed.push(q)
+    }
+    const skipped=bypassed[bypassed.length-1]||null;
     this.keepLedges(row,pad,skipped);
+    this.skips+=Math.max(0,bypassed.length-1);
+    for(let i=1;i<bypassed.length;i++)this.add();
     this.retry=false;
     if(skipped){this.skips++;this.add()}
     else if(this.beat&&this.upperLane)this.skips++;
     if(pad.wing)this.choices++;
     const before={skipped,level:this.level,power:this.power,factor:this.factor,duet:this.duet,violin:this.violin};
     const rewards=this.collect(row,pad,false);
-    this.clock=this.rush?0:Math.max(0,this.clock-this.period);
+    this.clock=bonus||this.rush?0:Math.max(0,this.clock-this.period);
     this.last=row.h;
     if(!this.rush)this.y=row.h;
-    this.rows.shift();this.add();this.contact(row,pad,emit,rewards,before,touch);return
+    this.rows.shift();this.add();this.contact(row,pad,emit,rewards,before,touch);
+    if(bonus)for(const q of bypassed)this.release(q,true);
+    return
+   }
+   if(bonus){
+    if(this.v>=0)return;
+    if(this.rescue(oy,emit))return;
+    const reaches=fallReach(this,dt,1800,LAND_FALL);
+    for(let i=fromHeight(this.rows,this.y+1e-7)-1;i>=0;i--){
+     const q=this.rows[i];if(q.p.some(p=>reaches(p.home??p.x,p.w/2+margin+extra+(p.sway||0),q.h)))return
+    }
+    for(let i=fromHeight(this.ledges,this.y+1e-7)-1;i>=0;i--){
+     const l=this.ledges[i];if(reaches(l.p.x,l.p.w/2+10,l.h))return
+    }
+    if(fallBugs(this,reaches)||fallRewards(this,reaches))return;
+    this.missed(emit);return
    }
    if(end&&!this.rush)this.miss=true;
    if((this.miss||this.returnBeat)&&this.ledges.length&&this.rescue(oy,emit))return;
+   if(this.miss&&this.v<0&&fallBugs(this,fallReach(this,dt,1800,LAND_FALL)))return;
    if(this.miss&&this.v<0&&!this.guard&&this.seconds>=this.shield){
     const reaches=fallReach(this,dt,1800,LAND_FALL);
     let possible=false;
@@ -1757,20 +1854,21 @@ class FreeField{
    r.y+=(r.v-FREE_FALL)*.5*accel-FREE_FALL*(dt-accel);r.v=-FREE_FALL
   }
   const impact=this.sweep(ox,oy,(r.bath?14:0)-(r.power&&r.factor===5?6:0));
-  if(impact){
+  const ate=r.hunt(ox,oy,dt,emit,impact?.hit.f??1,()=>r.sweepLoose(ox,oy,emit));
+  if(!ate&&impact){
    const z=impact.hit;
    z.v=v0+(r.v-v0)*z.f;r.y=z.y
   }
   r.peak=Math.max(r.peak,r.y);
   // A dead band keeps the view still around the apex. Pan down on a fall
   // to reveal the next landing well before the frog crosses it.
-  const lowest=Math.min(r.last,r.rows[0]?.h??r.last);
+  const lowest=Math.min(r.last,r.rows[0]?.h??r.last),cameraFloor=Math.min(lowest,r.bugs[0]?.h??lowest);
   if(r.y>oy&&r.v>0){
    const d=r.y-(this.anchor-this.center)*this.height;
    const offset=d<=0?0:d<52?d*d/104:d-26;
    this.camera=Math.max(this.camera,offset)
   }else if(r.y<oy&&r.v<0){
-   const down=Math.max(0,lowest,r.y-(this.anchor-.62)*this.height);
+   const down=Math.max(0,cameraFloor,r.y-(this.anchor-.62)*this.height);
    this.camera=Math.min(this.camera,down)
   }
   this.bottom=this.camera-(1-this.anchor)*this.height;
@@ -1778,7 +1876,7 @@ class FreeField{
   if(!r.broke&&r.bestHeight&&Math.floor(r.peak/10)>r.bestHeight){
    r.recordAt=r.seconds;r.broke=r.recordChime=true;r.lyric=.5
   }
-  r.hunt();
+  if(ate)return;
   r.sweepLoose(ox,oy,emit,impact?.hit.x);
   for(let i=fromHeight(r.rows,Math.min(oy,r.y)-34);i<r.rows.length;i++){
    const row=r.rows[i];
@@ -1786,6 +1884,7 @@ class FreeField{
    if(row.loot)r.sweepLoot(row,ox,oy,impact?.hit.x)
   }
   if(impact){this.hit(impact.row,impact.hit,target,emit);return}
+  if(r.v<0&&fallBugs(r,fallReach(r,dt,FREE_GRAVITY,FREE_FALL)))return;
   if(r.v<0&&!r.guard&&r.seconds>=r.shield){
    const reaches=fallReach(r,dt,FREE_GRAVITY,FREE_FALL);
    const extra=Math.max(0,(r.bath?14:0)-(r.power&&r.factor===5?6:0));
@@ -1896,8 +1995,9 @@ function flightObjects(r,off,t){
  }
 }
 function drawInsects(r,off,t){
- for(const b of r.bugs){
-   const y=off-b.h;if(r.rush?y*S+H*(H<520?.745:.737)<(r.clearY||0)+22*S||b.h<r.flight.bottom-15:y<-H/S*.69||y>115||r.played>b.n)continue;
+ for(let i=fromHeight(r.bugs,off-H/S*.31-55);i<r.bugs.length;i++){
+   const b=r.bugs[i],y=off-b.h;if(y<-H/S*.76-50)break;
+   if(r.rush&&y*S+H*(H<520?.745:.737)<(r.clearY||0)+22*S)continue;
    const bx=r.bugX(b);
    pos(bx,y,1,Math.cos(t*3+b.n)*.13);
    if(b.kind==='dragon'){
@@ -1927,7 +2027,7 @@ function flightFeedback(r,off,t){
    g.beginPath();g.moveTo(x,fy);g.lineTo(x+(b.x-x)*len,fy+(y-fy)*len);g.lineWidth=5;g.strokeStyle='#ff8c9c';g.stroke()
   }
   pos(clamp(b.x,68,322),y-age*80);g.globalAlpha=1-(age/.65)**2;
-  glint(0,0,17,'#ffcd45');words('＋'+b.pay,0,-15,18,'#fff5a0','#472035',4);end()
+  glint(0,0,17,'#ffcd45');words('＋'+b.pay,0,-15,18,'#fff5a0','#472035',4);if(age<.48)words('パクッ！',0,-38,14,'#fff5d9','#472035',3);end()
  }
  const a=r.seconds-r.recordAt;
  if(a<1.48){
@@ -2427,8 +2527,35 @@ function paintTad(k){
  if(k===1||k===2)path('M-3 -1 H3 Q3 4.5 0 4.5 Q-3 4 -3 -1Z','#ff899d',darkBlue,1.55);
  else path('M-2 0 Q0 3 2 0',null,darkBlue,1.85);end()
 }
+function linkedTads(p,accent){
+ const w=p.w,three=p.shape==='beam3',tie=p.shape==='tie',rr=three?w*.167:w*.235;
+ const xs=three?[-w*.333,0,w*.333]:[-w*.265,w*.265];
+ const color=['#98edfc','#ffc8d7','#9bfff1'][stage],shade=['#62d4f8','#ff8fb3','#57d4db'][stage];
+ if(tie){
+  const x=w*.265;
+  const d='M'+(-x)+' 23 Q0 34 '+x+' 23';
+  path(d,null,paper,7);path(d,null,darkBlue,3.5);path(d,null,color,1.5)
+ }else{
+  const left=xs[0]+rr*.67,right=xs[xs.length-1]+rr*.67;
+  const beam='M'+left+' -19 H'+right;
+  path(beam,null,paper,10);path(beam,null,darkBlue,6);path(beam,null,color,3);
+  for(const x of xs){const stem='M'+(x+rr*.67)+' 10 V-19';path(stem,null,paper,7);path(stem,null,darkBlue,4.4);path(stem,null,color,1.8)}
+ }
+ for(const x of xs){
+  ellipse(x,12,rr,12.5,color,paper,6);
+  ellipse(x,12,rr,12.5,color,darkBlue,2.4);
+  ellipse(x,18,rr*.66,4.5,shade);
+  for(const d of [-1,1]){
+   ellipse(x+d*rr*.34,10,1.6,2,darkBlue);
+   ellipse(x+d*rr*.48,15,2.2,1.6,'#ff91ac')
+  }
+  path('M'+(x-2)+' 13 Q'+x+' 16 '+(x+2)+' 13',null,darkBlue,1.2)
+ }
+ if(accent)ellipse(0,34,w*.47,2.1,'#83ffefb0')
+}
 function pad(p,y,tm,accent=false,tight=false){
  pos(p.x,y);
+ if(p.shape){linkedTads(p,accent);end();return}
  if(p.tad){
   const k=p.rare?4:p.length<1?0:p.length===1?1:p.length>=4?3:2;
   g.scale(p.w/48,p.w/48);
@@ -2559,7 +2686,7 @@ function logo(){
 }
 function homeScene(t){
  const k=sceneFit, f=reduced?0:Math.sin(t*2.45);
- pos(C,H*.591,k);
+ pos(C,H*(W<H?(H<691?.565:.578):.591),k);
  if(!stage)for(let j=0;j<3;j++)ellipse(0,10+6*j,98+24*j,16+j*6,null,'#8af6f35c',2.5);
  dais(0,0,1.22);
  const crew=ensemble();
@@ -2704,7 +2831,7 @@ function refreshHome(){
  document.querySelectorAll('[data-place]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.place===stage)));
  $('lab').textContent=practiceOnly?'練習':'ベスト';$('earn').textContent=practiceOnly?'保存なし':money(best());
  $('modeBtn').value=mode;$('songName').textContent='♫ '+song.name;
- $('hint').textContent=(coarse?'指で左右にスライド':'マウスか左右キーで移動')+'　·　'+(mode==='A'?'触れたらジャンプ！':mode==='B'?'二重矢印で1段飛ばし':'音の長さでジャンプ');
+ $('hint').textContent=(coarse?'指で左右にスライド':'マウスか左右キーで移動')+'　·　'+(mode==='A'?'触れたらジャンプ！':mode==='B'?'広い足場・初心者向け':'音の長さでジャンプ');
  canvas.setAttribute('aria-label',STAGES[stage].name+'　'+song.name+'を演奏するカエルのちゃりん');
 }
 function stopDemo(){clearTimeout(demo);demo=0;sound.stop();const a=$('musicReadout');if(a)a.textContent=''}
@@ -2933,8 +3060,9 @@ function audioIcon(){
 function setMode(m,remember=true){
  if(!['home','guide'].includes(state))return;
  mode=playMode(m);$('mode').value=mode;$('modeBtn').value=mode;
+ for(const b of document.querySelectorAll('[data-mode]'))b.setAttribute('aria-pressed',String(b.dataset.mode===mode));
  $('beatGuide').hidden=mode!=='B';if(remember)save('choice2',mode);
- $('desc').textContent=({A:'FREE JUMP　足場に触れた瞬間にジャンプ！',B:'0.6秒ごとにジャンプ。二重矢印をねらうと1段飛ばし！',M:'長い音でふわっと、短い音で小刻みに。バーが満ちると着地！'})[mode];
+ $('desc').textContent=({A:'FREE JUMP　足場に触れた瞬間にジャンプ！',B:'初心者向け。広い音符で0.6秒ごとにジャンプ！ 二重矢印で1段飛ばし。',M:'長い音でふわっと、短い音で小刻みに。バーが満ちると着地！'})[mode];
  for(const el of document.querySelectorAll('[data-free]'))el.hidden=(el.dataset.free==='on')!==(mode==='A');
  if(state==='home')refreshHome()
 }
@@ -3033,6 +3161,7 @@ function home(){
  stopDemo();if(run&&state==='pause')finish();run=null;cam=0;fx=[];controlsClear();view('home')
 }
 function caught(e){
+ if(e.type==='bug'){sound.play(e.audio);scoreLine='';hud();return}
  if(e.type==='back'){sound.play([[0,18,66,.39],...e.audio]);hud();return}
  if(e.type==='save'){if(!run.rush)cam=run.y;target=run.x;toast('お守りで復活！　そのまま左右に動けるよ');sound.play([[0,18,66,.42],[0,6,72,.17],[.1,0,79,.18]]);hud();return}
  if(e.type!=='fail')sound.play(e.audio);
@@ -3291,7 +3420,7 @@ function drawPlaying(t){
   }
   let q=Math.max(r.singer/.46,r.flash/.2);frog(d<0?38:352,64+q*7,.48,.4,'sing',0,d<0?1:2);noteIcon(d<0?70:320,41,.49,'#ffef91');
  }
- const expression=r.lyric>0?'sing':r.look>0?'save':k>.3?'joy':'smile';
+ const expression=r.seconds-r.catchAt<.42?'joy':r.lyric>0?'sing':r.look>0?'save':k>.3?'joy':'smile';
  let dir=r.look>0?-1:clamp((target-r.x)/12,-1,1),tilt=dir*.12;
  if(r.level>=5||r.goldTime)glow(r.x,yy-18,60,'#ffcd36cd');
  if(r.rush){
@@ -3331,13 +3460,17 @@ function movement(dt){
  if(state==='play'){
    if(run.notice&&run.seconds>=run.until){run.notice='';hud()}
   if(run.recordChime){run.recordChime=false;sound.play([[0,14,72,.11],[.075,15,79,.105],[.144,14,84,.095]])}
-   if(flies!==run.flies){sound.play([[0,3,84,.11],[.064,14,91,.08]]);hud()}
+   if(flies!==run.flies)hud()
    const total=Math.floor(run.peak/10);
    if(total!==run.readout){run.readout=total;$('dots').textContent=total+' m';$('num').textContent=airNames[stage][zone(run)]}
  }
 
  if(!missed&&run.miss&&state==='play')hud();
  if(run.rush)return;
+ if(run.bugFlight||run.miss&&run.v<0&&fallBugs(run,fallReach(run,dt,1800,LAND_FALL))){
+  const follow=Math.max(0,run.y-(run.v<0?146:105));
+  cam=Math.max(0,cam+(follow-cam)*(1-Math.exp(-16*dt)));return
+ }
  const travel=run.splice?run.rows[1].h-run.origin:run.reachY;
  const beatTime=clamp(run.clock/run.period,0,1);
  const cut=run.beat?.cut??CHOOSE;
@@ -3425,6 +3558,7 @@ $('music').onclick=$('songName').onclick=openRoom;
 $('modeBtn').onchange=e=>{setMode(e.target.value);toast($('desc').textContent)};
 $('closeTop').onclick=()=>state==='pause'?resume():home();
 document.querySelectorAll('[data-place]').forEach(el=>el.onclick=()=>stagePick(+el.dataset.place));
+document.querySelectorAll('[data-mode]').forEach(el=>el.onclick=()=>setMode(el.dataset.mode));
 sound.on=read('sound2',read('sound','1'))!=='0';audioIcon();const linkMode=new Map([['beat','B'],['song','M'],['rush','A'],['risk','B'],['echo','B']]).get(new URLSearchParams(window.location?.search||'').get('mode'));
 if(new URLSearchParams(window.location?.search||'').get('song')==='kaeru')profile.picks[stage]=0;
 $('listenKero').onclick=()=>{

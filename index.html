@@ -2168,7 +2168,13 @@ function scenicBackdrop(title,k){
    }
    for(let edge of [-1,1]){
     pos(0,0);g.scale(edge,1);
-    for(let xx of [206,294])rect(xx-7,29+xx*.08,14,75,night?'#371638':'#692146',4);
+    for(let xx of [206,294]){
+     const deck=4+65*(xx/360)**2,water=deck+63;
+     rect(xx-7,deck,14,63,night?'#371638':'#692146',3);
+     rect(xx-4,deck+9,3,51,'#bb4862',1);
+     rect(xx-19,water-1,38,3,night?'#b06793':'#ffa693',2);
+     rect(xx-7,water+6,22,2,'#ffb98e88',2)
+    }
     end()
    }
    const arch='M-360 69 Q0 -61 360 69';

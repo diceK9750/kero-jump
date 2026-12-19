@@ -2,9 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>カネの為にカエルは鳴く ｜ おたまじゃくし交響曲</title>
+<title>カネの為にカエルは鳴く ｜ ケロとごほうび</title>
 <meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。おたまじゃくしの楽譜を跳んで集めよう、金貨とカエル柄の牌！ 左右移動だけで名曲を奏でよう。">
-<meta name="theme-color" content="#151951"><meta name="version" content="5.3.0">
+<meta name="theme-color" content="#151951"><meta name="version" content="5.4.0">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%2396df32'/%3E%3Ccircle cx='29' cy='31' r='9'/%3E%3Ccircle cx='71' cy='31' r='9'/%3E%3Cpath d='M25 53 Q50 80 75 53' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{--unit:1px;--gold:#ffdb5e;--night:#0b203c;color-scheme:dark;font:16px "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#fffdf0}
@@ -350,6 +350,78 @@ body[data-stage="2"]{--accent:#9ef5fa;--shade:#19205e;--trim:#a6eafa}
 @media (orientation:portrait) and (max-height:690px){#home{top:57.5%}#home #places,#home .modeChoices{margin-bottom:4px}#home #start{margin-top:6px}#home .links{margin-top:8px}}
 @media (orientation:portrait) and (max-height:540px){#home{top:55%;overflow:auto;pointer-events:auto}#home #places,#home .modeChoices{width:96vw;padding:2px;margin-bottom:4px}.modeChoices button{min-height:26px}}
 @media (orientation:landscape) and (max-height:540px){#home{top:59%;gap:0}#home .modeChoices{width:min(45vw,310px);margin-bottom:4px;padding:2px}.modeChoices button{min-height:26px;font-size:12px}#home #start{margin:2px 0}#home .links{margin-top:7px}}
+/* ケロとごほうび */
+.goalBox,.newReward{border:1px solid #6575c0;background:#171c51;border-radius:16px;margin:10px 0;padding:11px 14px;font-size:14px;text-align:left;font-variant-numeric:tabular-nums;line-height:1.4}
+.goalLine,.welcome,#marquee{display:flex;align-items:center;justify-content:space-between;gap:6px}
+.goalLine b,.giftText b{color:#ffdd77}
+.goalLine b,.goalLine strong{white-space:nowrap}
+.goalLine span{min-width:0;overflow-wrap:anywhere}
+.goalBox small{font-size:12px;margin-top:6px;color:#cbd9ff}
+.nextPrize{font-size:13px;color:#fffbef}.nextPrize strong,.allProgress b{color:#9ff4da}
+.rewardTrack{height:7px;border-radius:9px;background:#3b427d;margin:8px 0;overflow:hidden}
+.rewardTrack i{display:block;height:100%;border-radius:inherit;background:linear-gradient(90deg,#5fdacf,#b8ffbf)}
+.allProgress{padding-top:7px;margin-top:8px;border-top:1px solid #c6d2ff38}
+.newReward{border-color:#ffdc77;background:linear-gradient(105deg,#434684,#302e6d);padding:8px 10px}
+.newReward .welcome{gap:9px}
+.newReward .happyFrog{width:46px;height:43px;flex:none}
+.giftText{flex:1;overflow-wrap:anywhere}
+.giftText small{color:#fffef2;font-weight:bold;font-size:15px;margin:2px 0}
+.newReward .action{font-size:13px;padding:9px;min-width:52px}
+.newReward .rewardList{margin:5px 0 0;text-align:left}
+.rewardList summary{font-size:13px;color:#abffe8}
+.rewardList .entry{padding:6px 0}
+.newReward #musicReadout{font-size:12px;text-align:center}
+#musicReadout:empty{display:none}
+#extra #marquee{font-size:14px;margin:10px 0 0}
+#marquee button{font-size:13px;letter-spacing:0}
+.entry .lockedGoal{color:#ffe39a;font-weight:700}
+.passive{font-size:13px;color:#a6f6df}
+.newFlag{display:inline-block;background:#ffe17c;color:#272052;border-radius:15px;padding:2px 6px;font-size:10px;vertical-align:middle;letter-spacing:.02em;margin-right:6px}
+.hasNew{position:relative}
+.hasNew::after{content:"";position:absolute;top:1px;right:2px;background:#ff997c;border:2px solid #2d2158;border-radius:50%;width:8px;height:8px}
+#music.hasNew::after{width:11px;height:11px;top:-3px;right:-1px}
+@media(prefers-reduced-motion:no-preference){
+ .newReward .happyFrog{transform-origin:center bottom;animation:happyHop .52s ease-in-out 2}
+ @keyframes happyHop{0%,100%{transform:none}18%{transform:scale(1.09,.90)}53%{transform:translateY(-7px) rotate(-6deg)}82%{transform:scale(1.04,.95)}}
+}
+@media(max-width:370px){
+ .goalBox,.newReward{font-size:13px;padding:8px}
+ .nextPrize,.goalBox small{font-size:12px}
+ .newReward .happyFrog{width:36px}
+ .giftText small{font-size:13px}
+ #extra #marquee{font-size:12px;flex-wrap:wrap}
+ #extra .tabs button{font-size:12px}
+}
+@media(max-height:730px){
+ #results #big{font-size:1.75rem;margin:.12em auto}
+ #results #bill>*{padding:2px 0}
+ #results #endText{margin:4px auto}
+ #results #bill,.newReward,.goalBox{margin:6px 0}
+ #results .goalBox{padding:7px 11px}
+ #results #breakdown{padding:4px 0}
+}
+#curtain{left:0;right:0;top:0;bottom:0}
+#badge{display:flex;align-items:center;justify-content:center;flex-wrap:wrap;line-height:1.45;gap:0 .85em;font-size:13px;margin-top:5px}
+#badge span{white-space:nowrap}
+#badge .practiceLabel{flex-basis:100%;color:#d3d7ff;font-size:12px}
+#badge .bestLine{color:#ffdf83}
+#badge .bestLine::before{content:'✦ ';font-size:.86em}
+.entry,.newReward .welcome{gap:0}
+.entry>*+*,.welcome>*+*{margin-left:7px}
+#more{gap:0}
+#more .action{margin:3px}
+@media(max-width:370px){.entry>*+*,.welcome>*+*{margin-left:5px}.nextPrize{flex-wrap:wrap}#badge{font-size:12px}}
+#badge span+span:not(.bestLine){margin-right:.25em}
+@media(max-height:600px){
+ #results .goalBox{padding:6px 9px}
+ #results #bill>*{padding:1px 0}
+ #results #endText{font-size:12px;margin:1px auto}
+ #results #big{margin:0 auto;font-size:1.6rem}
+ #results .newReward{margin:4px 0;padding:6px 8px}
+ #results #breakdown{padding:1px 0}
+ [data-scene="end"] #go{margin-top:6px;font-size:1.06rem}
+}
+
 </style></head>
 <body>
 <canvas id="backdrop" aria-hidden="true"></canvas>
@@ -416,8 +488,9 @@ body[data-stage="2"]{--accent:#9ef5fa;--shade:#19205e;--trim:#a6eafa}
 <p>リーチ後に牌を引いてあがれなかったら、次の3段で仲間が順番に牌を出すよ。待ち牌が出たら鳴き声で「ケロン！」。自分で待ち牌を捨てていたらツモだけ。チー、ポン、カンはしません。</p>
 <p>短い曲でも楽しめるように、役を作りやすい牌順で、リーチ後には当たり牌も出やすくなります。東場の南家として、1点＝1ケロ。蛙一色は32,000ケロ。赤・表・裏ドラあり。リーチ後の最初のツモには一発がつきます。役満は複合しても1つ分。牌が尽きたら次の手へ。</p>
 </details>
-<p><strong>貯めると</strong>　1,000ケロで輪唱、5,000ケロで和音、1万ケロで1音＋25ケロ、5万ケロで大合奏、10万ケロで黄金の姿。使って残高が下がると特典も変わります。</p>
-<p><strong>仲間と楽譜</strong>　楽器や動物には今回の手取りだけを使います。音楽室で指定した品は貯金から先に支払います。価格は全額得点からも引くため、今回の得点がマイナスになることがあります。所持ケロはマイナスになりません。すべてゲーム内の金額です。</p>
+<p><strong>今回の得点が増えると</strong>　1,000ケロで輪唱、5,000ケロで和音、1万ケロで1音＋25ケロ、5万ケロで大合奏、10万ケロで黄金の姿。使って得点が下がると特典も変わります。</p>
+<p><strong>ケロとごほうび</strong>　どの舞台・モードでも、演奏を終えると使う前の獲得ケロがごほうび累計に加わるよ。曲や持ち物は自動で解放。解放でケロは減らないよ。次のごほうびは音楽室で確認しよう。</p>
+<p><strong>道中の買い物</strong>　値札はその演奏だけの効果。今回の得点から支払うよ。貯金とごほうび累計は減らないよ。</p>
 
 <p><strong>虫をパクッ！</strong>　触れた瞬間に大ジャンプ。落下中でも虫をねらえるよ！ 次の足場から元の跳び方に戻るよ。</p>
 <p><strong>疾走</strong>　同じジャンプでも、楽器に触れた瞬間に次のジャンプ！ 上昇中は頭で、横からは体で触れても跳ねるよ。早く触れるほど、曲も速くなるよ。</p>
@@ -426,15 +499,27 @@ body[data-stage="2"]{--accent:#9ef5fa;--shade:#19205e;--trim:#a6eafa}
 <div id="setting"><div class="modeChoices" role="group" aria-label="遊び方"><button type="button" data-mode="B" aria-pressed="false">一定テンポ</button><button type="button" data-mode="M" aria-pressed="false">曲に合わせる</button><button type="button" data-mode="A" aria-pressed="false">疾走</button></div><input type="hidden" id="mode"></div><div id="desc"></div>
 </div>
 <div id="extra" hidden></div>
-<div id="results" hidden><div id="badge"></div><div id="big"></div><dl id="bill"></dl><p id="endText"></p><div id="highlights"></div><details id="breakdown"><summary>ケロの内訳を見る</summary><dl id="parts"></dl></details></div>
+<div id="results" hidden><div id="badge"></div><div id="big"></div><dl id="bill"></dl><p id="endText"></p><div id="rewardReport" aria-live="polite"></div><div id="highlights"></div><details id="breakdown"><summary>ケロの内訳を見る</summary><dl id="parts"></dl></details></div>
 <div id="pauseTip" hidden><p id="status"></p><p>画面の外にも、未使用の足場と泡が残るよ。<br>上昇中は値札の泡でもケロを使うよ。</p><div id="brief"></div></div>
 <button class="prime" id="go"></button>
 <div id="more" hidden></div><button class="minor" id="homeBtn">タイトルに戻る</button>
 </section></div>
 <div id="toast" hidden role="status"></div>
+<template id="happyChara">
+<svg viewBox="0 0 60 54" class="happyFrog" aria-hidden="true">
+ <g stroke="#171842" stroke-width="2.6">
+  <path fill="#b9ef78" d="M9 26Q2 10 16 8Q23 6 27 12L34 12Q40 4 49 9Q58 15 52 26C65 51 1 55 9 26Z"/>
+  <path d="M13 19q4-7 8 0m18 0q4-7 8 0M22 26q8 15 16 0Z" fill="#ff8880"/>
+ </g>
+ <path d="M12 26h5m26 0h5" stroke="#f89094" stroke-width="4"/>
+ <path d="M30 1v6M4 6l4 4m44 0 4-4" stroke="#ffdc67" stroke-width="3.3"/>
+</svg>
+</template>
 <script>
 // Lead lines are our short performing editions. No files or recordings are loaded.
-const practiceOnly=typeof window!=='undefined'&&new URLSearchParams(window.location?.search||'').get('practice')==='1';
+const gameParams=new URLSearchParams(typeof window==='undefined'?'':window.location?.search||'');
+const rewardTrial=gameParams.get('trial')==='rewards';
+const practiceOnly=rewardTrial||gameParams.get('practice')==='1';
 const STAGES=[
  {name:'月明かりの池',code:'月',label:'水辺の夜想曲',sound:[0,1,2,3],names:['ベル','木琴','ピアノ','鉄琴'],verbs:['響きが広がる','木の音で弾む','鍵盤を走る','軽い踏み切り']},
  {name:'桜舞う城下町',code:'桜',label:'花吹雪の宴',sound:[10,11,12,13],names:['箏','三味線','尺八','和太鼓'],verbs:['弦の上を滑る','歯切れよい響き','息の長い音が響く','跳躍の弧が高くなる']},
@@ -444,70 +529,83 @@ const SONGS=[
  ['かえるの合唱','ドイツ民謡',0,.35,'60 62 64 65 64 62 60:2 64 65 67 69 67 65 64:2 60:2 60:2 60:2 60:2 60. 60. 62. 62. 64. 64. 65. 65. 64 62 60:2'],
  ['さくらさくら','日本古謡',0,.42,'69 69 71:2 69 69 71:2 69 71 72 71 69 71. 69. 65:2 64 60 64 65 64 64. 60. 59:2 69 71 72 71 69 71. 69. 65:2 64 60 64 65 64 64. 60. 59:2 69 69 71:2 69 69 71:2 64 65 71. 69. 65 64:4'],
  ['トルコ行進曲','モーツァルト',0,.198,'71 69 68 69 72:3 74 72 71 72 76:3 77 76 75 76 83 81 80 81 83 81 80 81 84:4 81:2 84:2 83:2 81:2 80:2 81:2 83:2 81:2 80:2 81:2 83:4 81:4'],
- ['きらきら星','フランス民謡',400,.36,'60 60 67 67 69 69 67:2 65 65 64 64 62 62 60:2 67 67 65 65 64 64 62:2 67 67 65 65 64 64 62:2 60 60 67 67 69 69 67:2 65 65 64 64 62 62 60:2'],
- ['歓喜の歌','ベートーヴェン',600,.32,'64 64 65 67 67 65 64 62 60 60 62 64 64:1.5 62. 62:2 64 64 65 67 67 65 64 62 60 60 62 64 62:1.5 60. 60:2'],
- ['ジングルベル','ピアポント',800,.28,'64 64 64:2 64 64 64:2 64 67 60 62 64:4 65 65 65 65 65 64 64 64 64 62 62 64 62:2 67:2 64 64 64:2 64 64 64:2 64 67 60 62 64:4 65 65 65 65 65 64 64 64 67 67 65 62 60:4'],
- ['エリーゼのために','ベートーヴェン',1000,.22,'76 75 76 75 76 71 74 72 69:3 60 64 69 71:3 64 68 71 72:3 64 76 75 76 75 76 71 74 72 69:3 60 64 69 71:3 64 72 71 69:4'],
- ['四季「春」','ヴィヴァルディ',1200,.28,'64 68 68 68 66. 64. 71:2 71. 69. 68 68 68 66. 64. 71:2 71. 69. 68 69. 71. 69 68 66 64:3'],
- ['月光','ベートーヴェン',1500,.3,'56 61 64 56 61 64 56 61 64 56 61 64 56 61 64 56 61 64 56 61 64 56 61 64 57 61 64 57 61 64 57 62 66 57 62 66 56 60 66 56 61 64 56 61 63 54 60 63 56 61 64:3'],
- ['ウィリアム・テル序曲','ロッシーニ',1800,.154,'67 67 67:2 67 67 67:2 67 67 72:2 74:2 76:2 67 67 67:2 67 67 67:2 67 67 72:2 76:2 74:3 67 67 67:2 67 67 67:2 67 67 72:2 74:2 76:2 79:2 76 74 72:4'],
- ['熊蜂の飛行','リムスキー＝コルサコフ',2000,.103,'76 75 74 73 72 77 76 75 76 75 74 73 72 71 70 69 68 67 66 65 64 69 68 67 68 67 66 65 64 63 62 61 60 65 64 63 64 63 62 61 60 59 58 57'],
+ ['きらきら星','フランス民謡',1000,.36,'60 60 67 67 69 69 67:2 65 65 64 64 62 62 60:2 67 67 65 65 64 64 62:2 67 67 65 65 64 64 62:2 60 60 67 67 69 69 67:2 65 65 64 64 62 62 60:2'],
+ ['歓喜の歌','ベートーヴェン',3000,.32,'64 64 65 67 67 65 64 62 60 60 62 64 64:1.5 62. 62:2 64 64 65 67 67 65 64 62 60 60 62 64 62:1.5 60. 60:2'],
+ ['ジングルベル','ピアポント',5000,.28,'64 64 64:2 64 64 64:2 64 67 60 62 64:4 65 65 65 65 65 64 64 64 64 62 62 64 62:2 67:2 64 64 64:2 64 64 64:2 64 67 60 62 64:4 65 65 65 65 65 64 64 64 67 67 65 62 60:4'],
+ ['エリーゼのために','ベートーヴェン',10000,.22,'76 75 76 75 76 71 74 72 69:3 60 64 69 71:3 64 68 71 72:3 64 76 75 76 75 76 71 74 72 69:3 60 64 69 71:3 64 72 71 69:4'],
+ ['四季「春」','ヴィヴァルディ',20000,.28,'64 68 68 68 66. 64. 71:2 71. 69. 68 68 68 66. 64. 71:2 71. 69. 68 69. 71. 69 68 66 64:3'],
+ ['月光','ベートーヴェン',30000,.3,'56 61 64 56 61 64 56 61 64 56 61 64 56 61 64 56 61 64 56 61 64 56 61 64 57 61 64 57 61 64 57 62 66 57 62 66 56 60 66 56 61 64 56 61 63 54 60 63 56 61 64:3'],
+ ['ウィリアム・テル序曲','ロッシーニ',50000,.154,'67 67 67:2 67 67 67:2 67 67 72:2 74:2 76:2 67 67 67:2 67 67 67:2 67 67 72:2 76:2 74:3 67 67 67:2 67 67 67:2 67 67 72:2 74:2 76:2 79:2 76 74 72:4'],
+ ['熊蜂の飛行','リムスキー＝コルサコフ',100000,.103,'76 75 74 73 72 77 76 75 76 75 74 73 72 71 70 69 68 67 66 65 64 69 68 67 68 67 66 65 64 63 62 61 60 65 64 63 64 63 62 61 60 59 58 57'],
  ['自由演奏','ちゃりん',0,.32,'60 64 67 64 62 67 69 72 69 64 67 62 60 67 64 60']
-].map(([name,by,cost,bpm,s],id)=>({id,name,by,cost,bpm,notes:s.split(' ').map(k=>{let [p,d]=k.split(':');return [+p,d?Number(d):k.endsWith('.')?.5:1]})}));
+].map(([name,by,goal,bpm,s],id)=>({id,name,by,goal,bpm,notes:s.split(' ').map(k=>{let [p,d]=k.split(':');return [+p,d?Number(d):k.endsWith('.')?.5:1]})}));
 const FREESTYLE=SONGS.length-1;
 const ITEMS=[
- ['sui','すい',1000,'高い声で輪唱。仲間が増えると合奏に！','楽団'],
- ['dai','だいふく',3000,'低音と合いの手で土台をつくる','楽団'],
- ['beat','ぽん太',5000,'跳ぶたびに打楽器でリズムを刻む','楽団'],
- ['chord','ハモリーヌ',10000,'メロディに寄り添う和音を奏でる','楽団'],
- ['choir','カエル合唱団',50000,'高音と低音が一緒に歌う大合唱','楽団'],
- ['scarf','お祭りはちまき',300,'紅白のはちまきでお祭り気分','衣装'],
- ['crown','王さまの冠',1800,'きらめく宝石付きの王冠','衣装'],
- ['pirate','海賊の帽子',2200,'大海原を夢見る船長帽','衣装'],
- ['gold','金のがま口',2800,'金貨を取ると金色の花火が開く','お宝'],
- ['hut','池の小さな家',1200,'水辺の景色に灯りがともる','お宝'],
- ['palace','黄金の御殿',18000,'池のほとりに自分の御殿が建つ','お宝'],
- ['night','夜桜きっぷ',2400,'城下町に夜桜の特別な景色が加わる','お宝'],
- ['moon','黄金の月',100000,'伝説のお月さまを買って、結末を見よう','お宝']
+ ['sui','すい',2000,'高い声で輪唱。仲間が増えると合奏に！','楽団'],
+ ['dai','だいふく',8000,'低音と合いの手で土台をつくる','楽団'],
+ ['beat','ぽん太',16000,'跳ぶたびに打楽器でリズムを刻む','楽団'],
+ ['chord','ハモリーヌ',70000,'メロディに寄り添う和音を奏でる','楽団'],
+ ['choir','カエル合唱団',300000,'高音と低音が一緒に歌う大合唱','楽団'],
+ ['scarf','お祭りはちまき',500,'紅白のはちまきでお祭り気分','衣装'],
+ ['crown','王さまの冠',6500,'きらめく宝石付きの王冠','衣装'],
+ ['pirate','海賊の帽子',12500,'大海原を夢見る船長帽','衣装'],
+ ['gold','金のがま口',40000,'金貨を取ると金色の花火が開く','お宝'],
+ ['hut','池の小さな家',4000,'水辺の景色に灯りがともる','お宝'],
+ ['palace','黄金の御殿',160000,'池のほとりに自分の御殿が建つ','お宝'],
+ ['night','夜桜きっぷ',25000,'城下町に夜桜の特別な景色が加わる','お宝'],
+ ['moon','黄金の月',1000000,'伝説のお月さまとの、物語の結末を見よう','お宝']
 ];
-const CATALOG=[...ITEMS,...SONGS.filter(a=>a.cost).map(a=>['s'+a.id,a.name,a.cost,a.by+'・どの舞台でも演奏可能','楽譜'])];
+// Reward progress starts at zero for every pre-5.4 save. Lifetime
+// income, best scores and the wallet never determine new unlocks.
+const REWARDS=[
+ ...ITEMS.map(([id,name,goal,desc,kind])=>({id,name,goal,desc,kind})),
+ ...SONGS.filter(a=>a.goal).map(a=>({id:'s'+a.id,name:a.name,goal:a.goal,song:a.id,kind:'楽曲'}))
+].sort((a,b)=>a.goal-b.goal);
+const CROWN={id:'halo',name:'星のかんむり',kind:'衣装'};
+const COLLECTION=[...REWARDS,CROWN];
+const distinctSongs=d=>SONGS.filter(a=>a.id!==FREESTYLE&&d.clear[a.id]).length;
+function rewardState(d){
+ const next=REWARDS.find(a=>!d.owned[a.id]);
+ const total=COLLECTION.length,count=COLLECTION.filter(a=>d.owned[a.id]).length;
+ return {next,count,total,percent:Math.floor(count*100/total)}
+}
+function rewardCredit(d,r){
+ d.rewardKero=Math.min(Number.MAX_SAFE_INTEGER,d.rewardKero+r.gross);
+ r.gained=[];
+ for(const a of COLLECTION){
+  if(d.owned[a.id]||(a===CROWN?distinctSongs(d)<3:d.rewardKero<a.goal))continue;
+  d.owned[a.id]=true;d.fresh[a.id]=true;r.gained.push(a)
+ }
+}
 function newProfile(){
- return {wish:'',balance:0,income:0,owned:{},stage:0,picks:[0,1,2],outfit:'',best:{},altitude:{},clear:{},seen:{},night:false,tape:[],tapeName:'',bandOff:{},instrument:-1}
+ return {rewardKero:0,fresh:{},balance:0,income:0,owned:{},stage:0,picks:[0,1,2],outfit:'',best:{},altitude:{},clear:{},seen:{},night:false,tape:[],tapeName:'',bandOff:{},instrument:-1}
 }
 function dataFrom(raw){
  let d=newProfile();
  try{const a=JSON.parse(raw);
  if(!a||!Number.isSafeInteger(a.balance)||a.balance<0)return d;
- for(const k of ['balance','income'])if(Number.isSafeInteger(a[k])&&a[k]>=0)d[k]=a[k];
+ for(const k of ['balance','income','rewardKero'])if(Number.isSafeInteger(a[k])&&a[k]>=0)d[k]=a[k];
  for(const k of ['owned','best','clear','seen','bandOff'])if(a[k]&&typeof a[k]==='object')d[k]=a[k];
- if(CATALOG.some(v=>v[0]===a.wish)&&!d.owned[a.wish])d.wish=a.wish;
+ for(const v of COLLECTION)if(d.owned[v.id]&&a.fresh?.[v.id]===true)d.fresh[v.id]=true;
  if([0,1,2].includes(a.stage))d.stage=a.stage;
  if(Array.isArray(a.picks))for(let i=0;i<3;i++)if(Number.isInteger(a.picks[i])&&canPlay(d,a.picks[i]))d.picks[i]=a.picks[i];
- if(SONGS.filter(v=>v.id!==FREESTYLE&&d.clear[v.id]).length>=3)d.owned.halo=true;
+ if(distinctSongs(d)>=3)d.owned.halo=true;
  if(['scarf','crown','pirate','halo'].includes(a.outfit)&&d.owned[a.outfit])d.outfit=a.outfit;
  if(d.owned.night&&a.night)d.night=true;
  if(a.altitude&&typeof a.altitude==='object')for(const [key,v] of Object.entries(a.altitude))if(/^[012]-[ABMCD]-[0-9]{1,2}$/.test(key)&&Number.isSafeInteger(v)&&v>=0)d.altitude[key]=v;
  if(Array.isArray(a.tape)&&a.tape.every(e=>Array.isArray(e)&&Number.isFinite(e[0])&&e[0]>=0&&Array.isArray(e[1])&&e[1].length<=20&&e[1].every(v=>Array.isArray(v)&&v.length===4&&v.every(Number.isFinite)&&v[3]>=0&&v[3]<=.5&&Number.isInteger(v[1])&&v[1]>=0&&v[1]<=18&&v[2]>0&&v[2]<110)))d.tape=a.tape.slice(-150);
  if(typeof a.tapeName==='string')d.tapeName=a.tapeName;
+ if(Number.isSafeInteger(a.instrument))d.instrument=a.instrument;
  }catch{}
  return d
 }
-function canPlay(d,i){return !!SONGS[i]&&(!SONGS[i].cost||!!d.owned['s'+i])}
-function buy(d,r,id){
- const item=CATALOG.find(x=>x[0]===id);
- if(!r||!r.canPay||!item||d.owned[id]||d.balance+r.unbanked<item[2])return false;
- const old=Math.min(d.balance,item[2]);
- d.balance-=old;r.priorSpent+=old;r.spent+=item[2]-old;d.owned[id]=true;
- if(item[4]==='衣装')d.outfit=id;
- if(id==='night')d.night=true;
-
- return true
-}
+function canPlay(d,i){return !!SONGS[i]&&(!SONGS[i].goal||!!d.owned['s'+i])}
 function credit(d,r){
  if(r.settled)return 0;
  r.settled=true;
  const delta=r.score;
  d.balance+=r.unbanked;d.income+=r.gross;r.credited=delta;
+ rewardCredit(d,r);
  const k=r.stage+'-'+r.mode;
  d.altitude[r.highKey]=Math.max(recordMax(d.altitude,r.stage,r.mode,'-'+r.song.id),Math.floor(r.peak/10));
  d.best[k]=Math.max(recordMax(d.best,r.stage,r.mode),delta);return delta
@@ -947,7 +1045,7 @@ const BUG_RISE={B:1.40,M:1.35,A:1.50};
 class Run {
  constructor(mode='B',seed=17,change=true,_legacyAdjust=true,stage=0,song=stage,band={},collection=null) {
    mode=playMode(mode);
-   Object.assign(this,{stage,song:SONGS[song],band,collection,spent:0,priorSpent:0,table:new FrogTable(seed),goldTime:0,guard:false,rescued:false,miss:false,clock:0,period:BEAT,arc:92,unit:beatSeconds(SONGS[song]),tape:[],chain:0,record:0,charge:0,fever:0,swift:0,shield:0,doubles:0,triples:0,bath:0,finishes:0,extra:0,mode,seed,change,notes:[],rows:[],x:195,y:0,v:720,last:0,seconds:0,bank:0,goldRun:0,offersWon:0,gifts:[],draws:0,count:0,total:0,bonus:0,paid:0,pending:false,over:false,peak:0,flash:0,look:0,lyric:0,singer:0,power:0,factor:1,duet:0,violin:0,choir:0,boost:0,bonusPay:0,bought:0,curtain:0,slot:0});
+   Object.assign(this,{stage,song:SONGS[song],band,collection,spent:0,table:new FrogTable(seed),goldTime:0,guard:false,rescued:false,miss:false,clock:0,period:BEAT,arc:92,unit:beatSeconds(SONGS[song]),tape:[],chain:0,record:0,charge:0,fever:0,swift:0,shield:0,doubles:0,triples:0,bath:0,finishes:0,extra:0,mode,seed,change,notes:[],rows:[],x:195,y:0,v:720,last:0,seconds:0,bank:0,goldRun:0,offersWon:0,gifts:[],draws:0,count:0,total:0,bonus:0,paid:0,pending:false,over:false,peak:0,flash:0,look:0,lyric:0,singer:0,power:0,factor:1,duet:0,violin:0,choir:0,boost:0,bonusPay:0,bought:0,curtain:0,slot:0});
    this.scatter=rand32(this.seed^0x20f50603);this.deal=-1;this.loose=[];this.lights=[];this.floor=null;this.lastGoldRow=0;
    this.highKey=stage+'-'+mode+'-'+song;
    this.bestHeight=recordMax(collection?.altitude,stage,mode,'-'+song);
@@ -1042,9 +1140,7 @@ class Run {
    }
  }
  get gross(){return this.total*100+this.insectPay+this.bank+this.bonus+this.extra+this.table.earnings+this.bonusPay+this.offersWon}
- get used(){return this.spent+this.priorSpent}
- // The run result is the change to the wallet. Collection purchases funded by
- // savings debit those savings immediately. Only uncredited earnings are due.
+ get used(){return this.spent}
  get score(){return this.gross-this.used}
  get unbanked(){return this.gross-this.spent}
  get wallet(){return (this.collection?.balance||0)+(this.settled?0:this.unbanked)}
@@ -1097,14 +1193,9 @@ class Run {
    this.v=(this.reachY+this.arc*4)/this.period;
    this.miss=false
  }
- // A pinned collectible is only an offer. Pinning and previewing never pay.
+ // Prices on the course are for temporary effects only.
  offer(row){
    if(!row.special)return null;
-   const c=this.collection;
-   if(c?.wish&&row.branch&&row.n>=8){
-    const item=CATALOG.find(a=>a[0]===c.wish&&!c.owned[c.wish]);
-    if(item&&(this.rush||((row.n/4)%2===0)))return {id:item[0],name:item[1],cost:item[2],label:item[4],keep:true}
-   }
    let id=row.special;
    if(row.duet)id='bird';
    if(id==='turtle'&&this.guard)id='mouse';
@@ -1250,10 +1341,6 @@ class Run {
  }
  spend(item,late=false){
    if(!this.canPay||!item)return false;
-   if(item.keep){
-    if(!buy(this.collection,this,item.id))return false;
-    this.collection.wish='';this.bought++;return true
-   }
    if(this.score<item.cost||!OFFERS[item.id])return false;
    this.spent+=item.cost;this.bought++;
    const extra=late?0:1;
@@ -2885,9 +2972,9 @@ function showTable(id,m){
 drawPack($('collection'),[19,20,21,23,25,32].map(t=>4*t),6)
 
 let profile=dataFrom(read2()),stage=profile.stage,light=false,demo=0,toastTimer=0,roomTab='楽曲',poor=false;
-function read2(){try{return localStorage.getItem('kj2.save')}catch{return null}}
+function read2(){if(rewardTrial)return null;try{return localStorage.getItem('kj2.save')}catch{return null}}
 function write2(){if(practiceOnly)return;try{localStorage.setItem('kj2.save',JSON.stringify(profile));poor=false}catch{if(!poor)toast('保存できないため、今回の画面内でのみ有効です');poor=true}}
-function syncData(){let s=read2();if(!s||poor)return;let d=dataFrom(s);d.stage=stage;d.picks=profile.picks.map((i,k)=>canPlay(d,i)?i:d.picks[k]);Object.assign(d.seen,profile.seen);for(let k in profile.clear)d.clear[k]=Math.max(profile.clear[k],d.clear[k]||0);profile=d;if(run&&!run.settled)run.collection=profile}
+function syncData(){if(practiceOnly)return;let s=read2();if(!s||poor)return;let d=dataFrom(s);d.stage=stage;d.picks=profile.picks.map((i,k)=>canPlay(d,i)?i:d.picks[k]);Object.assign(d.seen,profile.seen);for(let k in profile.clear)d.clear[k]=Math.max(profile.clear[k],d.clear[k]||0);profile=d;if(run&&!run.settled)run.collection=profile}
 function toast(s){clearTimeout(toastTimer);$('toast').textContent=s;$('toast').hidden=false;toastTimer=setTimeout(()=>$('toast').hidden=true,state==='play'?1550:2600)}
 function ensemble(){
  return Object.fromEntries(ITEMS.filter(a=>a[4]==='楽団'&&profile.owned[a[0]]&&!profile.bandOff[a[0]]).map(a=>[a[0],true]))
@@ -2899,9 +2986,10 @@ function stagePick(i){
 }
 function ping(seq){sound.wake();sound.play(seq)}
 function refreshHome(){
+ $('music').classList.toggle('hasNew',Object.keys(profile.fresh).length>0);
  const song=SONGS[profile.picks[stage]];
  document.querySelectorAll('[data-place]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.place===stage)));
- $('lab').textContent=practiceOnly?'練習':'ベスト';$('earn').textContent=practiceOnly?'保存なし':money(best());
+ $('lab').textContent=rewardTrial?'解放テスト':practiceOnly?'練習':'ベスト';$('earn').textContent=practiceOnly?'保存なし':money(best());
  $('modeBtn').value=mode;$('songName').textContent='♫ '+song.name;
  $('hint').textContent=(coarse?'指で左右にスライド':'マウスか左右キーで移動')+'　·　'+(mode==='A'?'触れたらジャンプ！':mode==='B'?'広い足場・初心者向け':'音の長さでジャンプ');
  canvas.setAttribute('aria-label',STAGES[stage].name+'　'+song.name+'を演奏するカエルのちゃりん');
@@ -2920,14 +3008,14 @@ function audition(tape,title){
  };next()
 }
 let lastDemo='';
-function hear(i){
+function hear(i,short=false){
  let a=SONGS[i],t=0,arr=[],team=ensemble();
- a.notes.forEach(([m,k],j)=>{
+ (short?a.notes.slice(0,6):a.notes).forEach(([m,k],j)=>{
   let type=STAGES[stage].sound[j%4];
   let voices=scoreMusic({pitch:m,note:{t:type},n:j+1,band:team,follow:a.notes[Math.max(0,j-4)][0]});
-  arr.push([t,voices]);t+=k*beatSeconds(a)
+  arr.push([t,voices]);t+=short?Math.min(.55,k*beatSeconds(a)):k*beatSeconds(a)
  });
- audition(arr,a.name)
+ audition(arr,(short?'試聴・':'')+a.name)
 }
 function act(label,action,alt=false,disabled=false){
  let b=document.createElement('button');b.className='action'+(alt?' alt':'');b.textContent=label;b.disabled=disabled;b.onclick=action;return b
@@ -2948,52 +3036,127 @@ function box(title,same=false){
  if(!same)document.querySelector('.panel').scrollTop=0;
  return p
 }
-function pin(id){
- if(state!=='room')return;
- syncData();profile.wish=profile.wish===id?'':id;write2();room(true)
-}
-function prizeButton(id){
- return act(profile.wish===id?'指定を外す':'舞台に出す',()=>pin(id),profile.wish!==id)
-}
 function drawRedone(){playback=null;drawBackdrop()}
 function ending(){
  stopDemo();const p=box('月はいくら？');
  node(p,'div','shine','☾　黄金の月を手に入れた！');
- for(let s of ['「月、ください！」','10万ケロを差し出すと、お月さまはひとこと。','「それはね、今夜の出演料だよ」','ちゃりんが首をかしげたそのとき、池じゅうのカエルと、空いっぱいの星が歌いだしました。','こうして今夜も、カネの為にカエルは鳴く。'])node(p,'p','',s);
+ for(let s of ['「月、ください！」','金貨のようなお月さまが、ふわりと池に降りてきました。','「今夜の出演料は、きみの歌でいいよ」','ちゃりんが首をかしげたそのとき、池じゅうのカエルと、空いっぱいの星が歌いだしました。','こうして今夜も、カネの為にカエルは鳴く。'])node(p,'p','',s);
  node(p,'div','').id='musicReadout';p.append(act('音楽室に戻る',()=>{stopDemo();room()}));if(sound.on)hear(4)
 }
 function selectSong(i){
  if(!canPlay(profile,i))return;
  profile.picks[stage]=i;write2();home();toast('♪ '+SONGS[i].name+' を選曲しました')
 }
-function openRoom(){if(!['home','end'].includes(state))return;syncData();view('room');room()}
+function openRoom(){
+ if(!['home','end'].includes(state))return;
+ syncData();const fresh=COLLECTION.filter(a=>profile.fresh[a.id]);
+ if(fresh.length)roomTab=fresh.some(a=>a.kind==='楽曲')?'楽曲':'持ち物';
+ view('room');room()
+}
+function progressPanel(parent,collection=false){
+ const {next,count,total,percent}=rewardState(profile);
+ const box=node(parent,'div','goalBox');
+ const line=node(box,'div','goalLine');
+ node(line,'span','','ごほうび累計');
+ node(line,'b','',money(profile.rewardKero));
+ const track=node(box,'div','rewardTrack');
+ const ratio=next?Math.min(1,profile.rewardKero/next.goal):1;
+ node(track,'i','').style.width=100*ratio+'%';
+ const step=node(box,'div','goalLine nextPrize');
+ if(next){
+  node(step,'span','','次は '+next.name);
+  node(step,'strong','','あと '+money(next.goal-profile.rewardKero))
+ }else node(step,'span','','ケロのごほうびはすべて解放！');
+ if(collection){
+  const all=node(box,'div','goalLine allProgress');
+  node(all,'span','','コレクション達成率');
+  node(all,'b','',count+' / '+total+'　'+percent+'%');
+  node(box,'small','',rewardTrial?'解放テスト中。再読み込みで最初から。':'v5.4からの獲得総額で自動解放。使っても累計は減らないよ。')
+ }
+}
+function celebrate(){
+ sound.play([[0,18,63,.37],[.13,14,72,.17],[.23,14,76,.17],[.34,14,79,.22],[.42,18,67,.37]])
+}
+function rewardReport(list){
+ const p=$('rewardReport');p.textContent='';
+ if(list.length){
+  const section=node(p,'div','newReward');
+  const banner=node(section,'div','welcome');
+  banner.append($('happyChara').content.cloneNode(true));
+  const msg=node(banner,'div','giftText');
+  node(msg,'b','',list.length===1?'ケロン！ 新しいごほうび':'ケロン！ '+list.length+'つ解放したよ');
+  node(msg,'small','',list.length<3?list.map(a=>a.name).join(' ・ '):list[0].name+' ほか'+(list.length-1)+'つ');
+  const songs=list.filter(a=>a.kind==='楽曲');
+  if(songs.length===1)banner.append(act('試聴',()=>hear(songs[0].song,true)));
+  if(list.length>2||songs.length>1){
+   const details=node(section,'details','rewardList');
+   node(details,'summary','','今回のごほうび一覧');
+   for(const a of list)entry(details,a.name,a.kind,a.kind==='楽曲'?act('試聴',()=>hear(a.song,true),true):null)
+  }
+  if(songs.length)node(section,'div','').id='musicReadout';
+  celebrate()
+ }
+ progressPanel(p)
+}
+function markFresh(row,id){
+ if(!profile.fresh[id])return;
+ const label=node(row.querySelector('.info'),'span','newFlag','NEW');
+ row.querySelector('.info').prepend(label);
+ shownFresh.add(id)
+}
+const shownFresh=new Set();
+function acknowledge(){
+ if(!shownFresh.size)return;
+ syncData();
+ for(const id of shownFresh)delete profile.fresh[id];
+ shownFresh.clear();write2()
+}
+function shuffleSong(){
+ const choices=SONGS.filter(a=>a.id!==FREESTYLE&&a.id!==profile.picks[stage]&&canPlay(profile,a.id));
+ if(choices.length)selectSong(choices[Math.floor(Math.random()*choices.length)].id)
+}
+function remaining(goal){return 'あと '+money(Math.max(0,goal-profile.rewardKero))}
+function byFresh(a,b){return Number(!!profile.fresh[b])-Number(!!profile.fresh[a])}
 function room(same=false){
  const p=box('音楽室',same);
- tabs(p,['楽曲','持ち物','楽器図鑑','リプレイ'],roomTab,v=>{roomTab=v;room()});
+ tabs(p,['楽曲','持ち物','楽器図鑑','リプレイ'],roomTab,v=>{if(v!==roomTab)acknowledge();roomTab=v;room()});
+ for(const btn of p.querySelectorAll('.tabs button')){
+  const has=COLLECTION.some(a=>profile.fresh[a.id]&&(a.kind==='楽曲'?'楽曲':'持ち物')===btn.textContent);
+  btn.classList.toggle('hasNew',has)
+ }
  let out=node(p,'div','');out.id='musicReadout';
+ if(roomTab==='楽曲'||roomTab==='持ち物')progressPanel(p,true);
  if(roomTab==='楽曲'){
-  const all=SONGS.filter(a=>canPlay(profile,a.id)).length;
-  node(p,'div','note','「舞台に出す」は無料。演奏中に指定品の値札を取ると、貯金から先に支払います。値札の泡も対象だよ。');
-  let stats=node(p,'div','');stats.id='marquee';node(stats,'span','','所持 '+(all-1)+' / 11 曲');node(stats,'span','','完奏 '+SONGS.filter(a=>profile.clear[a.id]&&a.id!==FREESTYLE).length+' 曲');
-  for(const a of [SONGS[stage],SONGS[FREESTYLE],...SONGS.filter(a=>a.id!==stage&&a.id!==FREESTYLE)]){
+  const all=SONGS.filter(a=>a.id!==FREESTYLE&&canPlay(profile,a.id)).length;
+  const stats=node(p,'div','');stats.id='marquee';
+  node(stats,'span','',all+' / '+FREESTYLE+' 曲　完奏 '+distinctSongs(profile)+' 曲');
+  stats.append(act('ランダム選曲',shuffleSong,true));
+  const list=[SONGS[stage],SONGS[FREESTYLE],...SONGS.filter(a=>a.id!==stage&&a.id!==FREESTYLE)];
+  list.sort((a,b)=>byFresh('s'+a.id,'s'+b.id));
+  for(const a of list){
    const i=a.id,owns=canPlay(profile,i),here=i===profile.picks[stage];
-   const sel=owns?act(here?'選択中':'選ぶ',()=>selectSong(i),here):prizeButton('s'+i);
-   const item=entry(p,(profile.clear[i]?'★ ':'')+a.name,a.by+'・'+a.notes.length+'音'+(owns?'':'・'+money(a.cost)),act('試聴',()=>hear(i),true),sel);
-   if(here)item.querySelector('.info').classList.add('shine')
+   const sel=owns?act(here?'選択中':'選ぶ',()=>selectSong(i),here,here):null;
+   const item=entry(p,(profile.clear[i]?'★ ':'')+a.name,a.by+'・'+a.notes.length+'音',act('試聴',()=>hear(i),true),sel);
+   const info=item.querySelector('.info');
+   if(!owns)node(info,'small','lockedGoal',remaining(a.goal));
+   if(here)info.classList.add('shine');
+   markFresh(item,'s'+i)
   }
  }else if(roomTab==='持ち物'){
-  node(p,'div','note','貯金 '+money(profile.balance)+'。「舞台に出す」で1品を無料指定。演奏中にその値札を取ると購入。');
-  const has=profile.owned.halo;
-  entry(p,'星のかんむり','異なる3曲を完奏するともらえる特別な衣装',act(!has?'未入手':profile.outfit==='halo'?'はずす':'着る',()=>{profile.outfit=profile.outfit==='halo'?'':'halo';write2();drawRedone();room(true)},true,!has));
-  for(const [id,name,cost,desc,cat] of ITEMS){
+  const list=COLLECTION.filter(a=>a.kind!=='楽曲').sort((a,b)=>byFresh(a.id,b.id));
+  for(const {id,name,goal,desc,kind} of list){
+   const owns=profile.owned[id],crown=id==='halo';
    let b;
-   if(!profile.owned[id])b=prizeButton(id);
-   else if(cat==='楽団')b=act(profile.bandOff[id]?'参加':'休む',()=>{profile.bandOff[id]=!profile.bandOff[id];write2();room(true)},true);
-   else if(cat==='衣装')b=act(profile.outfit===id?'はずす':'着る',()=>{profile.outfit=profile.outfit===id?'':id;write2();drawRedone();room(true)},true);
-   else if(id==='night')b=act(profile.night?'昼に戻す':'夜にする',()=>{profile.night=!profile.night;write2();drawRedone();room(true)},true);
-   else if(id==='moon')b=act('結末を見る',ending);
-   else b=act('入手済',()=>{},true,true);
-   entry(p,name,desc+(profile.owned[id]?'':'・'+money(cost)),b)
+   if(owns){
+    if(kind==='楽団')b=act(profile.bandOff[id]?'参加':'休む',()=>{profile.bandOff[id]=!profile.bandOff[id];write2();room(true)},true);
+    else if(kind==='衣装')b=act(profile.outfit===id?'はずす':'着る',()=>{profile.outfit=profile.outfit===id?'':id;write2();drawRedone();room(true)},true);
+    else if(id==='night')b=act(profile.night?'昼に戻す':'夜にする',()=>{profile.night=!profile.night;write2();drawRedone();room(true)},true);
+    else if(id==='moon')b=act('結末を見る',ending)
+   }
+   const row=entry(p,name,crown?'異なる3曲を完奏した記念の衣装':desc,b);
+   if(!owns)node(row.querySelector('.info'),'small','lockedGoal',crown?'完奏 '+distinctSongs(profile)+' / 3 曲':remaining(goal));
+   else if(!b)node(row,'span','passive','入手済');
+   markFresh(row,id)
   }
   node(p,'div','note','演奏中に出会える仲間と楽器');
   for(const [name,cost,tag,desc] of Object.values(OFFERS))entry(p,name+'　'+money(cost),desc)
@@ -3014,7 +3177,7 @@ function room(same=false){
 function finish(){
  syncData();let old=best(),delta=credit(profile,run);
  if(run.tape.length){profile.tape=run.tape.slice();profile.tapeName=STAGES[run.stage].name+'・'+run.song.name}
- write2();return [old,delta]
+ write2();if(run.gained.length)drawRedone();return [old,delta]
 }
 function moreChoices(){
  let p=$('more');p.textContent='';p.hidden=false;
@@ -3114,7 +3277,7 @@ function freeHud(r){
 const sound=new Sound(),money=n=>n.toLocaleString('ja-JP')+' ケロ';
 let state='home',mode='B',cam=0,run=null,target=195,keys=new Set,owner=null,px=0,fx=[],lastFrame=0,elapsed=0,acc=0,scoreLine='',playSeed=17,playTip=true;
 const frames=[],perf={count:0,max:0},coarse=matchMedia('(pointer:coarse)').matches;
-function read(k,d=''){try{return localStorage.getItem('kj1.'+k)??d}catch{return d}}
+function read(k,d=''){if(rewardTrial)return d;try{return localStorage.getItem('kj1.'+k)??d}catch{return d}}
 function save(k,v){if(practiceOnly)return;try{localStorage.setItem('kj1.'+k,v)}catch{}}
 function best(){
  let high=recordMax(profile.best,stage,mode);
@@ -3139,6 +3302,7 @@ function setMode(m,remember=true){
 }
 function controlsClear(){owner=null;keys.clear();if(run)target=run.x}
 function view(next){
+ if(state==='end'&&next!=='end')$('rewardReport').textContent='';
  if(demo)stopDemo();$('toast').hidden=true;state=next;document.body.dataset.scene=next;let modal=!['home','play'].includes(next);
  $('home').hidden=next!=='home';$('curtain').hidden=!modal;$('top').hidden=modal;
  $('titleVersion').hidden=next!=='home';
@@ -3225,7 +3389,11 @@ function resume(){
  $('toast').hidden=true;view('play');hud();canvas.focus({preventScroll:true})
 }
 function home(){
- stopDemo();if(run&&state==='pause')finish();run=null;cam=0;fx=[];controlsClear();view('home')
+ stopDemo();let gifts=[];
+ if(state==='room')acknowledge();
+ if(run&&state==='pause'){finish();gifts=run.gained||[]}
+ run=null;cam=0;fx=[];controlsClear();view('home');
+ if(gifts.length){celebrate();toast('ケロン！ '+gifts[0].name+(gifts.length>1?' ほか'+(gifts.length-1)+'つ':'')+'を解放！')}
 }
 function caught(e){
  if(e.type==='bug'){sound.play(e.audio);scoreLine='';hud();return}
@@ -3235,8 +3403,12 @@ function caught(e){
  if(e.type==='fail'){
    $('toast').hidden=true;controlsClear();
    const [record,delta]=finish();
-   view('end');sound.play([[0,18,63,.35],...scoreMusic(e)]);
-   $('badge').textContent=(practiceOnly?'練習・保存なし　':'')+modes[mode]+'　'+run.record+'コンボ　'+(e.score>record?'　ベスト更新！':'　ベスト '+money(record));
+   view('end');if(!run.gained.length)sound.play([[0,18,63,.35],...scoreMusic(e)]);
+   rewardReport(run.gained);
+   const badge=$('badge');badge.textContent='';
+   if(practiceOnly)node(badge,'span','practiceLabel',rewardTrial?'解放テスト・保存なし':'練習・保存なし');
+   node(badge,'span','',modes[mode]+'　'+run.record+'コンボ');
+   node(badge,'span','bestLine',e.score>record?'ベスト更新！':'ベスト '+money(record));
    $('big').textContent=money(e.score);
    $('bill').innerHTML=[
     ['獲得総額',money(run.gross)],['使用額',(run.used?'−':'')+money(run.used)],['今回の得点',money(run.score)],
@@ -3248,7 +3420,7 @@ function caught(e){
     ['金貨 '+run.paid+'回・おつり',money(run.bank+run.bonus)],['疾走・完奏・フィーバー',money(run.extra)],
     ['麻雀 '+run.draws+'枚・和了 '+run.table.wins+'回',money(run.table.earnings)],
     ['楽器・楽団など',money(run.bonusPay)],['ご祝儀',money(run.offersWon)],
-    ['今回の稼ぎから使用',money(run.spent)],['貯金から使用',money(run.priorSpent)],
+    ['今回の稼ぎから使用',money(run.spent)],
     ['２つ取り / ３つ取り',run.doubles+'回 / '+run.triples+'回'],
     ['虫 '+run.flies+'匹',money(run.insectPay)],
     ['高さ',Math.floor(run.peak/10)+' m']
@@ -3260,17 +3432,13 @@ function caught(e){
  if(e.pad)profile.seen[e.pad.sound]=true;
  if(e.complete){
    profile.clear[run.song.id]=(profile.clear[run.song.id]||0)+1;
-   if(!profile.owned.halo&&SONGS.filter(a=>a.id!==FREESTYLE&&profile.clear[a.id]).length>=3){
-     profile.owned.halo=true;write2();run.unlocked=true
-   }
  }
  if(e.purchase){
   const u=e.purchase;
-  if(u.keep){write2();run.band=ensemble();drawRedone()}
-  toast(u.name+(u.keep?' を入手！':'！')+'　−'+money(u.cost))
+  toast(u.name+'！　−'+money(u.cost))
  }
  else if(e.gift)toast('ご祝儀！ ＋'+money(e.gift));
- else if(e.complete){toast(run.unlocked?'3曲完奏！ 星のかんむりを入手':'完奏！ ＋1,000ケロ');run.unlocked=false}
+ else if(e.complete)toast('完奏！ ＋1,000ケロ');
 
  if(e.win||e.grab||run.riichi||run.table.last&&run.seconds-run.table.last.time<1.62)$('toast').hidden=true;
  newNotice(run,e);
@@ -3331,7 +3499,7 @@ function prizeStrip(r,row,y,t,tight=false){
  for(const a of row.loot){
   if(a.used)continue;
   const sold=a.kind==='i',cash=a.kind==='g',cy=tight?-17:-25;
-  const enough=sold&&item&&(item.keep?r.wallet:r.score)+100*Math.max(1,row.n-r.played)>=item.cost;
+  const enough=sold&&item&&r.score+100*Math.max(1,row.n-r.played)>=item.cost;
   const edge=cash?'#ffdc60':sold?'#ffabac':'#adffe1';
   pos(a.x,y+cy);
   if(!cash&&!sold&&r.table.rival)g.globalAlpha*=.52;
@@ -3416,7 +3584,7 @@ function drawLoose(r,off,t){
    const item=a.kind==='i',gold=a.kind==='g',edge=item?'#ffb9a3':gold?'#ffe675':'#abfff2';
    const w=item?35:18;
    pos(a.x,off-((r.seconds-row.opened)>=row.floatTime*.74?row.h+a.base:a.h));
-   const locked=item?(r.safeReturn(row)||(row.offer.keep?r.wallet:r.score)<row.offer.cost):!gold&&r.table.rival;
+   const locked=item?(r.safeReturn(row)||r.score<row.offer.cost):!gold&&r.table.rival;
    if(locked)g.globalAlpha=.67;
    const base=item?locked?'#364967':'#a52b52':'#142b54ce';
    rect(-w,-17,w*2,34,base,17,edge,1.8);
@@ -3633,6 +3801,6 @@ $('listenKero').onclick=()=>{
  sound.wake();sound.stop();sound.play(cries({}));
  $('listenKero').textContent=sound.fail?'音を再生できませんでした':'もう一度 ケロン！'
 };
-setMode(linkMode||read('choice2',read('choice','A')),false);resize();home();requestAnimationFrame(render);
+setMode(linkMode||read('choice2',read('choice',rewardTrial?'B':'A')),false);resize();home();requestAnimationFrame(render);
 
 </script></body></html>

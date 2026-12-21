@@ -2,9 +2,9 @@
 <html lang="ja">
 <head>
 <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover,user-scalable=no">
-<title>カネの為にカエルは鳴く ｜ ケロケロ大救援隊</title>
+<title>カネの為にカエルは鳴く ｜ ケロケロ十二か月音楽祭</title>
 <meta name="description" content="月を大きな金貨だと思ったカエルのちゃりん。おたまじゃくしの楽譜を跳んで集めよう、金貨とカエル柄の牌！ 左右移動だけで名曲を奏でよう。">
-<meta name="theme-color" content="#151951"><meta name="updated" content="2026/12/20 21:43">
+<meta name="theme-color" content="#151951"><meta name="updated" content="2026/12/21 15:26">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 100 100'%3E%3Ccircle cx='50' cy='54' r='44' fill='%2396df32'/%3E%3Ccircle cx='29' cy='31' r='9'/%3E%3Ccircle cx='71' cy='31' r='9'/%3E%3Cpath d='M25 53 Q50 80 75 53' fill='none' stroke='black' stroke-width='6'/%3E%3C/svg%3E">
 <style>
 :root{--unit:1px;--gold:#ffdb5e;--night:#0b203c;color-scheme:dark;font:16px "Hiragino Maru Gothic ProN","Hiragino Sans","Yu Gothic",Meiryo,sans-serif;color:#fffdf0}
@@ -459,6 +459,10 @@ body.showing #cue,body.showing #rack,body.showing #toast,body.showing #pause{dis
 #cue[data-pay=take] #lineA{color:#ffe688}
 #cue[data-pay=tip] #lineA{color:#90ffdb}
 body[data-scene=play]{overscroll-behavior:none;-webkit-touch-callout:none}
+#monthSong{font-size:clamp(11px,3.2vw,13px);font-weight:800;color:#fff4c9;border-left:1px solid #c0effd63;padding-inline:8px;white-space:nowrap}
+.seasonTabs{display:grid!important;grid-template-columns:repeat(4,minmax(0,1fr));gap:3px}
+.seasonTabs button{font-size:clamp(11px,3.3vw,14px);padding-inline:3px;white-space:nowrap}
+@media(max-height:540px) and (orientation:landscape){#monthSong{border-left:0;border-top:1px solid #c0effd63;font-size:11px}}
 </style></head>
 <body>
 <canvas id="backdrop" aria-hidden="true"></canvas>
@@ -475,7 +479,7 @@ body[data-scene=play]{overscroll-behavior:none;-webkit-touch-callout:none}
 <div id="places" role="group" aria-label="ステージを選ぶ">
 <button data-place="0">月明かりの池</button><button data-place="1">桜舞う城下町</button><button data-place="2">オルゴール塔</button>
 </div>
-<div class="modeChoices" role="group" aria-label="モードを選ぶ"><button type="button" data-mode="B" aria-pressed="false">一定テンポ</button><button type="button" data-mode="M" aria-pressed="false">曲に合わせる</button><button type="button" data-mode="A" aria-pressed="false">疾走</button></div><div class="combo"><button id="songName"></button><input type="hidden" id="modeBtn"></div>
+<div class="modeChoices" role="group" aria-label="モードを選ぶ"><button type="button" data-mode="B" aria-pressed="false">一定テンポ</button><button type="button" data-mode="M" aria-pressed="false">曲に合わせる</button><button type="button" data-mode="A" aria-pressed="false">疾走</button></div><div class="combo"><button id="songName"></button><button type="button" id="monthSong"></button><input type="hidden" id="modeBtn"></div>
 <button class="prime" id="start"><svg viewBox="0 0 24 24"><path d="M5 3l15 9-15 9z"/></svg>あそぶ</button>
 <div class="links"><button class="minor" id="rehearse">♪ 演出デモ</button>
 
@@ -493,7 +497,7 @@ body[data-scene=play]{overscroll-behavior:none;-webkit-touch-callout:none}
 <div id="bar"><h1 id="head"></h1><button id="closeTop" aria-label="閉じる">×</button></div>
 <div id="guide" hidden>
 <p class="where">カネの為にカエルは鳴く　<span id="guideVersion"></span></p>
-<p><strong>ケロケロ大救援隊</strong>　左右に動いて、音符や楽器の上へ。金貨は収入、値札は自動購入、麻雀牌は和了のチャンス。金の音符は今のFEVERに必要な楽器、✓ は収集済みだよ。</p>
+<p><strong>ケロケロ十二か月音楽祭</strong>　左右に動いて、音符や楽器の上へ。金貨は収入、値札は自動購入、麻雀牌は和了のチャンス。金の音符は今のFEVERに必要な楽器、✓ は収集済みだよ。</p>
 <button type="button" class="minor" id="listenKero">♪ ケロン！を聴く</button>
 <p><strong>２つ取り、できるかな？</strong>　空中で印を光らせて同じ段で跳ぶと獲得！ 取り逃した報酬は未使用の足場と一緒に残るよ。足場に戻って狙えるよ。使った足場は消え、その足場の未取得報酬も消えるよ。</p>
 <p><strong>値札は自動購入</strong>　値札を光らせて同じ段で跳ぶか、上昇中に値札の泡に触れると購入。同時に取った金貨も使えるよ。ケロが足りないときは通過。仲間の番の牌はお休みだよ。</p>
@@ -528,7 +532,7 @@ body[data-scene=play]{overscroll-behavior:none;-webkit-touch-callout:none}
 <p>リーチ後に牌を引いてあがれなかったら、次の3段で仲間が順番に牌を出すよ。待ち牌が出たら鳴き声で「ケロン！」。自分で待ち牌を捨てていたらツモだけ。チー、ポン、カンはしません。</p>
 <p>短い曲でも楽しめるように、役を作りやすい牌順で、リーチ後には当たり牌も出やすくなります。東場の南家として、1点＝1ケロ。蛙一色は32,000ケロ。赤・表・裏ドラあり。リーチ後の最初のツモには一発がつきます。役満は複合しても1つ分。牌が尽きたら次の手へ。</p>
 </details>
-<p><strong>今回の得点が増えると</strong>　1万ケロで1音＋25ケロ、10万ケロで黄金の姿。買った楽器・仲間の音は演奏終了まで残り、特殊効果だけが一定音数で終わるよ。</p>
+<p><strong>今回の得点が増えると</strong>　1万ケロで1音＋25ケロ。蛙一色の黄金の姿は時間がたつと元に戻るよ。買った楽器・仲間の音は演奏終了まで残り、特殊効果だけが一定音数で終わるよ。</p>
 <p><strong>ケロとごほうび</strong>　どの舞台・モードでも、演奏を終えると使う前の獲得ケロがごほうび累計に加わるよ。曲や持ち物は自動で解放。解放でケロは減らないよ。次のごほうびは音楽室で確認しよう。</p>
 <p><strong>道中の買い物</strong>　曲やモードによる収入差を抑えるため、新しい足場で跳ぶと演奏手当が付くよ。　特殊効果はその演奏だけ。買った音楽パートは演奏終了まで残るよ。今回の得点から支払うよ。貯金とごほうび累計は減らないよ。</p>
 
@@ -580,9 +584,44 @@ const SONGS=[
  ['月光','ベートーヴェン',30000,.3,'56 61 64 56 61 64 56 61 64 56 61 64 56 61 64 56 61 64 56 61 64 56 61 64 57 61 64 57 61 64 57 62 66 57 62 66 56 60 66 56 61 64 56 61 63 54 60 63 56 61 64:3'],
  ['ウィリアム・テル序曲','ロッシーニ',50000,.154,'67 67 67:2 67 67 67:2 67 67 72:2 74:2 76:2 67 67 67:2 67 67 67:2 67 67 72:2 76:2 74:3 67 67 67:2 67 67 67:2 67 67 72:2 74:2 76:2 79:2 76 74 72:4'],
  ['熊蜂の飛行','リムスキー＝コルサコフ',100000,.103,'76 75 74 73 72 77 76 75 76 75 74 73 72 71 70 69 68 67 66 65 64 69 68 67 68 67 66 65 64 63 62 61 60 65 64 63 64 63 62 61 60 59 58 57'],
- ['自由演奏','ちゃりん',0,.32,'60 64 67 64 62 67 69 72 69 64 67 62 60 67 64 60']
+ ['自由演奏','ちゃりん',0,.32,'60 64 67 64 62 67 69 72 69 64 67 62 60 67 64 60'],
+ // New lead-line performing editions from the public-domain original melodies.
+ // Keep IDs 0–11 stable; no existing save, replay or leaderboard IDs are reused.
+ // Rights review (original compositions only; no lyrics, recordings or third-party arrangement):
+ // Taki d.1903, Okano d.1941, Tamura d.1933, Yanada d.1959, Nakayama d.1952.
+ // Yuki (1911), Ware wa Umi no Ko and Mushi no Koe (1910), Usagi (traditional).
+ // Battle Hymn: LC 1862 score https://www.loc.gov/item/2023782802/
+ // Offenbach d.1880 (1858 work); Hermann Necke d.1912, PTNA PD https://enc.piano.or.jp/en/musics/17969
+ // Japan term grandfathering: https://www.bunka.go.jp/seisaku/chosakuken/hokaisei/kantaiheiyo_chosakuken/1411890.html
+ // Transposed/simplified game phrases, synthesized by the existing in-game audio engine.
+ ['お正月','瀧廉太郎',700,.29,'60:2 62 60 62 64 67 64:2 62 62 60 62 64:3 72 72 69 69 67 67 67:2 60 60 62 62 64:2 64 64 62 60 60 60 60:2 62 62 64 64 67:2 60:2 62 60 62 64 67 64 64 62 62 64 62 60:4'],
+ ['雪','文部省唱歌',1800,.25,'72:3 74 72:3 74 72:4 69:4 69:3 70 69:3 70 69:4 65:4 69:2 65:2 67:2 69:2 65:2 67:2 69:2 70:2 72:2 72:2 67:2 69:2 67:4 72:3 74 72:3 74 72:2 72:2 69:2 69:2 69:3 70 69:3 70 69:2 69:2 65:4 74:4 72:2 69:2 72:2 72:2 69:2 65:2 69:2 69:2 67:2 67:2 65:4'],
+ ['春の小川','岡野貞一',3500,.32,'64 67 69 67 64 67 72 72 69 69 67 64 60 62 64:2 64 67 69 67 64 67 72 72 69 69 67 64 62 64 60:2 62 64 62 67 69 69 67 69 72 72 71 69 67 67 64:2 64 67 69 67 64 67 72 72 69 69 67 64 62 64 60:2'],
+ ['金太郎','田村虎蔵',6000,.30,'60 55 60 62 64 62 60 60 62 60 62 64 67:3 64 64 62 64 67 69 67 64 67 67 64 62 64 62 60:3 67 72 72 72 76 72 72:2 67 72 72 72 76 72 72:2 67 67 64 62 60 60:3'],
+ ['われは海の子','文部省唱歌',9000,.32,'60:2 55 55 60:2 59 60 62 64:2 62 64 69 67:3 69 67 69 71 72:2 72 67 64 62 65 64 62 60:3 62 62 62 64 65 67 67 69 72 71 69 67:3 69 67 69 71 72:3 67 64 62 65 64 62 60:4'],
+ ['うさぎ','日本古謡',12000,.39,'65 65 69 71 69 71 65 65 65 69 71 69 71 69 71 72 72 71 69 69 65 64 69 69 64:2 65 64 62 64:3 65 65 69 71 69 71 65 65 65 69 71 69 71 69 71 72 72 71 69 69 65 64 69 69 64:2 65 64 62 64:3'],
+ ['どんぐりころころ','梁田貞',15000,.29,'67:2 64 64 65 64 62 60 67:2 64 64 62:3 64 64 67 67 69:2 69 69 72:2 64 64 67:3 67:2 64 64 65 64 62 60 67:2 64 64 62:3 67:2 64 64 69 69 67 67 69 69 71 71 72:3'],
+ ['リパブリック賛歌','アメリカ伝承曲',18000,.29,'67 67 67 65 64 67 72 74 76 76 76 74 72:2 72 69 69 69 71 72 71 72 69 67 69 67 64 67:2 67 67 67 65 64 67 72 74 76 76 76 74 72:2 74 74 72 71 72:4 67:3 65 64:3 67 72:3 74 76:4 72:2 69:3 69 69:3 71 72:3 74 72:4 67:3 65 64:3 67 72:3 74 76:4 77 76 74 72 74 72:4'],
+ ['あめふり','中山晋平',2400,.27,'60 60 60 62 64 62 67 64 72 69 67 64 67:3 60 60 60 62 64 67 69 69 64 64 64 62 60:3 72 69 72 69 67 64 67 64 67 60 60:3'],
+ ['虫のこえ','文部省唱歌',14000,.29,'67 64 69 69 67 67 64 72 72 69 69 67:3 67 69 67 69 67 67 67:2 67 64 69 67 67 64 64 72 72 71 69 67:2 72 71 69 67 67 64 69 69 67 67 60:4'],
+ ['天国と地獄（ギャロップ）','オッフェンバック',35000,.21,'62:3 67 69 72 71 69 74 74 74 76 71 72 69 69 69 72 71 69 67 67 66 64 62 60:2 62:3 67 69 72 71 69 74 74 74 76 71 72 69 69 69 72 71 69 67 67 66 64 62 67:4'],
+ ['クシコス・ポスト','ヘルマン・ネッケ',45000,.21,'71 66 71 71 67 71 71 71 75 78 83 64 64 66 67 71 72 76 71:4 69 72 67 71 66 71 67 66 64:3 71 66 71 71 67 71 71 71 75 78 83 64 64 66 67 71 72 76 71:4 69 72 67 71 66 71 67 66 64:3 71 70 71 73 74 73 74 76 78 73 78 83 71 76 79 83:4 69 72 76:4 71 71 73 75 71 66 64 64 66 67 64 71 64 67 67:4 69 72 76:4 71 76 71 67 71 76 67 66 71 75 66 64 64:4']
 ].map(([name,by,goal,bpm,s],id)=>({id,name,by,goal,bpm,notes:s.split(' ').map(k=>{let [p,d]=k.split(':');return [+p,d?Number(d):k.endsWith('.')?.5:1]})}));
-const FREESTYLE=SONGS.length-1;
+const FREESTYLE=11;
+const MONTHLY=[12,13,14,1,15,0,3,16,17,9,18,5];
+const SEASON_EXTRAS={6:[20],9:[21],10:[19,22,23]};
+const NEW_EXTRAS=[19,20,21,22,23];
+const songMonth=i=>MONTHLY.indexOf(i)+1;
+function festivalMonth(){
+ try{return Number(new Intl.DateTimeFormat('en-US',{month:'numeric',timeZone:'Asia/Tokyo'}).format(new Date()))}
+ catch{return new Date().getMonth()+1}
+}
+function seasonSongs(filter,month=festivalMonth()){
+ if(filter==='十二か月')return MONTHLY.map(i=>SONGS[i]);
+ if(filter==='今月')return [MONTHLY[month-1],...(SEASON_EXTRAS[month]||[])].map(i=>SONGS[i]);
+ if(filter==='追加曲')return NEW_EXTRAS.map(i=>SONGS[i]);
+ return SONGS.slice()
+}
 const ITEMS=[
  ['sui','すい',2000,'高い声で輪唱。仲間が増えると合奏に！','楽団'],
  ['dai','だいふく',8000,'低音と合いの手で土台をつくる','楽団'],
@@ -1011,9 +1050,9 @@ function concertScore(song){
 // time spent idle, or a repeated visit. Values are per active second.
 // Slower scores offer fewer paid contacts and fewer FEVER openings.
 const rates={
- B:[50,119,35,70,49,59,9,8,52,34,0,30],
- M:[987,1058,719,604,920,550,391,726,358,554,-48,145],
- A:[0,151,0,45,0,60,0,0,30,0,0,0]
+ B:[50,119,35,70,49,59,9,8,52,34,0,30,50,50,50,50,50,50,50,50,50,50,50,50],
+ M:[987,1058,719,604,920,550,391,726,358,554,-48,145,380,1065,270,635,630,655,540,790,340,230,280,530],
+ A:[0,151,0,45,0,60,0,0,30,0,0,0,25,100,25,25,25,65,25,565,25,25,25,680]
 };
 function tempoBonus(r,row,interval){
  if(r.total<2)return 0;
@@ -2329,7 +2368,11 @@ const TONES=[
  [0,[0,2,4,5,7,9,11]], [9,[0,2,3,7,8]], [9,[0,2,3,5,7,8,11]],
  [0,[0,2,4,5,7,9,11]], [0,[0,2,4,5,7,9,11]], [0,[0,2,4,5,7,9,11]],
  [9,[0,2,3,5,7,8,11]], [4,[0,2,4,5,7,9,11]], [1,[0,2,3,5,7,8,11]],
- [7,[0,2,4,5,7,9,11]], [4,[0,2,3,5,7,8,11]], [0,[0,2,4,5,7,9,11]]
+ [7,[0,2,4,5,7,9,11]], [4,[0,2,3,5,7,8,11]], [0,[0,2,4,5,7,9,11]],
+ [0,[0,2,4,5,7,9,11]], [5,[0,2,4,5,7,9,11]], [0,[0,2,4,5,7,9,11]],
+ [0,[0,2,4,5,7,9,11]], [0,[0,2,4,5,7,9,11]], [4,[0,1,5,7,8,10]],
+ [0,[0,2,4,5,7,9,11]], [0,[0,2,4,5,7,9,11]], [0,[0,2,4,5,7,9,11]],
+ [0,[0,2,4,5,7,9,11]], [7,[0,2,4,5,7,9,11]], [4,[0,2,3,5,7,8,11]]
 ];
 const pc=n=>(n%12+12)%12;
 function pickChord(e,previous=null){
@@ -3681,7 +3724,7 @@ function showTable(id,m){
 }
 drawPack($('collection'),[19,20,21,23,25,32].map(t=>4*t),6)
 
-let profile=dataFrom(read2()),stage=profile.stage,light=false,demo=0,toastTimer=0,roomTab='楽曲',poor=false;
+let profile=dataFrom(read2()),stage=profile.stage,light=false,demo=0,toastTimer=0,roomTab='楽曲',songFilter='すべて',poor=false;
 function read2(){if(rewardTrial)return null;try{return localStorage.getItem('kj2.save')}catch{return null}}
 function write2(){if(practiceOnly||showing)return;try{localStorage.setItem('kj2.save',JSON.stringify(profile));poor=false}catch{if(!poor)toast('保存できないため、今回の画面内でのみ有効です');poor=true}}
 function syncData(){if(practiceOnly||showing)return;let s=read2();if(!s||poor)return;let d=dataFrom(s);d.stage=stage;d.picks=profile.picks.map((i,k)=>canPlay(d,i)?i:d.picks[k]);Object.assign(d.seen,profile.seen);for(let k in profile.clear)d.clear[k]=Math.max(profile.clear[k],d.clear[k]||0);profile=d;if(run&&!run.settled)run.collection=profile}
@@ -3701,6 +3744,8 @@ function refreshHome(){
  document.querySelectorAll('[data-place]').forEach(b=>b.setAttribute('aria-pressed',String(+b.dataset.place===stage)));
  $('lab').textContent=rewardTrial?'解放テスト':practiceOnly?'練習':'ベスト';$('earn').textContent=practiceOnly?'保存なし':money(best());
  $('modeBtn').value=mode;$('songName').textContent='♫ '+song.name;
+ const m=festivalMonth(),pick=SONGS[MONTHLY[m-1]];
+ $('monthSong').textContent=m+'月の曲';$('monthSong').title=pick.name;$('monthSong').setAttribute('aria-label',m+'月のおすすめ曲・'+pick.name);
  $('hint').textContent=(coarse?'指で左右にスライド':'マウスか左右キーで移動')+'　·　'+(mode==='A'?'触れたらジャンプ！':mode==='B'?'広い足場・初心者向け':'音の長さでジャンプ');
  canvas.setAttribute('aria-label',STAGES[stage].name+'　'+song.name+'を演奏するカエルのちゃりん');
 }
@@ -3769,7 +3814,11 @@ function openRoom(){
  if(!['home','end'].includes(state))return;
  syncData();const fresh=COLLECTION.filter(a=>profile.fresh[a.id]);
  if(fresh.length)roomTab=fresh.some(a=>a.kind==='楽曲')?'楽曲':'持ち物';
- view('room');room()
+ songFilter='すべて';view('room');room()
+}
+function openCalendar(){
+ if(!['home','end'].includes(state))return;
+ syncData();roomTab='楽曲';songFilter='今月';view('room');room()
 }
 function progressPanel(parent,collection=false){
  const {next,count,total,percent}=rewardState(profile);
@@ -3847,14 +3896,16 @@ function room(same=false){
  if(roomTab==='楽曲'){
   const all=SONGS.filter(a=>a.id!==FREESTYLE&&canPlay(profile,a.id)).length;
   const stats=node(p,'div','');stats.id='marquee';
-  node(stats,'span','',all+' / '+FREESTYLE+' 曲　完奏 '+distinctSongs(profile)+' 曲');
+  node(stats,'span','',all+' / '+(SONGS.length-1)+' 曲　完奏 '+distinctSongs(profile)+' 曲');
   stats.append(act('ランダム選曲',shuffleSong,true));
-  const list=[SONGS[stage],SONGS[FREESTYLE],...SONGS.filter(a=>a.id!==stage&&a.id!==FREESTYLE)];
-  list.sort((a,b)=>byFresh('s'+a.id,'s'+b.id));
+  tabs(p,['すべて','十二か月','今月','追加曲'],songFilter,v=>{songFilter=v;room()});
+  p.lastElementChild.classList.add('seasonTabs');
+  const list=songFilter==='すべて'?[SONGS[stage],SONGS[FREESTYLE],...SONGS.filter(a=>a.id!==stage&&a.id!==FREESTYLE)]:seasonSongs(songFilter);
+  if(songFilter==='すべて')list.sort((a,b)=>byFresh('s'+a.id,'s'+b.id));
   for(const a of list){
    const i=a.id,owns=canPlay(profile,i),here=i===profile.picks[stage];
    const sel=owns?act(here?'選択中':'選ぶ',()=>selectSong(i),here,here):null;
-   const item=entry(p,(profile.clear[i]?'★ ':'')+a.name,a.by+'・'+a.notes.length+'音',act('試聴',()=>hear(i),true),sel);
+   const item=entry(p,(profile.clear[i]?'★ ':'')+(songMonth(i)?songMonth(i)+'月　':'')+a.name,a.by+'・'+a.notes.length+'音',act('試聴',()=>hear(i),true),sel);
    const info=item.querySelector('.info');
    if(!owns)node(info,'small','lockedGoal',remaining(a.goal));
    if(here)info.classList.add('shine');
@@ -5042,6 +5093,7 @@ addEventListener('blur',()=>{
 });
 document.addEventListener('visibilitychange',()=>{if(document.hidden){pause();stopDemo()}});
 $('music').onclick=$('songName').onclick=openRoom;
+$('monthSong').onclick=openCalendar;
 $('modeBtn').onchange=e=>{setMode(e.target.value);toast($('desc').textContent)};
 $('closeTop').onclick=()=>state==='pause'?resume():home();
 document.querySelectorAll('[data-place]').forEach(el=>el.onclick=()=>stagePick(+el.dataset.place));
@@ -5111,6 +5163,10 @@ document.querySelectorAll('[data-show]').forEach(el=>el.onclick=()=>displayChoic
 
 if(practiceOnly&&/^[012]$/.test(gameParams.get('stage')||'')){
  stage=profile.stage=Number(gameParams.get('stage'))
+}
+if(practiceOnly&&/^\d{1,2}$/.test(gameParams.get('song')||'')){
+ const id=Number(gameParams.get('song'));
+ if(SONGS[id]){profile.owned['s'+id]=true;profile.picks[stage]=id}
 }
 setMode(linkMode||read('choice2',read('choice',rewardTrial?'B':'A')),false);resize();home();requestAnimationFrame(render);
 
